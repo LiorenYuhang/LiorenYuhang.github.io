@@ -42,14 +42,29 @@ sidebar: true
 
 ## <i class="fa-solid fa-book-open"></i> 论文 / Publications
 
-**A customized electricity pricing approach that considering the gaming ability of users and the new power sales company**
-Yuanqian Ma, **Yuhang Liu**, Yuchen Yin, et al. · *Energy Reports* · 2023 · 9(S7): 1244–1258
+<p style="text-align: left;">
+<strong>Short-term effects of intravenous sodium pentobarbital versus topical proparacaine hydrochloride on intraocular pressure in New Zealand rabbits: A pilot study</strong><br>
+<strong>Yuhang Liu</strong>, Yuxin Zhang, Zengkai Chen, Yunhao Su, Kaijun Wang, Ji Fu<br>
+<em>Open Veterinary Journal</em> · 2026 · 16(11) · 7599–7607 · <a href="https://doi.org/10.5455/OVJ.2026.v16.i11.21">DOI</a>
+</p>
 
-**基于 Transformer 算法的园区综合能源需求预测**
-尹宇晨、**刘宇杭**、马愿谦 等 · *综合智慧能源* · 2023 · 45(10): 61–69
+<p style="text-align: left;">
+<strong>A customized electricity pricing approach that considering the gaming ability of users and the new power sales company</strong><br>
+Yuanqian Ma, <strong>Yuhang Liu</strong>, Yuchen Yin, Zhenzhi Lin, Yi Lei, Haibo Li<br>
+<em>Energy Reports</em> · 2023 · 9(Supplement 7) · 1244–1258 · <a href="https://doi.org/10.1016/j.egyr.2023.04.171">DOI</a>
+</p>
 
-**A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park**
-Ma Y., Lu D., **Liu Y.**, et al. · *2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)* · IEEE · 2022 · pp. 416–420
+<p style="text-align: left;">
+<strong>A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park</strong><br>
+Yuanqian Ma, Danni Lu, <strong>Yuhang Liu</strong>, Yuchen Yin<br>
+<em>2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)</em> · 2022 · 416–420 · <a href="https://doi.org/10.1109/ACPEE53904.2022.9783675">DOI</a>
+</p>
+
+<p style="text-align: left;">
+<strong>基于Transformer算法的园区综合能源需求预测</strong><br>
+尹宇晨、<strong>刘宇杭</strong>、马愿谦、雷一<br>
+<em>综合智慧能源</em> · 2023 · 45(10) · 61–69 · <a href="https://doi.org/10.3969/j.issn.2097-0706.2023.10.008">DOI</a>
+</p>
 
 ## <i class="fa-solid fa-certificate"></i> 专利 / Patents
 
