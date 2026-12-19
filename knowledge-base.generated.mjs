@@ -3073,7 +3073,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3096,7 +3096,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3119,7 +3119,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3142,7 +3142,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3165,7 +3165,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3188,7 +3188,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3211,7 +3211,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3234,7 +3234,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3257,7 +3257,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": []
   },
   {
@@ -3266,7 +3266,7 @@ export default [
     "title": "6-PUS Stewart 并联机构研究（五）：从位置伺服到原生力控",
     "url": "/2026/11/13/6-pus-stewart-5-position-to-native-force-control/",
     "section": "源码仓库",
-    "content": "- ↗ GitHub · 6pus-bone-drill-position-control\n 位置伺服控制。从逆运动学到六轴位置指令，打通平台的实机运动链路。\n\n- ↗ GitHub · 6pus-bone-drill-torque-control\n 受力反馈辅助位置控制。用轴向受力修正位置参考，记录了约 24 分钟的真机运行。\n\n- ↗ GitHub · 6pus-bone-drill-force-control\n 厂家原生轴向力控制。六轴力目标直接交给驱动器，实机完成了 10 mm 升降往返和 184 秒六自由度组合轨迹。",
+    "content": "- ↗ GitHub · 6pus-bone-drill-position-control\n 位置伺服控制。从逆运动学到六轴位置指令，打通平台的实机运动链路。\n\n- ↗ GitHub · 6pus-bone-drill-force-assisted-position-control\n 受力反馈辅助位置控制。用轴向受力修正位置参考，记录了约 24 分钟的真机运行。\n\n- ↗ GitHub · 6pus-bone-drill-force-control\n 厂家原生轴向力控制。六轴力目标直接交给驱动器，实机完成了 10 mm 升降往返和 184 秒六自由度组合轨迹。",
     "content_type": "paragraph",
     "tags": [
       "Stewart平台",
@@ -3280,15 +3280,15 @@ export default [
       "机器人"
     ],
     "published_at": "2026-11-13",
-    "content_hash": "5da5c59629f42435",
+    "content_hash": "34d36ead70720ecf",
     "links": [
       {
         "text": "↗ GitHub · 6pus-bone-drill-position-control",
         "url": "https://github.com/LiorenYuhang/6pus-bone-drill-position-control"
       },
       {
-        "text": "↗ GitHub · 6pus-bone-drill-torque-control",
-        "url": "https://github.com/LiorenYuhang/6pus-bone-drill-torque-control"
+        "text": "↗ GitHub · 6pus-bone-drill-force-assisted-position-control",
+        "url": "https://github.com/LiorenYuhang/6pus-bone-drill-force-assisted-position-control"
       },
       {
         "text": "↗ GitHub · 6pus-bone-drill-force-control",
@@ -8389,7 +8389,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8398,7 +8398,7 @@ export default [
     "title": "因时微型伺服电缸的 ROS2 控制：从 UART 直连到 Modbus 总线",
     "url": "/2026/06/16/因时微型伺服电缸-ROS2控制-从UART到Modbus总线/",
     "section": "方案对比",
-    "content": "| | UART 方案 | Modbus 方案 |\n|------|-----------|-------------|\n| 仓库 | inspiremotoruart | inspiremotormodbus |\n| 通信方式 | USB-TTL，因时自定义二进制协议 | RS485 总线，Modbus RTU |\n| 物理层 | LVTTL 3.3V，点对点 | RS485 差分，一主多从 |\n| 多电机支持 | 每电机独占 USB 串口 | 共享 RS485 总线，从站地址区分 |\n| 依赖库 | pyserial | minimalmodbus |\n| 控制模式 | 6 种（全模式） | 5 种（电压模式未映射） |\n| 定位 | 单电机验证与调试 | 多电机联控与平台部署 |\n\n两套方案共用同一分层架构和 MotorController 对外接口，底层通信方式的切换不影响上层调用。",
+    "content": "| | UART 方案 | Modbus 方案 |\n|------|-----------|-------------|\n| 仓库 | inspire-motor-uart | inspire-motor-modbus |\n| 通信方式 | USB-TTL，因时自定义二进制协议 | RS485 总线，Modbus RTU |\n| 物理层 | LVTTL 3.3V，点对点 | RS485 差分，一主多从 |\n| 多电机支持 | 每电机独占 USB 串口 | 共享 RS485 总线，从站地址区分 |\n| 依赖库 | pyserial | minimalmodbus |\n| 控制模式 | 6 种（全模式） | 5 种（电压模式未映射） |\n| 定位 | 单电机验证与调试 | 多电机联控与平台部署 |\n\n两套方案共用同一分层架构和 MotorController 对外接口，底层通信方式的切换不影响上层调用。",
     "content_type": "paragraph",
     "tags": [
       "ROS 2",
@@ -8412,15 +8412,15 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": [
       {
-        "text": "inspire_motor_uart",
-        "url": "https://github.com/LiorenYuhang/inspire_motor_uart"
+        "text": "inspire-motor-uart",
+        "url": "https://github.com/LiorenYuhang/inspire-motor-uart"
       },
       {
-        "text": "inspire_motor_modbus",
-        "url": "https://github.com/LiorenYuhang/inspire_motor_modbus"
+        "text": "inspire-motor-modbus",
+        "url": "https://github.com/LiorenYuhang/inspire-motor-modbus"
       }
     ]
   },
@@ -8444,7 +8444,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8467,7 +8467,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8490,7 +8490,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8513,7 +8513,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8536,7 +8536,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8559,7 +8559,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8582,7 +8582,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8605,7 +8605,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8628,7 +8628,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8651,7 +8651,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8674,7 +8674,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8697,7 +8697,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8720,7 +8720,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8743,7 +8743,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8766,7 +8766,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8789,7 +8789,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8812,7 +8812,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8835,7 +8835,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8858,7 +8858,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8881,7 +8881,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8904,7 +8904,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8927,7 +8927,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8950,7 +8950,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8973,7 +8973,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -8996,7 +8996,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -9019,7 +9019,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {
@@ -9028,7 +9028,7 @@ export default [
     "title": "因时微型伺服电缸的 ROS2 控制：从 UART 直连到 Modbus 总线",
     "url": "/2026/06/16/因时微型伺服电缸-ROS2控制-从UART到Modbus总线/",
     "section": "五、代码仓库",
-    "content": "| 方案 | 仓库 |\n|------|------|\n| UART 直连（单电机） | inspiremotoruart |\n| Modbus 总线（多电机） | inspiremotormodbus |",
+    "content": "| 方案 | 仓库 |\n|------|------|\n| UART 直连（单电机） | inspire-motor-uart |\n| Modbus 总线（多电机） | inspire-motor-modbus |",
     "content_type": "paragraph",
     "tags": [
       "ROS 2",
@@ -9042,15 +9042,15 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": [
       {
-        "text": "inspire_motor_uart",
-        "url": "https://github.com/LiorenYuhang/inspire_motor_uart"
+        "text": "inspire-motor-uart",
+        "url": "https://github.com/LiorenYuhang/inspire-motor-uart"
       },
       {
-        "text": "inspire_motor_modbus",
-        "url": "https://github.com/LiorenYuhang/inspire_motor_modbus"
+        "text": "inspire-motor-modbus",
+        "url": "https://github.com/LiorenYuhang/inspire-motor-modbus"
       }
     ]
   },
@@ -9074,7 +9074,7 @@ export default [
       "机器人"
     ],
     "published_at": "2026-06-16",
-    "content_hash": "df93bfc71ae7b62b",
+    "content_hash": "a60e7388da5e17e6",
     "links": []
   },
   {

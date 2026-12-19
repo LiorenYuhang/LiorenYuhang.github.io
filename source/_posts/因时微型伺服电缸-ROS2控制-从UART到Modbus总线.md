@@ -18,7 +18,7 @@ cover:
 
 | | UART 方案 | Modbus 方案 |
 |------|-----------|-------------|
-| 仓库 | [inspire_motor_uart](https://github.com/LiorenYuhang/inspire_motor_uart) | [inspire_motor_modbus](https://github.com/LiorenYuhang/inspire_motor_modbus) |
+| 仓库 | [inspire-motor-uart](https://github.com/LiorenYuhang/inspire-motor-uart) | [inspire-motor-modbus](https://github.com/LiorenYuhang/inspire-motor-modbus) |
 | 通信方式 | USB-TTL，因时自定义二进制协议 | RS485 总线，Modbus RTU |
 | 物理层 | LVTTL 3.3V，点对点 | RS485 差分，一主多从 |
 | 多电机支持 | 每电机独占 USB 串口 | 共享 RS485 总线，从站地址区分 |
@@ -261,8 +261,8 @@ motors['motor_2'].set_force_mode(1000)
 
 | 方案 | 仓库 |
 |------|------|
-| UART 直连（单电机） | [inspire_motor_uart](https://github.com/LiorenYuhang/inspire_motor_uart) |
-| Modbus 总线（多电机） | [inspire_motor_modbus](https://github.com/LiorenYuhang/inspire_motor_modbus) |
+| UART 直连（单电机） | [inspire-motor-uart](https://github.com/LiorenYuhang/inspire-motor-uart) |
+| Modbus 总线（多电机） | [inspire-motor-modbus](https://github.com/LiorenYuhang/inspire-motor-modbus) |
 
 ---
 

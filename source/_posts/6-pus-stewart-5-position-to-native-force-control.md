@@ -104,7 +104,7 @@ $$
 - **[↗ GitHub · 6pus-bone-drill-position-control](https://github.com/LiorenYuhang/6pus-bone-drill-position-control)**<br>
   位置伺服控制。从逆运动学到六轴位置指令，打通平台的实机运动链路。
 
-- **[↗ GitHub · 6pus-bone-drill-torque-control](https://github.com/LiorenYuhang/6pus-bone-drill-torque-control)**<br>
+- **[↗ GitHub · 6pus-bone-drill-force-assisted-position-control](https://github.com/LiorenYuhang/6pus-bone-drill-force-assisted-position-control)**<br>
   受力反馈辅助位置控制。用轴向受力修正位置参考，记录了约 24 分钟的真机运行。
 
 - **[↗ GitHub · 6pus-bone-drill-force-control](https://github.com/LiorenYuhang/6pus-bone-drill-force-control)**<br>

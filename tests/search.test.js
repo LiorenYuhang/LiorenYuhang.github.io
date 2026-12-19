@@ -334,7 +334,9 @@ if (!l3ok) { console.log('       Bad URLs: ' + badLinks.join(', ')); exitCode = 
 var hasReal = allLinks.some(function (u) { return u === 'https://github.com/new'; }) &&
   allLinks.some(function (u) { return u === 'https://nodejs.org/'; }) &&
   allLinks.some(function (u) { return u.indexOf('agent.qq.com') !== -1; }) &&
-  allLinks.some(function (u) { return u.indexOf('inspire_motor') !== -1; });
+  allLinks.includes('https://github.com/LiorenYuhang/inspire-motor-uart') &&
+  allLinks.includes('https://github.com/LiorenYuhang/inspire-motor-modbus') &&
+  allLinks.includes('https://github.com/LiorenYuhang/6pus-bone-drill-force-assisted-position-control');
 hasReal ? pass++ : fail++;
 console.log('[' + (hasReal ? 'PASS' : 'FAIL') + '] L4 real links preserved');
 
