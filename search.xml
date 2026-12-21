@@ -129,13 +129,13 @@
             
             <tag> 6-PUS </tag>
             
-            <tag> PID控制 </tag>
-            
             <tag> ROS 2 </tag>
             
             <tag> 实机控制 </tag>
             
             <tag> 双IMU </tag>
+            
+            <tag> PID控制 </tag>
             
             <tag> LADRC </tag>
             
@@ -349,9 +349,9 @@
             
             <tag> 仿真 </tag>
             
-            <tag> Simscape </tag>
-            
             <tag> PID控制 </tag>
+            
+            <tag> Simscape </tag>
             
             <tag> 自抗扰控制 </tag>
             
@@ -384,11 +384,11 @@
             
             <tag> Hexo </tag>
             
-            <tag> DeepSeek </tag>
-            
             <tag> Cloudflare Pages </tag>
             
             <tag> AI助手 </tag>
+            
+            <tag> DeepSeek </tag>
             
             <tag> JavaScript </tag>
             
@@ -530,9 +530,9 @@
       
         <tags>
             
-            <tag> 教程 </tag>
-            
             <tag> Hexo </tag>
+            
+            <tag> 教程 </tag>
             
             <tag> GitHub Pages </tag>
             
