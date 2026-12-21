@@ -1,42 +1,161 @@
-# Curated Topic Definitions (membership is curated; display order is by post date descending)
+# posts 按阅读顺序排列。仍可只写文件名（不带 .md），导读和展示素材均可选。
 active-stabilization:
   id: active-stabilization
   title: 主动稳定与扰动抑制
-  subtitle: 并联机构、姿态感知、主动补偿与智能控制
   description: 围绕运动平台在外部扰动和基座运动条件下的主动稳定控制问题，记录从机构建模、动力学仿真、状态感知到主动补偿与控制算法的研究过程。
-  hero: /images/topics/active-stabilization/hero.webp
+  intro: 手里的基座倾斜时，怎样让上盘尽量保持原来的朝向？我在 6-PUS Stewart 平台上装了两只惯性传感器（IMU），分别测量基座和上盘的姿态，再让六根电缸配合做反向补偿。
+  showcase:
+    title: 实机演示
+    subtitle: Demos
+    layout: demos
+  series: Stewart
   posts:
-    - 6-pus-stewart-5-position-to-native-force-control
-    - 6-pus-stewart-4-attitude-stabilization
-    - 6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析
-    - 6-pus-stewart-2-simscape-pid-adrc
-    - 6-pus-stewart-3-ros2-real-hardware
+    - id: 6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析
+      heading: 机械结构与工作空间
+      summary: 从 SolidWorks 模型提取几何参数，求解正逆运动学，分析行程和关节摆角对工作空间的限制。
+    - id: 6-pus-stewart-2-simscape-pid-adrc
+      heading: Simscape 动力学仿真
+      summary: 将六条支链的仿真输入从位移改为推力，比较独立 PID 与集中式 MIMO-LADRC 内环。
+    - id: 6-pus-stewart-3-ros2-real-hardware
+      heading: ROS 2 实机运动控制
+      summary: 把目标位姿换算成六轴指令，对齐编码器反馈，接入双 IMU，逐轴测量样机的运动范围。
+    - id: 6-pus-stewart-4-attitude-stabilization
+      heading: 基座扰动下的主动姿态稳定
+      summary: 在姿态前馈基础上分别加入 PID 和 LADRC 反馈，观察手动扰动和偏心负载下的上盘响应。
+      feature:
+        image: /images/12-stewart-4/11-pid-toy-demonstration.gif
+        webp: /images/12-stewart-4/11-pid-toy-demonstration.webp
+        width: 360
+        height: 640
+        alt: 手动倾斜基座时，动平台上的麻将保持直立
+        title: 主动姿态稳定
+        caption: 手动倾斜基座时，麻将仍立在上盘。要看三轴姿态误差有多大，可以对照原文的双 IMU 记录。
+        link: 阅读第四篇
+    - id: 6-pus-stewart-5-position-to-native-force-control
+      heading: 从位置伺服到原生力控
+      summary: 对比三种驱动方式，用编码器反馈重建 10 mm 升降往返和六自由度组合轨迹，分析跟踪误差。
+      feature:
+        video: /images/14-stewart-5/native-force-control-demo-original.mp4
+        width: 720
+        height: 1280
+        alt: 六根电缸在原生轴向力控模式下驱动上盘运动，原速播放
+        title: 原生轴向力控
+        caption: 上位机根据位置误差给出各轴的目标力，六根电缸共同驱动上盘跟踪预设轨迹。
+        link: 阅读第五篇
+  repositories:
+    - title: 位置伺服
+      summary: 用逆运动学计算六轴位置目标，支持双 IMU 姿态补偿。
+      url: https://github.com/LiorenYuhang/6pus-bone-drill-position-control
+    - title: 受力反馈辅助位置控制
+      summary: 根据轴向受力变化修正位置目标，驱动器仍执行位置伺服。
+      url: https://github.com/LiorenYuhang/6pus-bone-drill-force-assisted-position-control
+    - title: 原生轴向力控
+      summary: 上位机下发轴向力目标，电缸用内置传感器做力反馈。
+      url: https://github.com/LiorenYuhang/6pus-bone-drill-force-control
 
 robotics-systems:
   id: robotics-systems
   title: 机器人软件与系统工程
-  subtitle: 软件架构、通信控制、设备集成与开发部署
   description: 记录机器人软件从开发环境、通信链路、执行器与传感器接入，到 ROS 系统集成和真实硬件部署的工程实践。
-  hero: /images/topics/robotics-systems/hero.webp
+  intro: 六根电缸共用一条总线，反馈先后到达，控制器拿到的数据还够新吗？我在 ROS 2 里接入电缸和惯性传感器，分别记录各轴的指令发送和反馈时间，追查实机超时与停机的原因。
+  showcase:
+    title: 工程案例
+    subtitle: Case Studies
+    layout: systems
   posts:
-    - 6-pus-stewart-5-position-to-native-force-control
-    - 6-pus-stewart-4-attitude-stabilization
-    - ros2-runtime-reliability-diagnostics
-    - ros2-rmw-zenoh-0-13-0-benchmark
-    - ros-docker-cross-ubuntu-development
-    - 因时微型伺服电缸-ROS2控制-从UART到Modbus总线
-    - 6-pus-stewart-3-ros2-real-hardware
+    - id: 因时微型伺服电缸-ROS2控制-从UART到Modbus总线
+      label: 执行器
+      heading: 从单电缸 UART 直连到 Modbus 总线
+      summary: 拆分串口通信、协议解析和驱动接口，再用 RS485 总线上的从站地址区分多台电缸。
+    - id: ros-docker-cross-ubuntu-development
+      label: 部署
+      heading: 在 Docker 里运行 ROS 和 IMU 驱动
+      summary: 在同一台 Ubuntu 主机上运行三套 ROS 环境，把 H30 串口映射进容器，在宿主机接收姿态数据。
+    - id: 6-pus-stewart-3-ros2-real-hardware
+      label: 系统集成
+      heading: ROS 2 六轴控制与双 IMU 接入
+      summary: 将位姿指令、轨迹整形和连续伺服串起来，按时间戳对齐六路反馈，再重建平台位姿。
+    - id: ros2-runtime-reliability-diagnostics
+      label: 故障诊断
+      heading: 从 UART 超时追到 ROS 2 回调调度
+      summary: 分开测量串口写入、队列查询和反馈延迟，复查驱动启动时序与 Executor 的命令处理情况。
+      feature:
+        image: /images/10-ros2-runtime-reliability/04-three-process-runtime.png
+        width: 1520
+        height: 1450
+        alt: 驱动三进程架构，主进程接收命令，UART 子进程控制硬件，反馈桥向 ROS 2 发布状态
+        title: 串口还在收发，机器人为何停机？
+        caption: 对齐三个进程的日志后发现，停机前主进程已有一秒多没有成功发包，触发了超时保护。
+        link: 查看故障排查
+    - id: ros2-rmw-zenoh-0-13-0-benchmark
+      label: 通信实测
+      heading: Fast DDS、Cyclone DDS 与 Zenoh 实测
+      summary: 固定应用程序和 QoS，改变消息大小与发送节奏，比较延迟分布以及多次运行之间的波动。
+      feature:
+        image: /images/9-ros2-rmw-zenoh-0-13-0-benchmark/05-rtt-p99-back-to-back.png
+        width: 1863
+        height: 1176
+        alt: 同机连续请求应答测试中三种 ROS 2 中间件的 P99 往返时间随消息载荷变化
+        title: 只看中位数，会错过哪些延迟？
+        caption: 同机连续收发 1 MiB 消息时，Fast DDS 的往返时间中位数低于 Zenoh，第 99 百分位数（P99）却更高，分别约为 24.26 ms 和 5.37 ms。
+        link: 查看通信实测
+    - id: 6-pus-stewart-4-attitude-stabilization
+      label: 运行保护
+      heading: 姿态补偿中的过流与输入过期
+      summary: 结合电缸电流、IMU 回调时间和故障记录，区分驱动保护、测量中断与目标衔接失败。
+    - id: 6-pus-stewart-5-position-to-native-force-control
+      label: 驱动接口
+      heading: 从发送位置目标到发送轴向力目标
+      summary: 保留上层位姿计算，比较三套实机方案中上位机和电缸驱动器各自负责的控制环节。
 
 web-ai:
   id: web-ai
   title: 网站与 AI 工程实践
-  subtitle: 个人数字系统、智能工具与科研工作流的持续构建
   description: 记录个人数字系统、智能工具与科研工作流的设计、搭建、使用和持续迭代。
-  hero: /images/topics/web-ai-engineering/hero.webp
+  intro: 我用 Hexo 搭建了这个网站，又把公开文章做成知识库。读者问起“这篇文章讲了什么”，站内 AI 助手就能结合当前页面检索相关段落，回答时附上原文链接。
+  showcase:
+    title: 使用实例
+    subtitle: In Practice
+    layout: workflows
   posts:
-    - skydive-mac-research-workflow
-    - 我想给她完整的鱼生
-    - 从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程
-    - 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘
-    - QQ邮箱Agently-Mail-AI-Agent数字身份证
-    - 新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流
+    - id: 从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程
+      label: 个人网站
+      heading: 用 Hexo 和 NexT 搭建个人网站
+      summary: 从第一篇 Markdown 文章开始，配置主题、本地预览和 GitHub Pages 自动发布。
+    - id: 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘
+      label: 站内问答
+      heading: 给 Hexo 接入基于 RAG 的 AI 助手
+      summary: 将博客按章节切分，用 BM25 检索相关段落，按引用编号回查原文，并排查旧缓存导致的追问失败。
+    - id: 新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流
+      label: 跨平台
+      heading: Windows、macOS 与 Linux 之间的 Git 工作流
+      summary: 在 Windows 和 Mac 上接力维护网站，用 Ubuntu 管理科研项目，换机时重建环境并配置 SSH。
+    - id: skydive-mac-research-workflow
+      label: 科研工具
+      heading: 用 Skydive 和 ChatGPT 一起操作 Mac
+      summary: 查论文、整理方案、搭建仿真框架时，哪些步骤可以交给 Agent，哪些结果还要自己验证？
+      feature:
+        image: /images/15-skydive/03-screen-and-voice.png
+        width: 1650
+        height: 993
+        alt: OpenAI 示意图，对比逐次截图和 Skydive 连续接收屏幕与语音的方式
+        title: 在 Mac 上边讨论边查论文
+        caption: 用 Skydive 讨论控制方案时，我可以看着检索结果随时补充条件，让 ChatGPT 接着查找和下载论文。
+        credit: 示意图来自 OpenAI
+        link: 阅读 Skydive 实践
+    - id: QQ邮箱Agently-Mail-AI-Agent数字身份证
+      label: 邮件协作
+      heading: 给 Claude Code 和 Hermes 各开一个邮箱
+      summary: 用 Agently Mail 测试发信、邮件摘要和跨 Agent 回复，记录在同一台电脑上切换账号的限制。
+      feature:
+        image: /images/3-QQagent/agent-mail-com2.png
+        width: 541
+        height: 290
+        alt: Claude Code 的邮箱收到 Hermes 发来的请求，希望对方用 JSON 格式回复待办清单
+        title: 两个 Agent 怎样用邮件协作？
+        caption: Hermes 发邮件提出任务，Claude Code 回信给出 JSON 待办清单。我在同一台电脑上手动切换账号，确认收发结果。
+        link: 查看邮件实测
+    - id: 我想给她完整的鱼生
+      label: 本地部署
+      heading: 我想给她完整的“鱼生”
+      summary: 把 QQ 数字伙伴从 Mac 迁到 Windows，恢复长期记忆，换用 PyTorch 和 CUDA 在本地合成语音。

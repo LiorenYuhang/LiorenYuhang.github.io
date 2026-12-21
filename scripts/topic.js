@@ -36,7 +36,10 @@ hexo.extend.generator.register('curated_topics', function(locals) {
     const missingPosts = [];
     const seenPosts = new Set();
 
-    for (const identifier of (topic.posts || [])) {
+    for (const entry of (topic.posts || [])) {
+      // A bare identifier still works. Optional guide text and media stay with their post.
+      const item = typeof entry === 'string' ? { id: entry } : entry;
+      const identifier = item.id;
       const expectedSources = new Set([
         `_posts/${identifier}.md`,
         `_posts/${identifier}`
@@ -64,30 +67,25 @@ hexo.extend.generator.register('curated_topics', function(locals) {
       }
 
       seenPosts.add(postKey);
-      curatedPosts.push(post);
+      curatedPosts.push({ ...item, post });
     }
 
     if (missingPosts.length > 0) {
       throw new Error(`[topic-generator] Topic "${topicId}" failed to resolve post(s): ${missingPosts.join(', ')}`);
     }
 
-    // Topic membership is curated; display order is by post date descending.
-    curatedPosts.sort((a, b) => {
-      const timeA = a.date ? (typeof a.date.valueOf === 'function' ? a.date.valueOf() : new Date(a.date).getTime()) : 0;
-      const timeB = b.date ? (typeof b.date.valueOf === 'function' ? b.date.valueOf() : new Date(b.date).getTime()) : 0;
-      const diff = timeB - timeA;
-      if (diff !== 0) return diff;
-      return String(a.slug || a.title || '').localeCompare(String(b.slug || b.title || ''), 'zh-CN');
-    });
-
+    // The list doubles as a reading path. Media links use the same resolved posts.
     pages.push({
       path: `start-here/${topicId}/index.html`,
       layout: 'topic',
       data: {
         title: topic.title,
-        subtitle: topic.subtitle,
         description: topic.description,
-        hero: topic.hero,
+        intro: topic.intro,
+        showcase: topic.showcase,
+        series: topic.series,
+        features: curatedPosts.filter(item => item.feature),
+        repositories: topic.repositories,
         curated_posts: curatedPosts
       }
     });
