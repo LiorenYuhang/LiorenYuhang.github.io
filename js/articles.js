@@ -2,8 +2,10 @@
   const index = document.querySelector('.article-index');
   const filters = [...index.querySelectorAll('.article-filters a')];
   const groups = index.querySelectorAll('.article-year');
+  const combined = index.querySelector('.article-legacy');
+  const initial = index.querySelector('.article-filters [aria-current]') || combined;
   const entries = [...index.querySelectorAll('.article-entry')].map(link => ({
-    link, categories: JSON.parse(link.dataset.categories)
+    link, categories: JSON.parse(link.dataset.categories), initiallyHidden: link.hidden
   }));
 
   function select(filter) {
@@ -12,8 +14,9 @@
       if (tab === filter) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     }
-    for (const { link, categories } of entries) {
-      link.hidden = !!selected && !categories.includes(selected);
+    if (combined) combined.hidden = filter !== combined;
+    for (const { link, categories, initiallyHidden } of entries) {
+      link.hidden = filter === combined ? initiallyHidden : !!selected && !categories.includes(selected);
     }
     for (const group of groups) {
       group.hidden = !group.querySelector('.article-entry:not([hidden])');
@@ -32,6 +35,7 @@
     });
   }
   window.addEventListener('popstate', () => {
-    select(filters.find(tab => tab.pathname === location.pathname) || filters[0]);
+    // Back to an old bookmark must restore its server-rendered selection.
+    select(filters.find(tab => tab.pathname === location.pathname) || initial);
   });
 })();

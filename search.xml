@@ -13,7 +13,7 @@
       
       <categories>
           
-          <category> 技术前沿 </category>
+          <category> AI 应用 </category>
           
       </categories>
       
@@ -46,7 +46,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人研究 </category>
           
       </categories>
       
@@ -81,7 +81,7 @@
       
       <categories>
           
-          <category> 技术前沿 </category>
+          <category> AI 应用 </category>
           
       </categories>
       
@@ -116,7 +116,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人研究 </category>
           
       </categories>
       
@@ -129,13 +129,13 @@
             
             <tag> 6-PUS </tag>
             
+            <tag> PID控制 </tag>
+            
             <tag> ROS 2 </tag>
             
             <tag> 实机控制 </tag>
             
             <tag> 双IMU </tag>
-            
-            <tag> PID控制 </tag>
             
             <tag> LADRC </tag>
             
@@ -157,7 +157,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人工程 </category>
           
       </categories>
       
@@ -188,7 +188,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人工程 </category>
           
       </categories>
       
@@ -217,7 +217,7 @@
       
       <categories>
           
-          <category> 网站开发 </category>
+          <category> 开发实践 </category>
           
       </categories>
       
@@ -254,7 +254,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人工程 </category>
           
       </categories>
       
@@ -293,7 +293,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人研究 </category>
           
       </categories>
       
@@ -334,7 +334,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人研究 </category>
           
       </categories>
       
@@ -349,9 +349,9 @@
             
             <tag> 仿真 </tag>
             
-            <tag> PID控制 </tag>
-            
             <tag> Simscape </tag>
+            
+            <tag> PID控制 </tag>
             
             <tag> 自抗扰控制 </tag>
             
@@ -375,7 +375,7 @@
       
       <categories>
           
-          <category> 网站开发 </category>
+          <category> 开发实践 </category>
           
       </categories>
       
@@ -418,7 +418,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人研究 </category>
           
       </categories>
       
@@ -455,7 +455,7 @@
       
       <categories>
           
-          <category> 技术前沿 </category>
+          <category> AI 应用 </category>
           
       </categories>
       
@@ -488,7 +488,7 @@
       
       <categories>
           
-          <category> 机器人 </category>
+          <category> 机器人工程 </category>
           
       </categories>
       
@@ -523,16 +523,16 @@
       
       <categories>
           
-          <category> 网站开发 </category>
+          <category> 开发实践 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> Hexo </tag>
-            
             <tag> 教程 </tag>
+            
+            <tag> Hexo </tag>
             
             <tag> GitHub Pages </tag>
             
