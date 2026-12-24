@@ -11,25 +11,30 @@
     video.play().catch(() => {}); // The dialog still offers manual playback.
   }
 
-  for (const video of document.querySelectorAll('.guide-show figure:not([inert]) video')) {
-    playPreview(video);
+  function selectFeature(button) {
+    const active = document.getElementById(button.getAttribute('aria-controls'));
+    for (const option of switches) {
+      const panel = document.getElementById(option.getAttribute('aria-controls'));
+      panel.inert = panel !== active;
+      const video = panel.querySelector('video');
+      if (video) {
+        if (panel.inert) video.pause();
+        else playPreview(video);
+      }
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    for (const link of articles) {
+      link.classList.toggle('is-selected', link.getAttribute('href') === active.dataset.article);
+    }
   }
+
+  // Keep the active demo with this history entry, without changing the topic URL.
+  const saved = [...switches].find(button => button.getAttribute('aria-controls') === history.state?.topicPanel);
+  if (switches.length) selectFeature(saved || switches[0]);
   for (const button of switches) {
     button.addEventListener('click', () => {
-      const active = document.getElementById(button.getAttribute('aria-controls'));
-      for (const option of switches) {
-        const panel = document.getElementById(option.getAttribute('aria-controls'));
-        panel.inert = panel !== active;
-        const video = panel.querySelector('video');
-        if (video) {
-          if (panel.inert) video.pause();
-          else playPreview(video);
-        }
-        option.setAttribute('aria-pressed', String(option === button));
-      }
-      for (const link of articles) {
-        link.classList.toggle('is-selected', link.getAttribute('href') === active.dataset.article);
-      }
+      selectFeature(button);
+      history.replaceState({ ...history.state, topicPanel: button.getAttribute('aria-controls') }, '');
     });
   }
 
@@ -39,8 +44,9 @@
       const media = zoom.previousElementSibling;
       const isVideo = media.tagName === 'VIDEO';
       const original = viewer.querySelector('a');
-      original.href = media.currentSrc || media.src;
-      original.textContent = media.tagName === 'IMG' ? '查看原图 ↗' : '原速视频 ↗';
+      const source = zoom.closest('figure').querySelector('[data-original]');
+      original.href = source?.href || media.currentSrc || media.src;
+      original.textContent = source ? source.textContent.trim() + ' ↗' : '查看原图 ↗';
       viewer.append(media);
       viewer.showModal();
       if (isVideo) {

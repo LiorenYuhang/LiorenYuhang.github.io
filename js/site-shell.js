@@ -45,6 +45,32 @@
     outlineToggle.remove();
   }
 
+  const trail = document.querySelector('.page-trail');
+  if (trail) {
+    main.querySelector('.main-inner').prepend(trail);
+    const back = trail.querySelector('[data-reading-origin]');
+    if (back && document.referrer) {
+      const previous = new URL(document.referrer);
+      const path = previous.pathname;
+      const label = path.startsWith('/start-here/') ? '返回专题' :
+        path.startsWith('/tags/') ? '返回标签' :
+        /^\/(archives|categories)\//.test(path) ? '返回文章列表' : '';
+      if (previous.origin === location.origin && label) {
+        back.href = previous.pathname;
+        back.textContent = label;
+        // Restore scroll and selected demo only for a confirmed same-tab return.
+        back.addEventListener('click', event => {
+          const navigation = window.navigation;
+          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (navigation?.entries()[navigation.currentEntry.index - 1]?.url === previous.href) {
+            event.preventDefault();
+            history.back();
+          }
+        });
+      }
+    }
+  }
+
   // Keep NexT's search outside the sticky column and the mobile dialog.
   if (overlay) document.body.append(overlay);
   if (search) {
