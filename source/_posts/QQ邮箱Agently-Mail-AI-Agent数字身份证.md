@@ -3,7 +3,7 @@ title: QQ 邮箱 Agently Mail 内测初体验 — 给 AI Agent 一张数字身�
 permalink: QQ邮箱Agently-Mail-AI-Agent数字身份证/
 date: 2026-06-30 12:00:00
 tags: [AI Agent, QQ邮箱, Claude Code, Hermes, 技术前沿]
-categories: 技术前沿
+categories: AI 应用
 description: 腾讯刚内测上线的 Agently Mail（agent.qq.com）初体验——注册专属 Agent 邮箱，接入 Claude Code 和 Hermes，探索 AI 以独立身份自主收发邮件的全新交互范式。
 top_img:
 cover:

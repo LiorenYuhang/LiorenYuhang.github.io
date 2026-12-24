@@ -2,7 +2,7 @@
 title: 6-PUS Stewart并联机构研究（三）：从仿真到实机——ROS 2 控制系统设计与任务空间运动验证
 date: 2026-09-16 14:22:07
 tags: [Stewart平台, 并联机器人, 6-PUS, ROS 2, 实机控制, 逆运动学, 正运动学, 双IMU, 工作空间]
-categories: 机器人
+categories: 机器人研究
 description: 记录 6PUS Stewart 平台从仿真走向实机的过程：建立 ROS 2 任务空间控制、六轴连续 Servo、时间对齐与 FK 状态重建、双 IMU 感知，并用真实实验测量单自由度运行范围。
 mathjax: true
 ---

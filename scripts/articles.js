@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { previousNames, matchesCategory } = require('./article-categories');
 
 hexo.extend.filter.register('before_generate', () => {
   hexo.theme.setView('articles.njk', fs.readFileSync(
@@ -23,18 +24,35 @@ hexo.extend.filter.register('after_init', () => {
   }
 });
 
+// Old bookmarks still work on static hosts, even with JavaScript disabled.
+hexo.extend.generator.register('previous_categories', function(locals) {
+  const names = locals.categories.toArray().map(category => category.name);
+  const pages = [];
+  for (const old of new Set(previousNames.values())) {
+    const current = names.filter(name => previousNames.get(name) === old);
+    if (!current.length || names.includes(old)) continue;
+    pages.push({
+      path: this.config.category_dir + '/' + old + '/index.html',
+      layout: 'articles',
+      data: { category: current.length === 1 ? current[0] : old, combined: current.length > 1 }
+    });
+  }
+  return pages;
+});
+
 // Filter across the entire archive, including posts beyond the first page.
 hexo.extend.helper.register('article_index', function() {
   const selected = this.page.category;
+  const order = new Map([...previousNames.keys()].map((name, i) => [name, i]));
   const categories = this.site.categories.toArray()
-    .sort((a, b) => b.length - a.length || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    .sort((a, b) => (order.get(a.name) ?? order.size) - (order.get(b.name) ?? order.size));
   const years = new Map();
   this.site.posts.sort('-date').forEach(post => {
     const year = post.date.year();
     if (!years.has(year)) years.set(year, { year, rows: [], visible: false });
     const group = years.get(year);
     const names = post.categories.toArray().map(category => category.name);
-    const visible = !selected || names.includes(selected);
+    const visible = matchesCategory(names, selected);
     group.rows.push({ post, names, visible });
     if (visible) group.visible = true;
   });

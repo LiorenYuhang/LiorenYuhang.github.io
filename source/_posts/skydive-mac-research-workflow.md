@@ -4,7 +4,7 @@ date: 2026-12-15 22:46:19
 lang: zh-CN
 permalink: skydive-mac-research-workflow/
 tags: [Skydive, ChatGPT, AI Agent, macOS, 科研工作流]
-categories: 技术前沿
+categories: AI 应用
 description: "第一次在 Mac 上用 Skydive，我和 ChatGPT 看着同一块屏幕，边讨论边查论文，也一起整理了方案、搭了仿真框架。结合这次体验，聊聊它怎么操作电脑，以及做课题时哪些事还得自己验证。"
 ---
 

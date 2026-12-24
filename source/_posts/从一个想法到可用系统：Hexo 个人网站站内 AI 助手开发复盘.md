@@ -3,7 +3,7 @@ title: 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发�
 date: 2026-08-15
 description: 从一个网站界面功能的想法出发，记录我如何逐步构建基于 RAG、DeepSeek 与 Cloudflare 的站内 AI 助手，以及从 v1.0 到 v1.1 过程中遇到的检索、缓存、部署与 Markdown/LaTeX 渲染问题。
 categories:
-  - 网站开发
+  - 开发实践
 tags:
   - Hexo
   - Cloudflare Pages

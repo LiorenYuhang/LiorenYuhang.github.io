@@ -2,7 +2,7 @@
 title: 从一个 ROS 环境问题开始：Docker 入门、ROS 实践与真实硬件部署
 date: 2026-09-19 10:30:00
 tags: [ROS 2, Docker, Ubuntu, Jazzy, Lyrical, ROS 1, Noetic, 机器人]
-categories: 机器人
+categories: 机器人工程
 description: 从实验室一个真实 ROS 环境问题出发，完整记录 Docker 入门、多版本 ROS、Bind Mount、DDS、真实 IMU、Dockerfile 与 Compose 的实践过程。
 ---
 

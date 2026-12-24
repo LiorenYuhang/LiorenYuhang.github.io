@@ -4,6 +4,7 @@
  */
 'use strict';
 
+const { previousNames, matchesCategory, requestedCategory } = require('./article-categories');
 var CJK_RE = /[一-鿿㐀-䶿]+/g;
 var PUNCT_RE = /[，。！？、；：""''（）【】《》\s,!.?;:'"()\[\]{}]/g;
 var MIN_SCORE = 1;
@@ -44,6 +45,16 @@ function tokenize(text) {
 /* ================================================================
    Document-level metadata scoring (title, tags, categories)
    ================================================================ */
+// Preserve the former category signal for ordinary queries. A partial match
+// on a new word such as “研究” or “工程” must not boost an entire category.
+function categoryHit(doc, qNorm, selected) {
+  if (selected) return matchesCategory(doc.categories || [], selected);
+  return (doc.categories || []).some(function (name) {
+    var category = normalize(previousNames.get(name) || name);
+    return category.includes(qNorm) || (qNorm.length >= 2 && qNorm.includes(category));
+  });
+}
+
 function scoreDocumentMetadata(doc, qNorm, qTokens) {
   var score = 0;
   var reasons = [];
@@ -69,9 +80,7 @@ function scoreDocumentMetadata(doc, qNorm, qTokens) {
   if (tagHit) { score += 10; reasons.push('tag_match'); }
 
   // Category match (weight 8)
-  var catsN = (doc.categories || []).map(function (c) { return normalize(c); });
-  var catHit = catsN.some(function (c) { return c.indexOf(qNorm) !== -1 || (qNorm.length >= 2 && qNorm.indexOf(c) !== -1); });
-  if (catHit) { score += 8; reasons.push('category_match'); }
+  if (categoryHit(doc, qNorm, qTokens.category)) { score += 8; reasons.push('category_match'); }
 
   return { score: score, reasons: reasons };
 }
@@ -143,6 +152,10 @@ function search(query, documents, opts) {
   }
 
   var qTokens = tokenize(q);
+  qTokens.category = requestedCategory(q);
+  if (qTokens.category) {
+    documents = documents.filter(doc => matchesCategory(doc.categories || [], qTokens.category));
+  }
   // Split at fillers so overlapping pairs across them cannot create false evidence.
   var topic = q.replace(QUERY_FILLERS, ' ');
   qTokens.topicBigrams = topic === q ? qTokens.bigrams : tokenize(topic).bigrams;
@@ -254,9 +267,8 @@ function search(query, documents, opts) {
         if (isTopicList) {
           var qNorm = normalize(q);
           var tagsN = (s.doc.tags || []).map(function (t) { return normalize(t); });
-          var catsN = (s.doc.categories || []).map(function (c) { return normalize(c); });
           var hasTagMatch = tagsN.some(function (t) { return t.indexOf(qNorm) !== -1 || qNorm.indexOf(t) !== -1; });
-          var hasCatMatch = catsN.some(function (c) { return c.indexOf(qNorm) !== -1 || qNorm.indexOf(c) !== -1; });
+          var hasCatMatch = categoryHit(s.doc, qNorm, qTokens.category);
           var normTitle = normalize(s.doc.title);
           var hasTitleMatch = normTitle.indexOf(qNorm) !== -1;
           var hasStrongContent = s.score >= 12; // strong content match

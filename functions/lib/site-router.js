@@ -112,14 +112,16 @@ export function buildRecentArticlesAnswer(knowledgeBase) {
   return lines.join("\n");
 }
 
-export function buildAllArticlesAnswer(knowledgeBase) {
+export function buildAllArticlesAnswer(knowledgeBase, category) {
   const articles = collectArticles(knowledgeBase);
   if (!articles.length) return "当前网站还没有已发布的文章。";
 
   const groups = groupByCategory(articles);
-  const lines = ["本站目前共有 " + articles.length + " 篇文章，按分类如下："];
+  const lines = category
+    ? ["「" + category + "」共 " + articles.length + " 篇文章。"]
+    : ["本站目前共有 " + articles.length + " 篇文章，按分类如下："];
   groups.forEach(([cat, list]) => {
-    lines.push("【" + cat + "】" + list.length + " 篇：");
+    if (!category || groups.length > 1) lines.push("【" + cat + "】" + list.length + " 篇：");
     list.forEach((a, i) => lines.push(formatArticle(a, i)));
   });
   return lines.join("\n");

@@ -1,4 +1,5 @@
 import { search, dedupeByDocument } from "../../scripts/search.js";
+import { requestedCategory, matchesCategory } from "../../scripts/article-categories.js";
 import { buildSystemPrompt, buildUserPrompt, estimateTokens, trimReferencesToLimit } from "./prompt-builder.js";
 import { buildSources } from "./source-builder.js";
 import { classifySiteQuery, buildSiteOverviewAnswer, buildRecentArticlesAnswer, buildAllArticlesAnswer, buildArticleSources } from "./site-router.js";
@@ -150,13 +151,17 @@ export function createAssistantCore(opts) {
     // Site overview / article list: deterministic direct-return, no LLM / no RAG
     const siteKind = classifySiteQuery(q);
     if (siteKind) {
+      const category = siteKind === "all_articles" && requestedCategory(q);
+      const articles = category
+        ? knowledgeBase.filter(doc => matchesCategory(doc.categories || [], category))
+        : knowledgeBase;
       const answer = siteKind === "site_overview"
         ? buildSiteOverviewAnswer(knowledgeBase)
         : siteKind === "recent_articles"
           ? buildRecentArticlesAnswer(knowledgeBase)
-          : buildAllArticlesAnswer(knowledgeBase);
+          : buildAllArticlesAnswer(articles, category);
       meta.provider_result = siteKind + "_direct";
-      return r_async(rid, true, answer, buildArticleSources(knowledgeBase, 5), "success", meta);
+      return r_async(rid, true, answer, buildArticleSources(articles, 5), "success", meta);
     }
 
     // Contact info: deterministic direct-return from About page, no LLM / no RAG

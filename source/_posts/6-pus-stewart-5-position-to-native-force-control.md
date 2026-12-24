@@ -3,7 +3,7 @@ title: "6-PUS Stewart 并联机构研究（五）：从位置伺服到原生力�
 date: 2026-11-13 15:32:20
 lang: zh-CN
 tags: [Stewart平台, 并联机器人, 6-PUS, 位置伺服, 原生轴向力控, 实机控制]
-categories: 机器人
+categories: 机器人研究
 description: "从位置伺服、受力反馈辅助位置控制走到厂家原生轴向力控，记录 6-PUS 平台的 10 mm 升降往返与六自由度组合运动。"
 mathjax: true
 ---

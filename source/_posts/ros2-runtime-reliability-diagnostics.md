@@ -3,7 +3,7 @@ title: 能运行，不等于可靠运行：ROS 2 机器人系统的故障诊断�
 date: 2026-10-10 15:01:40
 permalink: 2026/10/10/ros2-runtime-reliability-diagnostics/
 tags: [ROS 2, 机器人系统, 串行通信, 运行时可靠性]
-categories: 机器人
+categories: 机器人工程
 description: 从真实 6PUS 机器人项目中的 UART 超时出发，通过分层测量、反馈时效性分析、驱动三进程架构与 Executor 故障定位，讨论如何验证 ROS 2 系统能否持续、及时、可靠地运行。
 ---
 

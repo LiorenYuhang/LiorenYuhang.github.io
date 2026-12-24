@@ -18,6 +18,9 @@
       <a href="{{ url_for(category.path) }}" data-category="{{ category.name | escape }}"{% if page.category == category.name %} aria-current="page"{% endif %}>{{ category.name | escape }}<small>{{ category.length }}</small></a>
     {% endfor %}
   </nav>
+  {% if page.combined %}
+    <p class="article-legacy" data-category="{{ page.category | escape }}">原「{{ page.category | escape }}」分类已拆分，当前显示两个分类的全部文章。</p>
+  {% endif %}
   {% for group in index.years %}
     <section class="article-year"{% if not group.visible %} hidden{% endif %}>
       <h2>{{ group.year }}</h2>
