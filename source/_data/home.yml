@@ -1,23 +1,6 @@
-intro:
-  title: 研究札记
-  subtitle: Robotics · Perception & Control · Medical Applications
-  description: 记录研究与实践中的思考、实现与迭代。
-start_here:
-  - title: 主动稳定与扰动抑制
-    description: 并联机构、姿态感知、主动补偿与智能控制
-    url: /start-here/active-stabilization/
-  - title: 机器人软件与系统工程
-    description: 软件架构、通信控制、设备集成与开发部署
-    url: /start-here/robotics-systems/
-  - title: 网站与 AI 工程实践
-    description: 个人数字系统、智能工具与科研工作流的持续构建
-    url: /start-here/web-ai/
-now:
-  - title: 6PUS 控制仿真
-    description: 主动稳定、扰动抑制与控制算法的建模、仿真及对比研究
-  - title: 6PUS ROS 2 实机控制
-    description: 运动学控制、双 IMU 姿态反馈与真实硬件闭环验证
-  - title: 超声设备调试与动物实验
-    description: 聚焦超声治疗设备调试、参数验证及动物实验研究
-
-# Edit this file to update the homepage selections and current work.
+# 与原图《朝》相同的完整画作（1080 × 1478）。
+artwork: /images/avatar.png
+question: 宇宙的目的是什么？
+credit: 刘慈欣《朝闻道》
+star_title: 望星人
+quote: “如果说那个原始人对宇宙的几分钟凝视是看到了一颗宝石，其后你们所谓的整个人类文明，不过是弯腰去拾它罢了。”
