@@ -203,57 +203,9 @@ code {
    About 页面
    ======================================== */
 
-html.is-about-page .site-title {
-  font-size: 18px !important;
-  line-height: 1.65;
-  opacity: 0.88;
-}
-
 html.is-about-page .post-header,
 html.is-about-page .post-title {
   text-align: left;
-}
-
-html.is-about-page .about-profile-card {
-  display: block !important;
-  margin: 1rem 0;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid #dedede;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-html.is-about-page .about-profile-card .site-author {
-  margin: 0;
-  text-align: left;
-}
-
-html.is-about-page .about-profile-card .site-author-image {
-  display: none;
-}
-
-.about-profile-name,
-.about-profile-role,
-.about-profile-focus {
-  margin: 0;
-}
-
-.about-profile-name {
-  font-size: 1.1em;
-  font-weight: 600;
-}
-
-.about-profile-role {
-  margin-top: 0.35rem;
-  color: #555;
-  font-size: 0.92em;
-}
-
-.about-profile-focus {
-  margin-top: 0.35rem;
-  color: #666;
-  font-size: 0.88em;
-  line-height: 1.6;
 }
 
 .about-intro {
@@ -358,6 +310,22 @@ html.is-about-page .about-profile-card .site-author-image {
   font-weight: 600;
 }
 
+@media (prefers-color-scheme: dark) {
+  html.is-about-page .about-intro,
+  html.is-about-page .about-tag,
+  html.is-about-page .research-focus-card {
+    background: var(--tint);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  html.is-about-page .about-kicker,
+  html.is-about-page .research-focus-marker,
+  html.is-about-page .research-focus-keywords {
+    color: var(--muted);
+  }
+}
+
 [data-theme="dark"] .research-focus-card {
   background: #25292d;
   border-color: #41474d;
@@ -456,17 +424,14 @@ html.is-about-page h2[id="专利-Patents"] + p + p + p > strong:first-child {
 }
 
 [data-theme="dark"] .about-intro,
-[data-theme="dark"] .about-project,
-[data-theme="dark"] .about-profile-card {
+[data-theme="dark"] .about-project {
   border-color: #444;
   background: rgba(30, 30, 46, 0.55);
 }
 
 [data-theme="dark"] .about-kicker,
 [data-theme="dark"] .about-tag,
-[data-theme="dark"] .about-project p,
-[data-theme="dark"] .about-profile-role,
-[data-theme="dark"] .about-profile-focus {
+[data-theme="dark"] .about-project p {
   color: #bbb;
 }
 

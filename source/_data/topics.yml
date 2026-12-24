@@ -3,44 +3,46 @@ active-stabilization:
   id: active-stabilization
   title: 主动稳定与扰动抑制
   description: 围绕运动平台在外部扰动和基座运动条件下的主动稳定控制问题，记录从机构建模、动力学仿真、状态感知到主动补偿与控制算法的研究过程。
-  intro: 手里的基座倾斜时，怎样让上盘尽量保持原来的朝向？我在 6-PUS Stewart 平台上装了两只惯性传感器（IMU），分别测量基座和上盘的姿态，再让六根电缸配合做反向补偿。
+  intro: 手持基座倾斜时，怎样让上盘保持原来的朝向？
   showcase:
     title: 实机演示
-    subtitle: Demos
+    subtitle: 6-PUS Stewart 系列
     layout: demos
+    directory: 研究路线
   series: Stewart
   posts:
     - id: 6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析
       heading: 机械结构与工作空间
-      summary: 从 SolidWorks 模型提取几何参数，求解正逆运动学，分析行程和关节摆角对工作空间的限制。
+      summary: 从三维模型提取几何参数，分析电缸行程和关节摆角如何限制工作空间。
     - id: 6-pus-stewart-2-simscape-pid-adrc
       heading: Simscape 动力学仿真
-      summary: 将六条支链的仿真输入从位移改为推力，比较独立 PID 与集中式 MIMO-LADRC 内环。
+      summary: 用推力驱动六条仿真支链，比较独立 PID 与集中式 MIMO-LADRC。
     - id: 6-pus-stewart-3-ros2-real-hardware
       heading: ROS 2 实机运动控制
-      summary: 把目标位姿换算成六轴指令，对齐编码器反馈，接入双 IMU，逐轴测量样机的运动范围。
+      summary: 把目标位姿换算成六轴指令，接入双 IMU，在样机上逐轴测量运动范围。
     - id: 6-pus-stewart-4-attitude-stabilization
       heading: 基座扰动下的主动姿态稳定
-      summary: 在姿态前馈基础上分别加入 PID 和 LADRC 反馈，观察手动扰动和偏心负载下的上盘响应。
+      summary: 用基座姿态做前馈，分别加入 PID 和 LADRC 反馈，比较上盘姿态误差。
       feature:
         image: /images/12-stewart-4/11-pid-toy-demonstration.gif
-        webp: /images/12-stewart-4/11-pid-toy-demonstration.webp
         width: 360
         height: 640
         alt: 手动倾斜基座时，动平台上的麻将保持直立
+        tab: 姿态稳定
         title: 主动姿态稳定
-        caption: 手动倾斜基座时，麻将仍立在上盘。要看三轴姿态误差有多大，可以对照原文的双 IMU 记录。
+        caption: 手动倾斜基座，上盘反向补偿，麻将仍保持直立。
         link: 阅读第四篇
     - id: 6-pus-stewart-5-position-to-native-force-control
       heading: 从位置伺服到原生力控
-      summary: 对比三种驱动方式，用编码器反馈重建 10 mm 升降往返和六自由度组合轨迹，分析跟踪误差。
+      summary: 比较三种驱动方式，用编码器反馈重建升降和六自由度组合轨迹。
       feature:
         video: /images/14-stewart-5/native-force-control-demo-original.mp4
         width: 720
         height: 1280
         alt: 六根电缸在原生轴向力控模式下驱动上盘运动，原速播放
+        tab: 原生力控
         title: 原生轴向力控
-        caption: 上位机根据位置误差给出各轴的目标力，六根电缸共同驱动上盘跟踪预设轨迹。
+        caption: 上位机按位置误差下发轴向力目标，六根电缸驱动上盘跟踪轨迹。
         link: 阅读第五篇
   repositories:
     - title: 位置伺服
@@ -57,66 +59,70 @@ robotics-systems:
   id: robotics-systems
   title: 机器人软件与系统工程
   description: 记录机器人软件从开发环境、通信链路、执行器与传感器接入，到 ROS 系统集成和真实硬件部署的工程实践。
-  intro: 六根电缸共用一条总线，反馈先后到达，控制器拿到的数据还够新吗？我在 ROS 2 里接入电缸和惯性传感器，分别记录各轴的指令发送和反馈时间，追查实机超时与停机的原因。
+  intro: 从驱动一根电缸到让整机可靠运行，怎样找出控制链路里的故障？
   showcase:
     title: 工程案例
-    subtitle: Case Studies
+    subtitle: ROS 2 工程实践
     layout: systems
+    directory: 工程实践
   posts:
     - id: 因时微型伺服电缸-ROS2控制-从UART到Modbus总线
       label: 执行器
       heading: 从单电缸 UART 直连到 Modbus 总线
-      summary: 拆分串口通信、协议解析和驱动接口，再用 RS485 总线上的从站地址区分多台电缸。
+      summary: 拆分串口收发、协议解析和驱动接口，用 RS485 总线上的从站地址区分多台电缸。
     - id: ros-docker-cross-ubuntu-development
       label: 部署
       heading: 在 Docker 里运行 ROS 和 IMU 驱动
-      summary: 在同一台 Ubuntu 主机上运行三套 ROS 环境，把 H30 串口映射进容器，在宿主机接收姿态数据。
+      summary: 在同一台 Ubuntu 主机上运行三套 ROS 环境，把 IMU 串口映射进容器，在宿主机读取姿态。
     - id: 6-pus-stewart-3-ros2-real-hardware
       label: 系统集成
       heading: ROS 2 六轴控制与双 IMU 接入
-      summary: 将位姿指令、轨迹整形和连续伺服串起来，按时间戳对齐六路反馈，再重建平台位姿。
+      summary: 串联位姿指令、轨迹整形和连续伺服，按时间戳对齐六路编码器反馈，重建平台位姿。
     - id: ros2-runtime-reliability-diagnostics
       label: 故障诊断
       heading: 从 UART 超时追到 ROS 2 回调调度
-      summary: 分开测量串口写入、队列查询和反馈延迟，复查驱动启动时序与 Executor 的命令处理情况。
+      summary: 对齐三个进程的日志，区分串口写入阻塞、反馈延迟和主进程的命令处理停顿。
       feature:
         image: /images/10-ros2-runtime-reliability/04-three-process-runtime.png
         width: 1520
         height: 1450
         alt: 驱动三进程架构，主进程接收命令，UART 子进程控制硬件，反馈桥向 ROS 2 发布状态
+        tab: 故障排查
         title: 串口还在收发，机器人为何停机？
-        caption: 对齐三个进程的日志后发现，停机前主进程已有一秒多没有成功发包，触发了超时保护。
+        caption: 串口进程仍在收发，主进程却已超过一秒没能成功发出新指令，触发了超时保护。对齐三个进程的日志后，我把排查重点转向 ROS 2 的回调调度。
         link: 查看故障排查
     - id: ros2-rmw-zenoh-0-13-0-benchmark
       label: 通信实测
       heading: Fast DDS、Cyclone DDS 与 Zenoh 实测
-      summary: 固定应用程序和 QoS，改变消息大小与发送节奏，比较延迟分布以及多次运行之间的波动。
+      summary: 固定应用程序和 QoS，改变消息大小与发送节奏，比较往返延迟分布和多次运行的波动。
       feature:
         image: /images/9-ros2-rmw-zenoh-0-13-0-benchmark/05-rtt-p99-back-to-back.png
         width: 1863
         height: 1176
         alt: 同机连续请求应答测试中三种 ROS 2 中间件的 P99 往返时间随消息载荷变化
+        tab: 通信实测
         title: 只看中位数，会错过哪些延迟？
-        caption: 同机连续收发 1 MiB 消息时，Fast DDS 的往返时间中位数低于 Zenoh，第 99 百分位数（P99）却更高，分别约为 24.26 ms 和 5.37 ms。
+        caption: 同机连续收发 1 MiB 消息时，Fast DDS 的往返时间中位数比 Zenoh 低，但 P99 达到 24.26 ms。相同条件下，Zenoh 的 P99 为 5.37 ms。
         link: 查看通信实测
     - id: 6-pus-stewart-4-attitude-stabilization
       label: 运行保护
       heading: 姿态补偿中的过流与输入过期
-      summary: 结合电缸电流、IMU 回调时间和故障记录，区分驱动保护、测量中断与目标衔接失败。
+      summary: 对照电缸电流、IMU 回调时间和故障记录，区分驱动保护、测量中断与目标衔接失败。
     - id: 6-pus-stewart-5-position-to-native-force-control
       label: 驱动接口
       heading: 从发送位置目标到发送轴向力目标
-      summary: 保留上层位姿计算，比较三套实机方案中上位机和电缸驱动器各自负责的控制环节。
+      summary: 对比三套实机方案，理清上位机和电缸驱动器各自负责哪些控制环节。
 
 web-ai:
   id: web-ai
   title: 网站与 AI 工程实践
   description: 记录个人数字系统、智能工具与科研工作流的设计、搭建、使用和持续迭代。
-  intro: 我用 Hexo 搭建了这个网站，又把公开文章做成知识库。读者问起“这篇文章讲了什么”，站内 AI 助手就能结合当前页面检索相关段落，回答时附上原文链接。
+  intro: 我用博客搭建站内知识库，也用 AI 查论文、写代码、整理科研任务。
   showcase:
     title: 使用实例
-    subtitle: In Practice
+    subtitle: 开发与科研工作流
     layout: workflows
+    directory: 实践文章
   posts:
     - id: 从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程
       label: 个人网站
@@ -125,35 +131,46 @@ web-ai:
     - id: 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘
       label: 站内问答
       heading: 给 Hexo 接入基于 RAG 的 AI 助手
-      summary: 将博客按章节切分，用 BM25 检索相关段落，按引用编号回查原文，并排查旧缓存导致的追问失败。
+      summary: 将文章按章节切分，用 BM25 检索相关段落，按引用编号回查原文，修复旧缓存引起的追问失败。
+      feature:
+        tab: 站内问答
+        image: /images/topics/web-ai/assistant-panel.png
+        width: 760
+        height: 642
+        alt: 本站文章页的 AI 助手面板，提供当前文章、网站内容和最新文章三个提问入口
+        title: AI 助手怎样知道我在读哪篇文章？
+        caption: 读者问“这篇文章讲了什么”时，助手会带上当前页面的地址，从站内知识库里优先检索这篇文章的相关段落。回答里的来源链接由服务器按编号回查。
+        link: 阅读开发复盘
     - id: 新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流
       label: 跨平台
-      heading: Windows、macOS 与 Linux 之间的 Git 工作流
-      summary: 在 Windows 和 Mac 上接力维护网站，用 Ubuntu 管理科研项目，换机时重建环境并配置 SSH。
+      heading: 在三套系统间切换 Git 工作环境
+      summary: 在 Windows 和 macOS 上接力维护网站，在 Ubuntu Linux 上管理科研项目，换机时重建环境并配置 SSH。
     - id: skydive-mac-research-workflow
       label: 科研工具
       heading: 用 Skydive 和 ChatGPT 一起操作 Mac
-      summary: 查论文、整理方案、搭建仿真框架时，哪些步骤可以交给 Agent，哪些结果还要自己验证？
+      summary: 从检索论文、讨论控制方案到搭建仿真框架，记录语音协作的用法和需要人工复核的环节。
       feature:
         image: /images/15-skydive/03-screen-and-voice.png
         width: 1650
         height: 993
         alt: OpenAI 示意图，对比逐次截图和 Skydive 连续接收屏幕与语音的方式
+        tab: 科研检索
         title: 在 Mac 上边讨论边查论文
-        caption: 用 Skydive 讨论控制方案时，我可以看着检索结果随时补充条件，让 ChatGPT 接着查找和下载论文。
+        caption: 我一边看 Mac 上的检索结果，一边用语音补充筛选条件，让 ChatGPT 接着查找、下载论文，再讨论控制方案和仿真思路。
         credit: 示意图来自 OpenAI
         link: 阅读 Skydive 实践
     - id: QQ邮箱Agently-Mail-AI-Agent数字身份证
       label: 邮件协作
       heading: 给 Claude Code 和 Hermes 各开一个邮箱
-      summary: 用 Agently Mail 测试发信、邮件摘要和跨 Agent 回复，记录在同一台电脑上切换账号的限制。
+      summary: 用 Agently Mail 实测收发邮件、摘要与跨 Agent 回复，记录单机切换账号的限制。
       feature:
         image: /images/3-QQagent/agent-mail-com2.png
         width: 541
         height: 290
         alt: Claude Code 的邮箱收到 Hermes 发来的请求，希望对方用 JSON 格式回复待办清单
+        tab: 邮件协作
         title: 两个 Agent 怎样用邮件协作？
-        caption: Hermes 发邮件提出任务，Claude Code 回信给出 JSON 待办清单。我在同一台电脑上手动切换账号，确认收发结果。
+        caption: 我用 Hermes 发出任务请求，再切换账号，让 Claude Code 回信给出 JSON 待办清单。两个 Agent 在同一台电脑上完成了这次邮件往来。
         link: 查看邮件实测
     - id: 我想给她完整的鱼生
       label: 本地部署

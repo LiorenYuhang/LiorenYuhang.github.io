@@ -3,87 +3,99 @@
 {% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
 {% block class %}index posts-expand{% endblock %}
 {% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% macro icon(name) %}
+  <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
+{% endmacro %}
+
 {% block content %}
-<div class="home-hub topic-page">
-  <header class="home-intro">
-    <h1>{{ page.title | escape }}</h1>
-    <p>{{ (page.intro or page.description) | escape }}</p>
-  </header>
+  <link rel="stylesheet" href="{{ url_for('/css/topic.css') }}">
+  {% set demos = page.showcase.layout == 'demos' %}
+  <div class="topic-guide{% if demos %} guide-demos{% endif %}">
+    <header class="guide-head">
+      <div class="guide-trail">
+        <a href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+        <span>{{ page.showcase.subtitle | escape }}</span>
+      </div>
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ (page.intro or page.description) | escape }}</p>
+      <svg class="guide-sketch" aria-hidden="true" viewBox="0 0 130 106">
+        <use href="{{ url_for('/images/home/linework.svg') }}#{{ page.topic_id | escape }}"/>
+      </svg>
+    </header>
 
-  {% if page.features.length %}
-  <section aria-labelledby="topic-showcase-title">
-    <h2 id="topic-showcase-title">{{ page.showcase.title | escape }} <span>/ {{ page.showcase.subtitle | escape }}</span></h2>
-    <div class="topic-features topic-{{ page.showcase.layout | escape }}">
-      {% for item in page.features %}
-        {% set media = item.feature %}
-        <figure>
-          {% if media.video %}
-            <video controls playsinline preload="metadata" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}">
-              <source src="{{ url_for(media.video) }}#t=0.1" type="video/mp4">
-              <a href="{{ url_for(media.video) }}">查看原速视频</a>
-            </video>
-          {% elseif media.webp %}
-            <picture>
-              <source srcset="{{ url_for(media.webp) }}" type="image/webp">
-              <img src="{{ url_for(media.image) }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">
-            </picture>
-          {% else %}
-            <a class="topic-image" href="{{ url_for(media.image) }}" target="_blank" rel="noopener" title="查看原图">
-              <img src="{{ url_for(media.image) }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" loading="lazy" decoding="async">
-            </a>
-          {% endif %}
-          <figcaption>
-            <h3>{{ media.title | escape }}</h3>
-            <p>{{ media.caption | escape }}</p>
-            <div class="topic-source">
-              <a href="{{ url_for(item.post.path) }}">{{ media.link | escape }}{% if not page.series %} <span aria-hidden="true">→</span>{% endif %}</a>
-              {% if media.video or media.webp %}
-                <a href="{{ url_for(media.video or media.image) }}" target="_blank" rel="noopener">{{ '原速视频' if media.video else '原始 GIF' }} <span aria-hidden="true">↗</span></a>
+    <div class="guide-body">
+      {% if page.features.length %}
+      <section class="guide-show" aria-label="{{ page.showcase.title | escape }}">
+        <div class="guide-switch" role="group" aria-label="切换{{ page.showcase.title | escape }}">
+          {% for item in page.features %}
+            <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="case-{{ loop.index }}">{{ (item.feature.tab or item.feature.title) | escape }}</button>
+          {% endfor %}
+        </div>
+        {% for item in page.features %}
+          {% set media = item.feature %}
+          <figure id="case-{{ loop.index }}" data-article="{{ url_for(item.post.path) }}"{% if not loop.first %} inert{% endif %}>
+            <div class="guide-media">
+              {% if media.video %}
+                <video muted loop playsinline preload="metadata" src="{{ url_for(media.video) }}#t=0.1" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}"></video>
+              {% else %}
+                <img src="{{ url_for(media.image) }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
               {% endif %}
-              {% if media.credit %}<small>{{ media.credit | escape }}</small>{% endif %}
+              <button type="button" class="guide-zoom" aria-haspopup="dialog" aria-label="放大查看{{ media.title | escape }}" title="放大查看">
+                <svg aria-hidden="true" class="home-icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
             </div>
-          </figcaption>
-        </figure>
-      {% endfor %}
+            <figcaption>
+              {% if not demos %}<h2>{{ media.title | escape }}</h2>{% endif %}
+              <p>{{ media.caption | escape }}</p>
+              <div class="guide-links">
+                <a href="{{ url_for(item.post.path) }}">{{ media.link | escape }}{{ icon('next') }}</a>
+                {% if demos %}
+                  <a href="{{ url_for(media.video or media.image) }}" target="_blank" rel="noopener">{{ '原速视频' if media.video else '原始 GIF' }}{{ icon('go') }}</a>
+                {% endif %}
+                {% if media.credit %}<small>{{ media.credit | escape }}</small>{% endif %}
+              </div>
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <section class="guide-directory" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">{{ page.showcase.directory | escape }}<small>{{ page.curated_posts | length }} 篇文章</small></h2>
+        <ol>
+          {% for item in page.curated_posts %}
+            {% set post = item.post %}
+            <li>
+              <a href="{{ url_for(post.path) }}" title="{{ post.title | escape }}"{% if page.features.length and post.path == page.features[0].post.path %} class="is-selected"{% endif %}>
+                {% if item.label %}<span class="guide-label">{{ item.label | escape }}</span>
+                {% else %}<span class="guide-number">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{% endif %}
+                <div>
+                  <h3>{{ (item.heading or post.title) | escape }}{% if item.feature %}<small>{{ '对应演示' if demos else '对应案例' }}</small>{% endif %}</h3>
+                  <p>{{ (item.summary or post.description or (strip_html(post.excerpt or post.content or '') | truncate(88))) | escape }}</p>
+                </div>
+                {{ icon('next') }}
+              </a>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
     </div>
-  </section>
-  {% endif %}
 
-  <section aria-labelledby="topic-posts-title">
-    <h2 id="topic-posts-title">
-      {% if page.series %}研究路线 <span>/ {{ page.series | escape }} 系列</span>
-      {% else %}专题文章 <span>/ Articles</span>{% endif %}
-    </h2>
-    <ol class="topic-reading">
-      {% for item in page.curated_posts %}
-        {% set post = item.post %}
-        <li>
-          <a href="{{ url_for(post.path) }}" title="{{ post.title | escape }}">
-            {% if item.label %}<span class="topic-label">{{ item.label | escape }}</span>
-            {% else %}<span class="topic-number">{{ loop.index }}</span>{% endif %}
-            <div>
-              <h3>{{ (item.heading or post.title) | escape }}</h3>
-              <p>{{ (item.summary or post.description or (strip_html(post.excerpt or post.content or '') | truncate(88))) | escape }}</p>
-            </div>
-            <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'YYYY-MM-DD') }}</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ol>
-  </section>
-
-  {% if page.repositories %}
-  <section aria-labelledby="topic-code-title">
-    <h2 id="topic-code-title">开源代码 <span>/ GitHub</span></h2>
-    {% for repo in page.repositories %}
-      <a class="topic-repo" href="{{ repo.url | escape }}" target="_blank" rel="noopener">
-        <strong>{{ repo.title | escape }}</strong>
-        <p>{{ repo.summary | escape }}</p>
-        <span class="topic-arrow" aria-hidden="true">↗</span>
-      </a>
-    {% endfor %}
-  </section>
-  {% endif %}
-</div>
+    {% if page.repositories %}
+      <section class="guide-code" aria-labelledby="guide-code-heading">
+        <h2 id="guide-code-heading">{{ icon('github') }}开源代码</h2>
+        {% for repo in page.repositories %}
+          <a href="{{ repo.url | escape }}" target="_blank" rel="noopener" title="{{ repo.summary | escape }}">{{ repo.title | escape }}{{ icon('go') }}</a>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </div>
+  <dialog id="guide-viewer" aria-label="放大查看">
+    <div class="guide-tools">
+      <a target="_blank" rel="noopener"></a>
+      <button type="button" class="home-close" aria-label="关闭预览">{{ icon('close') }}</button>
+    </div>
+  </dialog>
+  <script defer src="{{ url_for('/js/topic.js') }}"></script>
 {% endblock %}

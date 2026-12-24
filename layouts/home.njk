@@ -13,15 +13,6 @@
   {% set home = site.data.home %}
   <link rel="stylesheet" href="{{ url_for('/css/home.css') }}">
 
-  <div class="home-bar">
-    <img src="{{ url_for(theme.avatar.url) }}" width="32" height="32" alt="">
-    <strong>{{ config.author | escape }}</strong>
-    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 {{ icon('menu') }}</button>
-  </div>
-  <dialog id="home-menu" aria-label="站点导航">
-    <button type="button" class="home-close" aria-label="关闭菜单">{{ icon('close') }}</button>
-  </dialog>
-
   <header class="home-sky" style="--dawn: url('{{ url_for(home.artwork) }}')">
     <div class="home-question">
       <h2>{{ home.question | escape }}</h2>
@@ -84,7 +75,7 @@
       {% endfor %}
     </section>
   </div>
-  <script src="{{ url_for('/js/home.js') }}"></script>
+  <script defer src="{{ url_for('/js/home.js') }}"></script>
 {% else %}
   {% for post in page.posts.toArray() %}
     {{ partial('_macro/post.njk', {post: post, is_index: true}) }}

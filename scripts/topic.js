@@ -79,6 +79,7 @@ hexo.extend.generator.register('curated_topics', function(locals) {
       path: `start-here/${topicId}/index.html`,
       layout: 'topic',
       data: {
+        topic_id: topicId,
         title: topic.title,
         description: topic.description,
         intro: topic.intro,

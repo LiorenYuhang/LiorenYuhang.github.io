@@ -1,24 +1,27 @@
+{% macro icon(name) %}
+  <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
+{% endmacro %}
+
+  <div class="home-bar">
+    <img src="{{ url_for(theme.avatar.url) }}" width="32" height="32" alt="">
+    <strong>{{ config.author | escape }}</strong>
+    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 {{ icon('menu') }}</button>
+  </div>
+  <dialog id="home-menu" aria-label="站点导航">
+    <button type="button" class="home-close" aria-label="关闭菜单">{{ icon('close') }}</button>
+  </dialog>
+
+  <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
+  <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
+    <div class="outline-heading">
+      <strong id="outline-title">文章目录</strong>
+      <button type="button" class="home-close" aria-label="关闭目录">{{ icon('close') }}</button>
+    </div>
+  </dialog>
+<script src="{{ url_for('/js/site-shell.js') }}"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-// 把顶部菜单移到侧边栏-社交链接之前
-(function() {
-  var menu = document.querySelector('.site-nav');
-  var overview = document.querySelector('.site-overview-wrap');
-  if (menu && overview) {
-    menu.classList.add('sidebar-menu');
-    // 菜单插到社交链接之前（统计已隐藏，直接找社交链接）
-    var social = overview.querySelector('.links-of-author');
-    if (social) {
-      social.before(menu);
-    } else {
-      overview.appendChild(menu);
-    }
-  }
-})();
-</script>
-
 <script>
 // 邮箱点击复制到剪贴板
 (function() {
