@@ -67,37 +67,8 @@
 
 
 <script>document.title = "刘宇杭";</script>
-<script>
-(function() {
-  if (!location.pathname.includes('/about')) return;
-  document.documentElement.className += ' is-about-page';
+<link rel="stylesheet" href="/css/site-shell.css">
 
-  document.addEventListener('DOMContentLoaded', function() {
-    var overview = document.querySelector('.site-overview-wrap');
-    if (!overview) return;
-
-    var author = overview.querySelector('.site-author');
-    var links = overview.querySelector('.links-of-author');
-    if (author && !overview.querySelector('.about-profile-card')) {
-      var profile = document.createElement('div');
-      profile.className = 'about-profile-card';
-      overview.insertBefore(profile, author);
-      profile.appendChild(author);
-      author.innerHTML = '<p class="about-profile-name">刘宇杭</p><p class="about-profile-role">博士研究生</p><p class="about-profile-focus">Robotics ·<br><span style="white-space: nowrap;">Perception &amp; Control</span></p>';
-    }
-
-    if (links) links.remove();
-  });
-})();
-</script>
-<style>
-/* 关于页默认显示个人概览，隐藏文章目录 */
-html.is-about-page .site-overview-wrap { display: block !important; opacity: 1 !important; visibility: visible !important; height: auto !important; transform: none !important; }
-html.is-about-page .post-toc-wrap { display: none !important; }
-html.is-about-page .sidebar-nav { display: none !important; }
-html.is-about-page .sidebar-nav-overview { font-weight: bold; }
-html.is-about-page .sidebar-nav-toc { font-weight: normal; }
-</style>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -329,152 +300,217 @@ mjx-container[display="true"] + br {
 
     <div class="main-inner index posts-expand">
 
-<div class="home-hub topic-page">
-  <header class="home-intro">
-    <h1>网站与 AI 工程实践</h1>
-    <p>我用 Hexo 搭建了这个网站，又把公开文章做成知识库。读者问起“这篇文章讲了什么”，站内 AI 助手就能结合当前页面检索相关段落，回答时附上原文链接。</p>
-  </header>
-
+  <link rel="stylesheet" href="/css/topic.css">
   
-  <section aria-labelledby="topic-showcase-title">
-    <h2 id="topic-showcase-title">使用实例 <span>/ In Practice</span></h2>
-    <div class="topic-features topic-workflows">
+  <div class="topic-guide">
+    <header class="guide-head">
+      <div class="guide-trail">
+        <a href="/">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+返回首页</a>
+        <span>开发与科研工作流</span>
+      </div>
+      <h1>网站与 AI 工程实践</h1>
+      <p>我用博客搭建站内知识库，也用 AI 查论文、写代码、整理科研任务。</p>
+      <svg class="guide-sketch" aria-hidden="true" viewBox="0 0 130 106">
+        <use href="/images/home/linework.svg#web-ai"/>
+      </svg>
+    </header>
+
+    <div class="guide-body">
       
+      <section class="guide-show" aria-label="使用实例">
+        <div class="guide-switch" role="group" aria-label="切换使用实例">
+          
+            <button type="button" aria-pressed="true" aria-controls="case-1">站内问答</button>
+          
+            <button type="button" aria-pressed="false" aria-controls="case-2">科研检索</button>
+          
+            <button type="button" aria-pressed="false" aria-controls="case-3">邮件协作</button>
+          
+        </div>
         
-        <figure>
           
-            <a class="topic-image" href="/images/15-skydive/03-screen-and-voice.png" target="_blank" rel="noopener" title="查看原图">
-              <img src="/images/15-skydive/03-screen-and-voice.png" alt="OpenAI 示意图，对比逐次截图和 Skydive 连续接收屏幕与语音的方式" width="1650" height="993" loading="lazy" decoding="async">
-            </a>
-          
-          <figcaption>
-            <h3>在 Mac 上边讨论边查论文</h3>
-            <p>用 Skydive 讨论控制方案时，我可以看着检索结果随时补充条件，让 ChatGPT 接着查找和下载论文。</p>
-            <div class="topic-source">
-              <a href="/skydive-mac-research-workflow/">阅读 Skydive 实践 <span aria-hidden="true">→</span></a>
+          <figure id="case-1" data-article="/2026/08/14/%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E7%94%A8%E7%B3%BB%E7%BB%9F%EF%BC%9AHexo%20%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%AB%99%E5%86%85%20AI%20%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E5%A4%8D%E7%9B%98/">
+            <div class="guide-media">
               
-              <small>示意图来自 OpenAI</small>
+                <img src="/images/topics/web-ai/assistant-panel.png" alt="本站文章页的 AI 助手面板，提供当前文章、网站内容和最新文章三个提问入口" width="760" height="642" decoding="async">
+              
+              <button type="button" class="guide-zoom" aria-haspopup="dialog" aria-label="放大查看AI 助手怎样知道我在读哪篇文章？" title="放大查看">
+                <svg aria-hidden="true" class="home-icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
             </div>
-          </figcaption>
-        </figure>
-      
+            <figcaption>
+              <h2>AI 助手怎样知道我在读哪篇文章？</h2>
+              <p>读者问“这篇文章讲了什么”时，助手会带上当前页面的地址，从站内知识库里优先检索这篇文章的相关段落。回答里的来源链接由服务器按编号回查。</p>
+              <div class="guide-links">
+                <a href="/2026/08/14/%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E7%94%A8%E7%B3%BB%E7%BB%9F%EF%BC%9AHexo%20%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%AB%99%E5%86%85%20AI%20%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E5%A4%8D%E7%9B%98/">阅读开发复盘
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+</a>
+                
+                
+              </div>
+            </figcaption>
+          </figure>
         
-        <figure>
           
-            <a class="topic-image" href="/images/3-QQagent/agent-mail-com2.png" target="_blank" rel="noopener" title="查看原图">
-              <img src="/images/3-QQagent/agent-mail-com2.png" alt="Claude Code 的邮箱收到 Hermes 发来的请求，希望对方用 JSON 格式回复待办清单" width="541" height="290" loading="lazy" decoding="async">
-            </a>
-          
-          <figcaption>
-            <h3>两个 Agent 怎样用邮件协作？</h3>
-            <p>Hermes 发邮件提出任务，Claude Code 回信给出 JSON 待办清单。我在同一台电脑上手动切换账号，确认收发结果。</p>
-            <div class="topic-source">
-              <a href="/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/">查看邮件实测 <span aria-hidden="true">→</span></a>
+          <figure id="case-2" data-article="/skydive-mac-research-workflow/" inert>
+            <div class="guide-media">
               
+                <img src="/images/15-skydive/03-screen-and-voice.png" alt="OpenAI 示意图，对比逐次截图和 Skydive 连续接收屏幕与语音的方式" width="1650" height="993" decoding="async" loading="lazy">
               
+              <button type="button" class="guide-zoom" aria-haspopup="dialog" aria-label="放大查看在 Mac 上边讨论边查论文" title="放大查看">
+                <svg aria-hidden="true" class="home-icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
             </div>
-          </figcaption>
-        </figure>
+            <figcaption>
+              <h2>在 Mac 上边讨论边查论文</h2>
+              <p>我一边看 Mac 上的检索结果，一边用语音补充筛选条件，让 ChatGPT 接着查找、下载论文，再讨论控制方案和仿真思路。</p>
+              <div class="guide-links">
+                <a href="/skydive-mac-research-workflow/">阅读 Skydive 实践
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+</a>
+                
+                <small>示意图来自 OpenAI</small>
+              </div>
+            </figcaption>
+          </figure>
+        
+          
+          <figure id="case-3" data-article="/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/" inert>
+            <div class="guide-media">
+              
+                <img src="/images/3-QQagent/agent-mail-com2.png" alt="Claude Code 的邮箱收到 Hermes 发来的请求，希望对方用 JSON 格式回复待办清单" width="541" height="290" decoding="async" loading="lazy">
+              
+              <button type="button" class="guide-zoom" aria-haspopup="dialog" aria-label="放大查看两个 Agent 怎样用邮件协作？" title="放大查看">
+                <svg aria-hidden="true" class="home-icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <h2>两个 Agent 怎样用邮件协作？</h2>
+              <p>我用 Hermes 发出任务请求，再切换账号，让 Claude Code 回信给出 JSON 待办清单。两个 Agent 在同一台电脑上完成了这次邮件往来。</p>
+              <div class="guide-links">
+                <a href="/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/">查看邮件实测
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+</a>
+                
+                
+              </div>
+            </figcaption>
+          </figure>
+        
+      </section>
       
+
+      <section class="guide-directory" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">实践文章<small>6 篇文章</small></h2>
+        <ol>
+          
+            
+            <li>
+              <a href="/2026/06/10/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99-Hexo-NexT-GitHub-Pages-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" title="从零搭建个人网站：Hexo + NexT + GitHub Pages 完整教程">
+                <span class="guide-label">个人网站</span>
+                
+                <div>
+                  <h3>用 Hexo 和 NexT 搭建个人网站</h3>
+                  <p>从第一篇 Markdown 文章开始，配置主题、本地预览和 GitHub Pages 自动发布。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+            
+            <li>
+              <a href="/2026/08/14/%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E7%94%A8%E7%B3%BB%E7%BB%9F%EF%BC%9AHexo%20%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%AB%99%E5%86%85%20AI%20%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E5%A4%8D%E7%9B%98/" title="从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘" class="is-selected">
+                <span class="guide-label">站内问答</span>
+                
+                <div>
+                  <h3>给 Hexo 接入基于 RAG 的 AI 助手<small>对应案例</small></h3>
+                  <p>将文章按章节切分，用 BM25 检索相关段落，按引用编号回查原文，修复旧缓存引起的追问失败。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+            
+            <li>
+              <a href="/2026/09/27/%E6%96%B0-Mac-%E5%88%B0%E6%89%8B%E4%B9%8B%E5%90%8E-%E6%88%91%E9%87%8D%E6%96%B0%E6%95%B4%E7%90%86%E4%BA%86%E4%B8%80%E9%81%8D%E8%87%AA%E5%B7%B1%E7%9A%84-Git-%E5%B7%A5%E4%BD%9C%E6%B5%81/" title="新 Mac 到手之后，我重新整理了一遍自己的 Git 工作流">
+                <span class="guide-label">跨平台</span>
+                
+                <div>
+                  <h3>在三套系统间切换 Git 工作环境</h3>
+                  <p>在 Windows 和 macOS 上接力维护网站，在 Ubuntu Linux 上管理科研项目，换机时重建环境并配置 SSH。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+            
+            <li>
+              <a href="/skydive-mac-research-workflow/" title="Skydive 初体验 — 让 ChatGPT 和我一起操作 Mac">
+                <span class="guide-label">科研工具</span>
+                
+                <div>
+                  <h3>用 Skydive 和 ChatGPT 一起操作 Mac<small>对应案例</small></h3>
+                  <p>从检索论文、讨论控制方案到搭建仿真框架，记录语音协作的用法和需要人工复核的环节。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+            
+            <li>
+              <a href="/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/" title="QQ 邮箱 Agently Mail 内测初体验 — 给 AI Agent 一张数字身份证">
+                <span class="guide-label">邮件协作</span>
+                
+                <div>
+                  <h3>给 Claude Code 和 Hermes 各开一个邮箱<small>对应案例</small></h3>
+                  <p>用 Agently Mail 实测收发邮件、摘要与跨 Agent 回复，记录单机切换账号的限制。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+            
+            <li>
+              <a href="/yusheng-qq-digital-companion/" title="我想给她完整的“鱼生”">
+                <span class="guide-label">本地部署</span>
+                
+                <div>
+                  <h3>我想给她完整的“鱼生”</h3>
+                  <p>把 QQ 数字伙伴从 Mac 迁到 Windows，恢复长期记忆，换用 PyTorch 和 CUDA 在本地合成语音。</p>
+                </div>
+                
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+              </a>
+            </li>
+          
+        </ol>
+      </section>
     </div>
-  </section>
-  
 
-  <section aria-labelledby="topic-posts-title">
-    <h2 id="topic-posts-title">
-      专题文章 <span>/ Articles</span>
-    </h2>
-    <ol class="topic-reading">
-      
-        
-        <li>
-          <a href="/2026/06/10/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99-Hexo-NexT-GitHub-Pages-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/" title="从零搭建个人网站：Hexo + NexT + GitHub Pages 完整教程">
-            <span class="topic-label">个人网站</span>
-            
-            <div>
-              <h3>用 Hexo 和 NexT 搭建个人网站</h3>
-              <p>从第一篇 Markdown 文章开始，配置主题、本地预览和 GitHub Pages 自动发布。</p>
-            </div>
-            <time datetime="2026-06-10">2026-06-10</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-        
-        <li>
-          <a href="/2026/08/14/%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E7%94%A8%E7%B3%BB%E7%BB%9F%EF%BC%9AHexo%20%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%AB%99%E5%86%85%20AI%20%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E5%A4%8D%E7%9B%98/" title="从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘">
-            <span class="topic-label">站内问答</span>
-            
-            <div>
-              <h3>给 Hexo 接入基于 RAG 的 AI 助手</h3>
-              <p>将博客按章节切分，用 BM25 检索相关段落，按引用编号回查原文，并排查旧缓存导致的追问失败。</p>
-            </div>
-            <time datetime="2026-08-15">2026-08-15</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-        
-        <li>
-          <a href="/2026/09/27/%E6%96%B0-Mac-%E5%88%B0%E6%89%8B%E4%B9%8B%E5%90%8E-%E6%88%91%E9%87%8D%E6%96%B0%E6%95%B4%E7%90%86%E4%BA%86%E4%B8%80%E9%81%8D%E8%87%AA%E5%B7%B1%E7%9A%84-Git-%E5%B7%A5%E4%BD%9C%E6%B5%81/" title="新 Mac 到手之后，我重新整理了一遍自己的 Git 工作流">
-            <span class="topic-label">跨平台</span>
-            
-            <div>
-              <h3>Windows、macOS 与 Linux 之间的 Git 工作流</h3>
-              <p>在 Windows 和 Mac 上接力维护网站，用 Ubuntu 管理科研项目，换机时重建环境并配置 SSH。</p>
-            </div>
-            <time datetime="2026-09-27">2026-09-27</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-        
-        <li>
-          <a href="/skydive-mac-research-workflow/" title="Skydive 初体验 — 让 ChatGPT 和我一起操作 Mac">
-            <span class="topic-label">科研工具</span>
-            
-            <div>
-              <h3>用 Skydive 和 ChatGPT 一起操作 Mac</h3>
-              <p>查论文、整理方案、搭建仿真框架时，哪些步骤可以交给 Agent，哪些结果还要自己验证？</p>
-            </div>
-            <time datetime="2026-12-15">2026-12-15</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-        
-        <li>
-          <a href="/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/" title="QQ 邮箱 Agently Mail 内测初体验 — 给 AI Agent 一张数字身份证">
-            <span class="topic-label">邮件协作</span>
-            
-            <div>
-              <h3>给 Claude Code 和 Hermes 各开一个邮箱</h3>
-              <p>用 Agently Mail 测试发信、邮件摘要和跨 Agent 回复，记录在同一台电脑上切换账号的限制。</p>
-            </div>
-            <time datetime="2026-06-30">2026-06-30</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-        
-        <li>
-          <a href="/yusheng-qq-digital-companion/" title="我想给她完整的“鱼生”">
-            <span class="topic-label">本地部署</span>
-            
-            <div>
-              <h3>我想给她完整的“鱼生”</h3>
-              <p>把 QQ 数字伙伴从 Mac 迁到 Windows，恢复长期记忆，换用 PyTorch 和 CUDA 在本地合成语音。</p>
-            </div>
-            <time datetime="2026-10-24">2026-10-24</time>
-            <span class="topic-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      
-    </ol>
-  </section>
-
-  
-</div>
+    
+  </div>
+  <dialog id="guide-viewer" aria-label="放大查看">
+    <div class="guide-tools">
+      <a target="_blank" rel="noopener"></a>
+      <button type="button" class="home-close" aria-label="关闭预览">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+    </div>
+  </dialog>
+  <script defer src="/js/topic.js"></script>
 
 </div>
   </main>
@@ -513,27 +549,34 @@ mjx-container[display="true"] + br {
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
+
+
+  <div class="home-bar">
+    <img src="/images/avatar.png" width="32" height="32" alt="">
+    <strong>刘宇杭</strong>
+    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-menu"/></svg>
+</button>
+  </div>
+  <dialog id="home-menu" aria-label="站点导航">
+    <button type="button" class="home-close" aria-label="关闭菜单">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+  </dialog>
+
+  <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
+  <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
+    <div class="outline-heading">
+      <strong id="outline-title">文章目录</strong>
+      <button type="button" class="home-close" aria-label="关闭目录">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+    </div>
+  </dialog>
+<script src="/js/site-shell.js"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-// 把顶部菜单移到侧边栏-社交链接之前
-(function() {
-  var menu = document.querySelector('.site-nav');
-  var overview = document.querySelector('.site-overview-wrap');
-  if (menu && overview) {
-    menu.classList.add('sidebar-menu');
-    // 菜单插到社交链接之前（统计已隐藏，直接找社交链接）
-    var social = overview.querySelector('.links-of-author');
-    if (social) {
-      social.before(menu);
-    } else {
-      overview.appendChild(menu);
-    }
-  }
-})();
-</script>
-
 <script>
 // 邮箱点击复制到剪贴板
 (function() {

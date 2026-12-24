@@ -67,37 +67,8 @@
 
 
 <script>document.title = "刘宇杭";</script>
-<script>
-(function() {
-  if (!location.pathname.includes('/about')) return;
-  document.documentElement.className += ' is-about-page';
+<link rel="stylesheet" href="/css/site-shell.css">
 
-  document.addEventListener('DOMContentLoaded', function() {
-    var overview = document.querySelector('.site-overview-wrap');
-    if (!overview) return;
-
-    var author = overview.querySelector('.site-author');
-    var links = overview.querySelector('.links-of-author');
-    if (author && !overview.querySelector('.about-profile-card')) {
-      var profile = document.createElement('div');
-      profile.className = 'about-profile-card';
-      overview.insertBefore(profile, author);
-      profile.appendChild(author);
-      author.innerHTML = '<p class="about-profile-name">刘宇杭</p><p class="about-profile-role">博士研究生</p><p class="about-profile-focus">Robotics ·<br><span style="white-space: nowrap;">Perception &amp; Control</span></p>';
-    }
-
-    if (links) links.remove();
-  });
-})();
-</script>
-<style>
-/* 关于页默认显示个人概览，隐藏文章目录 */
-html.is-about-page .site-overview-wrap { display: block !important; opacity: 1 !important; visibility: visible !important; height: auto !important; transform: none !important; }
-html.is-about-page .post-toc-wrap { display: none !important; }
-html.is-about-page .sidebar-nav { display: none !important; }
-html.is-about-page .sidebar-nav-overview { font-weight: bold; }
-html.is-about-page .sidebar-nav-toc { font-weight: normal; }
-</style>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -805,27 +776,34 @@ mjx-container[display="true"] + br {
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
+
+
+  <div class="home-bar">
+    <img src="/images/avatar.png" width="32" height="32" alt="">
+    <strong>刘宇杭</strong>
+    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-menu"/></svg>
+</button>
+  </div>
+  <dialog id="home-menu" aria-label="站点导航">
+    <button type="button" class="home-close" aria-label="关闭菜单">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+  </dialog>
+
+  <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
+  <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
+    <div class="outline-heading">
+      <strong id="outline-title">文章目录</strong>
+      <button type="button" class="home-close" aria-label="关闭目录">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+    </div>
+  </dialog>
+<script src="/js/site-shell.js"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
-<script>
-// 把顶部菜单移到侧边栏-社交链接之前
-(function() {
-  var menu = document.querySelector('.site-nav');
-  var overview = document.querySelector('.site-overview-wrap');
-  if (menu && overview) {
-    menu.classList.add('sidebar-menu');
-    // 菜单插到社交链接之前（统计已隐藏，直接找社交链接）
-    var social = overview.querySelector('.links-of-author');
-    if (social) {
-      social.before(menu);
-    } else {
-      overview.appendChild(menu);
-    }
-  }
-})();
-</script>
-
 <script>
 // 邮箱点击复制到剪贴板
 (function() {
