@@ -60,7 +60,7 @@
 
   // Keep the theme's navigation links and handlers, changing only their icons.
   const icons = {
-    home: 'home', user: 'user', archive: 'post', th: 'category',
+    home: 'home', user: 'user', archive: 'post',
     tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
   };
   const sample = toggle.querySelector('svg');
@@ -75,7 +75,7 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     // NexT marks exact paths and taxonomy children. Include posts and topic pages.
-    const current = main.querySelector('.main-inner.post') ? '/archives/' :
+    const current = main.querySelector('.main-inner.post, .article-index, .main-inner.category') ? '/archives/' :
       main.querySelector('.topic-guide, .main-inner.index') ? '/' : null;
     if (current) nav.querySelector('a[href="' + current + '"]')?.classList.add('menu-item-active');
     nav.querySelector('.menu-item-active')?.setAttribute('aria-current', 'page');

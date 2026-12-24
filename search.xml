@@ -129,13 +129,13 @@
             
             <tag> 6-PUS </tag>
             
-            <tag> PID控制 </tag>
-            
             <tag> ROS 2 </tag>
             
             <tag> 实机控制 </tag>
             
             <tag> 双IMU </tag>
+            
+            <tag> PID控制 </tag>
             
             <tag> LADRC </tag>
             
@@ -312,11 +312,11 @@
             
             <tag> 实机控制 </tag>
             
+            <tag> 双IMU </tag>
+            
             <tag> 逆运动学 </tag>
             
             <tag> 正运动学 </tag>
-            
-            <tag> 双IMU </tag>
             
         </tags>
       
@@ -349,9 +349,9 @@
             
             <tag> 仿真 </tag>
             
-            <tag> Simscape </tag>
-            
             <tag> PID控制 </tag>
+            
+            <tag> Simscape </tag>
             
             <tag> 自抗扰控制 </tag>
             
