@@ -331,124 +331,166 @@ mjx-container[display="true"] + br {
 
 
   
-  <div class="home-hub">
-    <header class="home-intro">
-      <h2 class="home-page-title">研究札记</h2>
-      <p class="home-subtitle">Robotics · Perception &amp; Control · Medical Applications</p>
-      <p>记录研究与实践中的思考、实现与迭代。</p>
-    </header>
+  <link rel="stylesheet" href="/css/home.css">
+
+  <div class="home-bar">
+    <img src="/images/avatar.png" width="32" height="32" alt="">
+    <strong>刘宇杭</strong>
+    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-menu"/></svg>
+</button>
+  </div>
+  <dialog id="home-menu" aria-label="站点导航">
+    <button type="button" class="home-close" aria-label="关闭菜单">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+  </dialog>
+
+  <header class="home-sky" style="--dawn: url('/images/avatar.png')">
+    <div class="home-question">
+      <h2>宇宙的目的是什么？</h2>
+      <cite>刘慈欣《朝闻道》</cite>
+    </div>
+    <button type="button" id="home-star" aria-haspopup="dialog" aria-controls="stargazer" aria-label="望星人">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16 0C17.3 14 18 14.7 30 16C18 17.3 17.3 18 16 32C14.7 18 14 17.3 2 16C14 14.7 14.7 14 16 0Z"/>
+        <circle cx="16" cy="16" r="2.6"/>
+      </svg>
+      <span>望星人</span>
+    </button>
+  </header>
+
+  <dialog id="stargazer" aria-labelledby="stargazer-title" aria-describedby="stargazer-quote">
+    <div class="home-book">
+      <button type="button" class="home-close" aria-label="关闭望星人">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+      <img src="/images/avatar.png" width="1080" height="1478" alt="《朝》，一个人坐在篝火旁，仰望划过夜空的流星">
+      <div class="home-story">
+        <h2 id="stargazer-title">望星人</h2>
+        <div class="home-divider" aria-hidden="true">✦</div>
+        <blockquote id="stargazer-quote">“如果说那个原始人对宇宙的几分钟凝视是看到了一颗宝石，其后你们所谓的整个人类文明，不过是弯腰去拾它罢了。”</blockquote>
+        <cite>刘慈欣《朝闻道》</cite>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="home-body">
     <section id="start-here" aria-labelledby="home-start-title">
-      <h2 id="home-start-title">必看 <span>/ Start Here</span></h2>
-      <div class="home-start-grid">
+      <h2 id="home-start-title">必看 <small>Start Here</small></h2>
+      <div class="home-chapters">
         
-          <a class="home-start-card" href="/start-here/active-stabilization/">
-            <h3>主动稳定与扰动抑制</h3>
-            <p>并联机构、姿态感知、主动补偿与智能控制</p>
-            <span class="home-view">查看 <span aria-hidden="true">→</span></span>
+          <a class="home-chapter" href="/start-here/active-stabilization/">
+            <strong>主动稳定与扰动抑制</strong>
+            <small>5 篇文章</small>
+            
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+            <svg aria-hidden="true" class="home-sketch" viewBox="0 0 130 106">
+              <use href="/images/home/linework.svg#active-stabilization"/>
+            </svg>
           </a>
         
-          <a class="home-start-card" href="/start-here/robotics-systems/">
-            <h3>机器人软件与系统工程</h3>
-            <p>软件架构、通信控制、设备集成与开发部署</p>
-            <span class="home-view">查看 <span aria-hidden="true">→</span></span>
+          <a class="home-chapter" href="/start-here/robotics-systems/">
+            <strong>机器人软件与系统工程</strong>
+            <small>7 篇文章</small>
+            
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+            <svg aria-hidden="true" class="home-sketch" viewBox="0 0 130 106">
+              <use href="/images/home/linework.svg#robotics-systems"/>
+            </svg>
           </a>
         
-          <a class="home-start-card" href="/start-here/web-ai/">
-            <h3>网站与 AI 工程实践</h3>
-            <p>个人数字系统、智能工具与科研工作流的持续构建</p>
-            <span class="home-view">查看 <span aria-hidden="true">→</span></span>
+          <a class="home-chapter" href="/start-here/web-ai/">
+            <strong>网站与 AI 工程实践</strong>
+            <small>6 篇文章</small>
+            
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+
+            <svg aria-hidden="true" class="home-sketch" viewBox="0 0 130 106">
+              <use href="/images/home/linework.svg#web-ai"/>
+            </svg>
           </a>
         
       </div>
     </section>
-    <section aria-labelledby="home-now-title">
-      <h2 id="home-now-title">最近在做 <span>/ Now</span></h2>
-      <dl class="home-now">
-        
-          <div><dt>6PUS 控制仿真</dt><dd>主动稳定、扰动抑制与控制算法的建模、仿真及对比研究</dd></div>
-        
-          <div><dt>6PUS ROS 2 实机控制</dt><dd>运动学控制、双 IMU 姿态反馈与真实硬件闭环验证</dd></div>
-        
-          <div><dt>超声设备调试与动物实验</dt><dd>聚焦超声治疗设备调试、参数验证及动物实验研究</dd></div>
-        
-      </dl>
-    </section>
     <section aria-labelledby="home-latest-title">
-      <h2 id="home-latest-title">最新文章 <span>/ Latest Posts</span></h2>
+      <div class="home-heading">
+        <h2 id="home-latest-title">最新文章 <small>Latest Posts</small></h2>
+        <a href="/archives/">全部文章 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+</a>
+      </div>
       
-        <article class="home-post">
+        <article class="home-row">
+          <time datetime="2026-12-15">2026.12.15</time>
           <h3><a href="/skydive-mac-research-workflow/">Skydive 初体验 — 让 ChatGPT 和我一起操作 Mac</a></h3>
-          <div class="home-post-meta">
-            <time datetime="2026-12-15">2026-12-15</time>
+          <span class="home-categories">
             
-              · <a href="/categories/%E6%8A%80%E6%9C%AF%E5%89%8D%E6%B2%BF/">技术前沿</a>
+              <a href="/categories/%E6%8A%80%E6%9C%AF%E5%89%8D%E6%B2%BF/">技术前沿</a>
             
-          </div>
+          </span>
           
-            
-          
-          <p class="home-excerpt">第一次在 Mac 上用 Skydive，我和 ChatGPT 看着同一块屏幕，边讨论边查论文，也一起整理了方案、搭了仿真框架。结合这次体验，聊聊它怎么操作电脑，以及做课题时哪些事还得自己验证。</p>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+
         </article>
       
-        <article class="home-post">
+        <article class="home-row">
+          <time datetime="2026-11-13">2026.11.13</time>
           <h3><a href="/2026/11/13/6-pus-stewart-5-position-to-native-force-control/">6-PUS Stewart 并联机构研究（五）：从位置伺服到原生力控</a></h3>
-          <div class="home-post-meta">
-            <time datetime="2026-11-13">2026-11-13</time>
+          <span class="home-categories">
             
-              · <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
+              <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
             
-          </div>
+          </span>
           
-            
-          
-          <p class="home-excerpt">从位置伺服、受力反馈辅助位置控制走到厂家原生轴向力控，记录 6-PUS 平台的 10 mm 升降往返与六自由度组合运动。</p>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+
         </article>
       
-        <article class="home-post">
+        <article class="home-row">
+          <time datetime="2026-10-24">2026.10.24</time>
           <h3><a href="/yusheng-qq-digital-companion/">我想给她完整的“鱼生”</a></h3>
-          <div class="home-post-meta">
-            <time datetime="2026-10-24">2026-10-24</time>
+          <span class="home-categories">
             
-              · <a href="/categories/%E6%8A%80%E6%9C%AF%E5%89%8D%E6%B2%BF/">技术前沿</a>
+              <a href="/categories/%E6%8A%80%E6%9C%AF%E5%89%8D%E6%B2%BF/">技术前沿</a>
             
-          </div>
+          </span>
           
-            
-          
-          <p class="home-excerpt">出差结束，我在 QQ 里养起了大肥鱼。从她在聊天中提出的头像要求，到专属声线、长期记忆和已经搬进的 Windows 新家，记下大肥鱼来到 QQ、慢慢有了自己日常的故事。</p>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+
         </article>
       
-        <article class="home-post">
+        <article class="home-row">
+          <time datetime="2026-10-12">2026.10.12</time>
           <h3><a href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/">6-PUS Stewart并联机构研究（四）：主动姿态稳定——控制方案对比与工程实践</a></h3>
-          <div class="home-post-meta">
-            <time datetime="2026-10-12">2026-10-12</time>
+          <span class="home-categories">
             
-              · <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
+              <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
             
-          </div>
+          </span>
           
-            
-          
-          <p class="home-excerpt">基于双 IMU 与共同的 SO(3) 前馈链路，比较 6-PUS Stewart 实机的 PID、LADRC 姿态残差控制，分析人工扰动、输出限幅、偏心负载、过流与输入时效对控制效果和运行可靠性的影响。</p>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+
         </article>
       
-        <article class="home-post">
+        <article class="home-row">
+          <time datetime="2026-10-10">2026.10.10</time>
           <h3><a href="/2026/10/10/ros2-runtime-reliability-diagnostics/">能运行，不等于可靠运行：ROS 2 机器人系统的故障诊断与工程实践</a></h3>
-          <div class="home-post-meta">
-            <time datetime="2026-10-10">2026-10-10</time>
+          <span class="home-categories">
             
-              · <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
+              <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/">机器人</a>
             
-          </div>
+          </span>
           
-            
-          
-          <p class="home-excerpt">从真实 6PUS 机器人项目中的 UART 超时出发，通过分层测量、反馈时效性分析、驱动三进程架构与 Executor 故障定位，讨论如何验证 ROS 2 系统能否持续、及时、可靠地运行。</p>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+
         </article>
       
-      <a class="home-all" href="/archives/">查看全部文章 <span aria-hidden="true">→</span></a>
     </section>
   </div>
+  <script src="/js/home.js"></script>
 
 
 </div>
