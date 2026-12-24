@@ -249,6 +249,45 @@ html:has(.main dialog:modal) { overflow: hidden; }
   .back-to-top span { display: none; }
 }
 
+/* Keep the return links above the page title, outside NexT's animated content. */
+.main .main-inner.article-index:has(> .page-trail) { padding-top: 0; }
+/* NexT otherwise treats the first post after a nav as a second card. */
+.main .main-inner:not(.index) .page-trail + .post-block {
+  padding-top: 0;
+  margin-top: 0;
+  box-shadow: none;
+}
+.page-trail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(16px, 1.25vw, 32px) var(--pad) 8px;
+  font-size: clamp(13px, .88vw, 17px);
+  line-height: 1.5;
+}
+.article-index .page-trail { padding-inline: 0; }
+.main .main-inner .page-trail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--blue);
+  border: 0;
+  text-decoration: none;
+}
+.page-trail .home-icon { transform: rotate(180deg); }
+.page-trail a + a::before {
+  content: "";
+  height: 1.1em;
+  border-left: 1px solid #8098af73;
+  margin-right: 8px;
+}
+.main .main-inner .page-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) {
+  .page-trail { padding-block: 10px 6px; }
+  .main .main-inner .page-trail a { min-height: 40px; }
+}
+
 /* Keep reading widths independent of the illustrated index and topic pages. */
 .main-inner.index { container-type: inline-size; }
 .main-inner:not(.index) { min-width: 0; }

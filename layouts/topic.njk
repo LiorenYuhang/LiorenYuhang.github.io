@@ -36,8 +36,8 @@
           {% set media = item.feature %}
           <figure id="case-{{ loop.index }}" data-article="{{ url_for(item.post.path) }}"{% if not loop.first %} inert{% endif %}>
             <div class="guide-media">
-              {% if media.video %}
-                <video muted loop playsinline preload="metadata" src="{{ url_for(media.video) }}#t=0.1" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}"></video>
+              {% if media.preview or media.video %}
+                <video muted loop playsinline preload="metadata" src="{{ url_for(media.preview or media.video) }}#t=0.1" width="{{ media.width }}" height="{{ media.height }}" aria-label="{{ media.alt | escape }}"></video>
               {% else %}
                 <img src="{{ url_for(media.image) }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
               {% endif %}
@@ -51,7 +51,7 @@
               <div class="guide-links">
                 <a href="{{ url_for(item.post.path) }}">{{ media.link | escape }}{{ icon('next') }}</a>
                 {% if demos %}
-                  <a href="{{ url_for(media.video or media.image) }}" target="_blank" rel="noopener">{{ '原速视频' if media.video else '原始 GIF' }}{{ icon('go') }}</a>
+                  <a data-original href="{{ url_for(media.video or media.image) }}" target="_blank" rel="noopener">{{ '原速视频' if media.video else '原始 GIF' }}{{ icon('go') }}</a>
                 {% endif %}
                 {% if media.credit %}<small>{{ media.credit | escape }}</small>{% endif %}
               </div>

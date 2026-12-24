@@ -25,6 +25,7 @@ active-stabilization:
       summary: 用基座姿态做前馈，分别加入 PID 和 LADRC 反馈，比较上盘姿态误差。
       feature:
         image: /images/12-stewart-4/11-pid-toy-demonstration.gif
+        preview: /images/topics/active-stabilization/attitude-preview.mp4
         width: 360
         height: 640
         alt: 手动倾斜基座时，动平台上的麻将保持直立
@@ -37,6 +38,7 @@ active-stabilization:
       summary: 比较三种驱动方式，用编码器反馈重建升降和六自由度组合轨迹。
       feature:
         video: /images/14-stewart-5/native-force-control-demo-original.mp4
+        preview: /images/topics/active-stabilization/force-preview.mp4
         width: 720
         height: 1280
         alt: 六根电缸在原生轴向力控模式下驱动上盘运动，原速播放

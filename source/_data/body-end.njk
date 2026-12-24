@@ -18,6 +18,16 @@
       <button type="button" class="home-close" aria-label="关闭目录">{{ icon('close') }}</button>
     </div>
   </dialog>
+  {% if is_archive() or is_category() or is_post() or is_tag() or page.type == 'tags' or page.type == 'about' %}
+    <nav class="page-trail" aria-label="返回导航">
+      <a href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+      {% if is_post() %}
+        <a href="{{ url_for(config.archive_dir + '/') }}" data-reading-origin>文章列表</a>
+      {% elif is_tag() %}
+        <a href="{{ url_for(config.tag_dir + '/') }}">全部标签</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 <script src="{{ url_for('/js/site-shell.js') }}"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
