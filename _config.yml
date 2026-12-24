@@ -96,7 +96,10 @@ pagination_dir: page
 ## include:/exclude: options only apply to the 'source/' folder
 include:
 exclude:
+# NexT reads the shell partials directly. Hexo's data pass has no page helpers.
 ignore:
+  - '**/source/_data/head.njk'
+  - '**/source/_data/body-end.njk'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

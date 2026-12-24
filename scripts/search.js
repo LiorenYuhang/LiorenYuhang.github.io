@@ -7,6 +7,8 @@
 var CJK_RE = /[一-鿿㐀-䶿]+/g;
 var PUNCT_RE = /[，。！？、；：""''（）【】《》\s,!.?;:'"()\[\]{}]/g;
 var MIN_SCORE = 1;
+// Conversational framing alone is not evidence of the subject of a question.
+var QUERY_FILLERS = /今天|昨天|明天|最近|现在|目前|我想|想要|请问|帮我|看看|一下|喜欢|什么|怎么|如何|哪些/g;
 var CURRENT_PAGE_TERMS = /(这篇文章|当前页面|本文|这里主要讲什么|本页|此页)/;
 var LIST_INTENT_TERMS = /(有哪些.*文章|哪些.*文章|文章列表|网站.*有哪些.*内容|分类.*有哪些|类有.*哪些)/;
 // Summary intent: "what is this page/article about" — trigger summary ordering
@@ -106,7 +108,11 @@ function scoreChunkRelevance(doc, qNorm, qTokens) {
   // Raw substring in content (weight 1, min 3 chars)
   if (qNorm.length >= 3 && doc.content.indexOf(qNorm) !== -1) { score += 2; reasons.push('content_raw'); }
 
-  return { score: score, reasons: reasons };
+  // Only reject matches supported entirely by conversational pairs. Keep the
+  // original weights when a heading, full phrase, word or topic pair matches.
+  var onlyFillers = bgHits > 0 && score === bgHits &&
+    !qTokens.topicBigrams.some(function (b) { return dBgSet[b]; });
+  return { score: score, reasons: reasons, onlyFillers: onlyFillers };
 }
 
 /* ================================================================
@@ -136,13 +142,16 @@ function search(query, documents, opts) {
     if (!currentDocs.length) return []; // URL not in knowledge base
   }
 
-  // Tokenize once
   var qTokens = tokenize(q);
+  // Split at fillers so overlapping pairs across them cannot create false evidence.
+  var topic = q.replace(QUERY_FILLERS, ' ');
+  qTokens.topicBigrams = topic === q ? qTokens.bigrams : tokenize(topic).bigrams;
 
   // Score each chunk: document metadata + chunk relevance
   var scored = documents.map(function (doc) {
     var metaScore = scoreDocumentMetadata(doc, qNorm, qTokens);
     var chunkScore = scoreChunkRelevance(doc, qNorm, qTokens);
+    if (!metaScore.score && chunkScore.onlyFillers) return null;
     var totalScore = metaScore.score + chunkScore.score;
     var allReasons = metaScore.reasons.concat(chunkScore.reasons);
 
@@ -175,7 +184,7 @@ function search(query, documents, opts) {
 
   // Filter: must pass score threshold AND (metadata match OR content signal OR current-page)
   scored = scored.filter(function (s) {
-    if (s.score < threshold) return false;
+    if (!s || s.score < threshold) return false;
     if (s.metaScore >= 8) return true;
     if (s.passesContentThreshold) return true;
     // Current-page query: lower bar for same-URL docs

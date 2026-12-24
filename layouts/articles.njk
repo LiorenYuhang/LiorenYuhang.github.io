@@ -1,0 +1,36 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}{% if page.category %}{{ page.category | escape }} · {% endif %}文章 | {{ title }}{% endblock %}
+{% block class %}article-index{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% block content %}
+  {% set index = article_index() %}
+  <link rel="stylesheet" href="{{ url_for('/css/articles.css') }}">
+  <header class="articles-heading">
+    <h1>文章</h1>
+    <small lang="en">Articles</small>
+    <span>{{ index.categories.length }} 个分类 · {{ site.posts.length }} 篇文章</span>
+  </header>
+  <nav class="article-filters" aria-label="按分类筛选文章">
+    <a href="{{ url_for(config.archive_dir + '/') }}" data-category=""{% if not page.category %} aria-current="page"{% endif %}>全部<small>{{ site.posts.length }}</small></a>
+    {% for category in index.categories %}
+      <a href="{{ url_for(category.path) }}" data-category="{{ category.name | escape }}"{% if page.category == category.name %} aria-current="page"{% endif %}>{{ category.name | escape }}<small>{{ category.length }}</small></a>
+    {% endfor %}
+  </nav>
+  {% for group in index.years %}
+    <section class="article-year"{% if not group.visible %} hidden{% endif %}>
+      <h2>{{ group.year }}</h2>
+      {% for row in group.rows %}
+        {% set post = row.post %}
+        <a class="article-entry" href="{{ url_for(post.path) }}" data-categories="{{ row.names | dump | escape }}"{% if not row.visible %} hidden{% endif %}>
+          <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'MM.DD') }}</time>
+          <span class="article-name">{{ post.title | escape }}</span>
+          <span class="article-category">{{ row.names | join(' · ') | escape }}</span>
+          <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-next"/></svg>
+        </a>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <script defer src="{{ url_for('/js/articles.js') }}"></script>
+{% endblock %}
