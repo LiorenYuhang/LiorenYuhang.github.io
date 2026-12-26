@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement;
   const main = document.querySelector('.main');
+  const column = main.querySelector('.column');
   const nav = main.querySelector('.sidebar-menu');
   const links = [...nav.querySelectorAll('.menu-item a[href]')];
   if (!links.length) return;
@@ -8,7 +9,8 @@
   const contacts = main.querySelector('.links-of-author');
   const drawer = document.getElementById('home-menu');
   const menuButton = main.querySelector('[aria-controls="home-menu"]');
-  const parts = document.getElementById('navigation-parts').content;
+  const template = document.getElementById('navigation-parts');
+  const parts = template.content;
   const themeButton = parts.querySelector('.theme-switch');
   const track = parts.querySelector('.nav-motion');
   const cord = track.querySelector('.nav-cord');
@@ -29,13 +31,25 @@
   const mix = (a, b, ratio) => a + (b - a) * ratio;
   const last = links.length - 1;
   const path = location.pathname.replace(/index\.html$/, '');
-  const section = main.querySelector('.post.main-inner, .article-index, .main-inner.category')
-    ? '/archives/' : path;
+  const section = template.hasAttribute('data-articles') ? '/archives/' : path;
   const current = Math.max(0, links.findIndex(link => section === link.pathname ||
     (link.pathname !== '/' && section.startsWith(link.pathname))));
   links[current].setAttribute('aria-current', 'page');
   nav.setAttribute('aria-label', '站点导航');
   nav.prepend(track);
+  const icons = {
+    home: 'home', user: 'user', archive: 'post',
+    tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
+  };
+  const sample = menuButton.querySelector('svg');
+  const sprite = sample.querySelector('use').getAttribute('href').split('#')[0];
+  for (const [name, id] of Object.entries(icons)) {
+    const original = column.querySelector(`.site-nav .fa-${name}, .links-of-author .fa-${name}`);
+    if (!original) continue;
+    const icon = sample.cloneNode(true);
+    icon.querySelector('use').setAttribute('href', sprite + '#i-' + id);
+    original.replaceWith(icon);
+  }
   for (const link of links) {
     link.draggable = false;
     const title = document.createElement('span');
@@ -43,7 +57,7 @@
     link.replaceChildren(...link.querySelectorAll('svg'), title);
   }
 
-  let horizontal, step, edge, frame, travel, drag, pending, skipClick = false;
+  let horizontal, step, edge, frame, travel, drag, pending, fallback, skipClick = false;
   let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
@@ -53,7 +67,7 @@
       main.append(nav);
       menuButton.before(themeButton);
     } else {
-      contacts.before(nav);
+      if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
     }
     measure();
@@ -169,6 +183,9 @@
     }
     if (travel) advance(now);
     draw();
+    // Keep the main movement in one document. The short settling bounce can
+    // continue while the browser loads the destination.
+    if (pending && (!travel || travel.elapsed >= travel.duration)) follow();
     if (night !== goal || travel) schedule();
     if (night === goal) root.classList.remove('theme-changing');
   }
@@ -196,50 +213,62 @@
   window.addEventListener('storage', event => { if (event.key === 'lyh-theme') syncTheme(); });
   reduced.addEventListener('change', () => { settle(current); applyTheme(!!goal, false); });
 
-  // Keep real links and native browser history. Hand only the unfinished motion
-  // to the next document, using the last drawn frame rather than network time.
-  const handoff = 'lyh-nav-flight';
-  function start(link) {
-    move(links.indexOf(link));
-    pending = link.pathname;
+  function cancelPending() {
+    clearTimeout(fallback);
+    pending = null;
   }
+  function follow() {
+    if (!pending) return;
+    const link = pending;
+    cancelPending();
+    location.assign(link.href);
+  }
+  function select(link) {
+    cancelPending();
+    const to = links.indexOf(link);
+    // The press may already have moved the indicator most of the way.
+    if (travel?.to !== to) move(to);
+    pending = link;
+    if (!travel || travel.elapsed >= travel.duration || document.hidden) return follow();
+    // Background tabs can suspend requestAnimationFrame.
+    fallback = setTimeout(follow, 320);
+  }
+  const plain = e => !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+  const local = link => links.includes(link) && link.origin === location.origin &&
+    (!link.target || link.target === '_self') && !link.hasAttribute('download');
   nav.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
-    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (skipClick && event.detail) { event.preventDefault(); return; }
-    start(link);
-  });
-  window.addEventListener('pagehide', () => {
-    if (pending && travel) {
-      try {
-        sessionStorage.setItem(handoff, JSON.stringify({ path: pending, at: Date.now(), travel }));
-      } catch {}
+    if (event.defaultPrevented || !plain(event) || !local(link) || reduced.matches) return;
+    event.preventDefault();
+    if (link.href === location.href) {
+      cancelPending();
+      if (travel?.to !== current) move(current);
+      if (drawer.open) drawer.close();
+      return;
     }
-    pending = null;
+    select(link);
   });
-  function resume() {
-    try {
-      const data = JSON.parse(sessionStorage.getItem(handoff));
-      sessionStorage.removeItem(handoff);
-      if (!data || reduced.matches || data.path !== path || Date.now() - data.at > 5000 ||
-          data.travel.to !== current || !Number.isFinite(data.travel.elapsed)) return;
-      travel = data.travel;
-      travel.last = performance.now();
-      advance(travel.last);
-      draw();
-      schedule();
-    } catch {}
-  }
+  window.addEventListener('pagehide', cancelPending);
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pending) {
+      cancelPending();
+      move(current);
+    }
+  });
   window.addEventListener('pageshow', event => {
     if (event.persisted) { settle(current); syncTheme(); place(); }
   });
 
-  // Optional direct manipulation. A plain tap or a modified click remains a link.
+  // Preview on press, but only navigate on a confirmed click or drag release.
   const axis = event => horizontal ? event.clientX : event.clientY;
   nav.addEventListener('pointerdown', event => {
     skipClick = false;
-    if (!event.isPrimary || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    drag = { id: event.pointerId, start: axis(event) };
+    if (!event.isPrimary || !plain(event)) return;
+    cancelPending();
+    const link = event.target.closest('a[href]');
+    drag = { id: event.pointerId, start: axis(event), link };
+    if (local(link) && !reduced.matches) move(links.indexOf(link));
   });
   nav.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId || !step) return;
@@ -255,23 +284,37 @@
   });
   function release(event) {
     if (!drag || drag.id !== event.pointerId) return;
+    const pressed = drag.link;
     drag = null;
-    if (!skipClick) return;
+    if (!skipClick) {
+      if (event.type !== 'pointerup' || !plain(event) ||
+          !pressed || !pressed.contains(event.target)) move(current);
+      return;
+    }
     const target = Math.round(position);
     if (event.type !== 'pointerup' || target === current) move(current);
-    else {
-      start(links[target]);
-      location.assign(links[target].href);
-    }
+    else select(links[target]);
   }
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   nav.addEventListener('lostpointercapture', release);
-  narrow.addEventListener('change', place);
-  menuButton.addEventListener('click', place);
-  drawer.addEventListener('close', place);
+  narrow.addEventListener('change', () => {
+    if (!narrow.matches) drawer.close();
+    place();
+  });
+  menuButton.addEventListener('click', () => {
+    drawer.append(column);
+    drawer.showModal();
+    drawer.scrollTop = 0;
+    menuButton.setAttribute('aria-expanded', 'true');
+    place();
+  });
+  drawer.addEventListener('close', () => {
+    main.prepend(column);
+    menuButton.setAttribute('aria-expanded', 'false');
+    place();
+  });
   place();
   drawIcon();
-  resume();
   new ResizeObserver(measure).observe(nav.querySelector('.menu'));
 })();

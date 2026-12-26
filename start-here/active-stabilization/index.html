@@ -74,7 +74,10 @@
 </script>
 <link rel="stylesheet" href="/css/site-shell.css">
 <link rel="stylesheet" href="/css/navigation.css">
-<link rel="preload" href="/js/navigation.js" as="script">
+<link rel="preload" href="/js/site-shell.js" as="script">
+<script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
+</script>
 
 
   <noscript>
@@ -192,12 +195,25 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style></head>
+</style><link rel="stylesheet" href="/css/topic.css"></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
+  <div class="home-bar">
+    <img src="/images/avatar.png" width="32" height="32" alt="">
+    <strong>刘宇杭</strong>
+    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-menu"/></svg>
+</button>
+  </div>
+  <dialog id="home-menu" aria-label="站点导航">
+    <button type="button" class="home-close" aria-label="关闭菜单">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
+</button>
+  </dialog>
+  
     <div class="column">
       <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
   <div class="site-nav-toggle">
@@ -225,10 +241,7 @@ mjx-container[display="true"] + br {
 
 
 
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
-  </ul>
-</nav>
+
 
 
 
@@ -260,7 +273,10 @@ mjx-container[display="true"] + br {
   <p class="site-author-name" itemprop="name">刘宇杭</p>
   <div class="site-description" itemprop="description">机器人 · 感知与控制 · 医工交叉</div>
 </div>
-  <div class="links-of-author animated">
+  <nav class="site-nav sidebar-menu">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
+  </ul>
+</nav><div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/LiorenYuhang" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;LiorenYuhang" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
@@ -278,9 +294,360 @@ mjx-container[display="true"] + br {
 
     </div>
 
-    <div class="main-inner index posts-expand">
+    
+  <template id="navigation-parts" >
+    <button class="theme-switch" type="button" aria-label="切换深浅模式">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <mask id="moon-phase" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <rect width="24" height="24" fill="white"/>
+            <circle class="moon-shade" cx="15.7" cy="8" r="8.45" fill="black"/>
+          </mask>
+        </defs>
+        <circle class="orb" cx="12" cy="12" r="9" fill="currentColor" mask="url(#moon-phase)"/>
+        <path class="sun-rays" d="M12 1.6v2.6m0 15.6v2.6M1.6 12h2.6m15.6 0h2.6M4.65 4.65 6.5 6.5m11 11 1.85 1.85M4.65 19.35l1.85-1.85m11-11 1.85-1.85" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" opacity="0"/>
+      </svg>
+    </button>
+    <div class="nav-motion" aria-hidden="true">
+      <div class="nav-wash"></div>
+      <svg class="nav-cord" width="34" height="100%">
+        <defs>
+          <linearGradient id="cord-color" gradientUnits="userSpaceOnUse" x1="0" x2="0">
+            <stop offset="0" stop-color="#1672ad" stop-opacity="0"/>
+            <stop offset=".4" stop-color="#1672ad"/><stop offset=".6" stop-color="#1672ad"/>
+            <stop offset="1" stop-color="#1672ad" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path fill="none" stroke="#c7dbea" stroke-width="1.4" stroke-linecap="round"/>
+        <path fill="none" stroke="url(#cord-color)" stroke-width="2"/>
+      </svg>
+      <div class="nav-light"><div class="nav-beam"></div><div class="nav-emitter"></div></div>
+    </div>
+  </template>
+  <script>(() => {
+  const root = document.documentElement;
+  const main = document.querySelector('.main');
+  const column = main.querySelector('.column');
+  const nav = main.querySelector('.sidebar-menu');
+  const links = [...nav.querySelectorAll('.menu-item a[href]')];
+  if (!links.length) return;
+  const profile = main.querySelector('.site-author');
+  const contacts = main.querySelector('.links-of-author');
+  const drawer = document.getElementById('home-menu');
+  const menuButton = main.querySelector('[aria-controls="home-menu"]');
+  const template = document.getElementById('navigation-parts');
+  const parts = template.content;
+  const themeButton = parts.querySelector('.theme-switch');
+  const track = parts.querySelector('.nav-motion');
+  const cord = track.querySelector('.nav-cord');
+  const gradient = cord.querySelector('linearGradient');
+  const paths = cord.querySelectorAll('path');
+  const light = track.querySelector('.nav-light');
+  const emitter = track.querySelector('.nav-emitter');
+  const beam = track.querySelector('.nav-beam');
+  const wash = track.querySelector('.nav-wash');
+  const orb = themeButton.querySelector('.orb');
+  const shade = themeButton.querySelector('.moon-shade');
+  const rays = themeButton.querySelector('.sun-rays');
+  const narrow = matchMedia('(max-width: 991px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(n, max));
+  const smooth = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
+  const mix = (a, b, ratio) => a + (b - a) * ratio;
+  const last = links.length - 1;
+  const path = location.pathname.replace(/index\.html$/, '');
+  const section = template.hasAttribute('data-articles') ? '/archives/' : path;
+  const current = Math.max(0, links.findIndex(link => section === link.pathname ||
+    (link.pathname !== '/' && section.startsWith(link.pathname))));
+  links[current].setAttribute('aria-current', 'page');
+  nav.setAttribute('aria-label', '站点导航');
+  nav.prepend(track);
+  const icons = {
+    home: 'home', user: 'user', archive: 'post',
+    tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
+  };
+  const sample = menuButton.querySelector('svg');
+  const sprite = sample.querySelector('use').getAttribute('href').split('#')[0];
+  for (const [name, id] of Object.entries(icons)) {
+    const original = column.querySelector(`.site-nav .fa-${name}, .links-of-author .fa-${name}`);
+    if (!original) continue;
+    const icon = sample.cloneNode(true);
+    icon.querySelector('use').setAttribute('href', sprite + '#i-' + id);
+    original.replaceWith(icon);
+  }
+  for (const link of links) {
+    link.draggable = false;
+    const title = document.createElement('span');
+    title.textContent = link.textContent.trim();
+    link.replaceChildren(...link.querySelectorAll('svg'), title);
+  }
 
-  <link rel="stylesheet" href="/css/topic.css">
+  let horizontal, step, edge, frame, travel, drag, pending, fallback, skipClick = false;
+  let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
+  let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
+  function place() {
+    horizontal = narrow.matches && !drawer.open;
+    nav.classList.toggle('bottom-menu', horizontal);
+    if (horizontal) {
+      main.append(nav);
+      menuButton.before(themeButton);
+    } else {
+      if (nav.nextElementSibling !== contacts) contacts.before(nav);
+      profile.append(themeButton);
+    }
+    measure();
+  }
+  function measure() {
+    const rect = nav.querySelector('.menu').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    step = (horizontal ? rect.width : rect.height) / links.length;
+    edge = parseFloat(getComputedStyle(nav).getPropertyValue('--track'));
+    track.style.height = step * links.length + 'px';
+    track.style.setProperty('--step', step + 'px');
+    track.style.setProperty('--edge', edge + 'px');
+    draw();
+  }
+  function drawIcon() {
+    themeButton.setAttribute('aria-label', goal ? '切换到浅色模式' : '切换到深色模式');
+    const phase = smooth((night - .04) / .78), sun = smooth((night - .31) / .62);
+    orb.setAttribute('r', 9 - 4.35 * phase);
+    shade.setAttribute('cx', 15.7 + 9 * phase);
+    shade.setAttribute('cy', 8 - 6 * phase);
+    rays.setAttribute('opacity', sun);
+    rays.style.transform = 'rotate(' + (-44 * (1 - sun)) + 'deg) scale(' + (.64 + .36 * sun) + ')';
+  }
+  function drawCord(center, slide) {
+    const length = step * links.length, bend = mix(.68 * lift - 3.5 * bounce, 1.75 - edge, slide);
+    const points = [];
+    for (let i = 0; i <= 86; i++) {
+      const y = 5 + (length - 10) * i / 86;
+      const offset = y - center, d = Math.abs(offset), phase = age - d / 880;
+      const wave = phase > 0 && age < .1 ? Math.sin(phase * 75) * Math.exp(-24 * phase - d / 43)
+        * 1.6 * smooth(d / 14) * (1 - smooth(age / .1)) : 0;
+      const bow = Math.exp(-Math.pow((offset + speed * .14) / 22, 2));
+      const x = edge + smooth((y - 5) / 15) * smooth((length - 5 - y) / 15) * (bow * bend + wave);
+      points.push((i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2));
+    }
+    const shape = points.join(' ');
+    for (const p of paths) p.setAttribute('d', shape);
+    gradient.setAttribute('y1', center - 31);
+    gradient.setAttribute('y2', center + 31);
+  }
+  function draw() {
+    if (!step) return;
+    const velocity = clamp(Math.abs(speed) / 20), y = position * step;
+    const slide = smooth((night - .025) / .68), morph = smooth((night - .135) / .69);
+    const shine = smooth((night - .21) / .54), spread = smooth((night - .26) / .74);
+    const day = 1 - smooth((night - .035) / .5);
+    // Continuous geometry: one point moves to the edge and stretches into the lamp.
+    const x = mix(edge + lift - (horizontal ? 1 : 3.5) * bounce, 1.75, slide);
+    const w = mix(10.8 - velocity * 1.5 - bounce * .7, 3.5, morph);
+    const h = mix(10.8 + velocity * 2.6 + bounce * 1.2, Math.min(36, step * .54) * (1 + .31 * velocity - .08 * bounce), morph);
+    light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    emitter.style.width = w + 'px';
+    emitter.style.height = h + 'px';
+    emitter.style.backgroundColor = 'rgb(' + mix(23,224,shine) + ' ' + mix(110,237,shine) + ' ' + mix(168,255,shine) + ')';
+    emitter.style.boxShadow = 'inset 0 0 0 ' + 1.3 * (1 - shine) + 'px rgba(255,255,255,' + (1 - shine) + ')';
+    emitter.style.setProperty('--power', shine * .96);
+    beam.style.transform = 'translateX(' + (-w * .49) + 'px) skewY(' + (-tilt * 8.5) + 'deg) scale(' +
+      (.035 + .965 * spread) + ',' + (.26 + .74 * morph) * (1 + velocity * .1) + ')';
+    beam.style.opacity = .96 * smooth((night - .22) / .59);
+    wash.style.transform = 'translate3d(0,' + y + 'px,0) scaleX(' + (.78 + .22 * day) + ')';
+    wash.style.opacity = day * (1 - .24 * velocity);
+    cord.style.opacity = 1 - smooth((night - .12) / .5);
+    if (night < .62) drawCord(y + step / 2, slide);
+    links.forEach((link, i) => {
+      const weight = 1 - smooth(Math.abs(i - (position - tilt * .15 * morph)) / .94);
+      const focus = weight * (1 - .6 * velocity);
+      link.style.setProperty('--heat', 100 * weight + '%');
+      link.style.setProperty('--shift', ((2.3 + .7 * morph - .9 * bounce) * focus) + 'px');
+      link.style.setProperty('--size', 1 + focus * (.104 - .04 * bounce));
+      link.style.setProperty('--weight', 1.62 + weight * .27);
+    });
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  function settle(to) {
+    position = to;
+    speed = lift = bounce = tilt = 0;
+    age = 1;
+    travel = null;
+  }
+  function move(to) {
+    const delta = to - position, d = Math.abs(delta);
+    if (reduced.matches || d < .03) { settle(to); draw(); return; }
+    const times = [75, 150, 175, 190, 200], index = Math.min(3, Math.floor(d));
+    const duration = mix(times[index], times[index + 1], clamp(d - index));
+    const bound = Math.min(3.8, 2 * d + .08);
+    const tangent = Math.abs(speed) > .05 ? clamp(speed * duration / 1000, -bound, bound) : delta * .92;
+    travel = { from: position, to, delta, tangent, duration, lift, bounce,
+      peak: 7 * (.59 + .1025 * d), elapsed: 0, last: performance.now() };
+    schedule();
+  }
+  function advance(now) {
+    const m = travel;
+    const dt = Math.max(0, now - m.last);
+    m.elapsed += dt;
+    m.last = now;
+    const t = clamp(m.elapsed / m.duration), p = smooth(t);
+    position = clamp(m.from + m.delta * p + m.tangent * t * (1-t) * (1-t), 0, last);
+    speed = (m.delta * 6*t*(1-t) + m.tangent * (1-t)*(1-3*t)) * 1000 / m.duration;
+    tilt = mix(tilt, clamp(speed / 19, -1, 1), 1 - Math.exp(-dt * .048)) * (1 - smooth((t-.73)/.27));
+    lift = m.peak * 4*t*(1-t) + m.lift * (1-p);
+    age = t < 1 ? 1 : (m.elapsed - m.duration) / 1000;
+    bounce = t < 1 ? m.bounce * (1-p) : Math.sin(20*Math.PI*age) * Math.exp(-26*age) * 1.17;
+    if (t >= 1 && (night === 1 || age >= .1)) settle(m.to);
+  }
+  function tick(now) {
+    frame = 0;
+    if (night !== goal) {
+      night = clamp(night + (goal ? 1 : -1) * Math.max(0, now - themeTime) / 380);
+      themeTime = now;
+      drawIcon();
+    }
+    if (travel) advance(now);
+    draw();
+    // Keep the main movement in one document. The short settling bounce can
+    // continue while the browser loads the destination.
+    if (pending && (!travel || travel.elapsed >= travel.duration)) follow();
+    if (night !== goal || travel) schedule();
+    if (night === goal) root.classList.remove('theme-changing');
+  }
+
+  function applyTheme(dark, animate) {
+    goal = Number(dark);
+    const changing = animate && !reduced.matches && night !== goal;
+    root.classList.toggle('theme-changing', changing);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    if (!changing) night = goal;
+    themeTime = performance.now();
+    drawIcon();
+    if (changing) schedule(); else draw();
+  }
+  function syncTheme() {
+    let saved;
+    try { saved = localStorage.getItem('lyh-theme'); } catch {}
+    applyTheme(saved === 'dark' || (saved !== 'light' && system.matches), false);
+  }
+  themeButton.addEventListener('click', () => {
+    applyTheme(!goal, true);
+    try { localStorage.setItem('lyh-theme', root.dataset.theme); } catch {}
+  });
+  system.addEventListener('change', syncTheme);
+  window.addEventListener('storage', event => { if (event.key === 'lyh-theme') syncTheme(); });
+  reduced.addEventListener('change', () => { settle(current); applyTheme(!!goal, false); });
+
+  function cancelPending() {
+    clearTimeout(fallback);
+    pending = null;
+  }
+  function follow() {
+    if (!pending) return;
+    const link = pending;
+    cancelPending();
+    location.assign(link.href);
+  }
+  function select(link) {
+    cancelPending();
+    const to = links.indexOf(link);
+    // The press may already have moved the indicator most of the way.
+    if (travel?.to !== to) move(to);
+    pending = link;
+    if (!travel || travel.elapsed >= travel.duration || document.hidden) return follow();
+    // Background tabs can suspend requestAnimationFrame.
+    fallback = setTimeout(follow, 320);
+  }
+  const plain = e => !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+  const local = link => links.includes(link) && link.origin === location.origin &&
+    (!link.target || link.target === '_self') && !link.hasAttribute('download');
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (skipClick && event.detail) { event.preventDefault(); return; }
+    if (event.defaultPrevented || !plain(event) || !local(link) || reduced.matches) return;
+    event.preventDefault();
+    if (link.href === location.href) {
+      cancelPending();
+      if (travel?.to !== current) move(current);
+      if (drawer.open) drawer.close();
+      return;
+    }
+    select(link);
+  });
+  window.addEventListener('pagehide', cancelPending);
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pending) {
+      cancelPending();
+      move(current);
+    }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { settle(current); syncTheme(); place(); }
+  });
+
+  // Preview on press, but only navigate on a confirmed click or drag release.
+  const axis = event => horizontal ? event.clientX : event.clientY;
+  nav.addEventListener('pointerdown', event => {
+    skipClick = false;
+    if (!event.isPrimary || !plain(event)) return;
+    cancelPending();
+    const link = event.target.closest('a[href]');
+    drag = { id: event.pointerId, start: axis(event), link };
+    if (local(link) && !reduced.matches) move(links.indexOf(link));
+  });
+  nav.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId || !step) return;
+    if (!skipClick) {
+      if (Math.abs(axis(event) - drag.start) < 7) return;
+      skipClick = true;
+      nav.setPointerCapture(event.pointerId);
+    }
+    const rect = nav.getBoundingClientRect();
+    settle(clamp((axis(event) - (horizontal ? rect.left : rect.top)) / step - .5, 0, last));
+    if (!reduced.matches) lift = 3;
+    draw();
+  });
+  function release(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const pressed = drag.link;
+    drag = null;
+    if (!skipClick) {
+      if (event.type !== 'pointerup' || !plain(event) ||
+          !pressed || !pressed.contains(event.target)) move(current);
+      return;
+    }
+    const target = Math.round(position);
+    if (event.type !== 'pointerup' || target === current) move(current);
+    else select(links[target]);
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  nav.addEventListener('lostpointercapture', release);
+  narrow.addEventListener('change', () => {
+    if (!narrow.matches) drawer.close();
+    place();
+  });
+  menuButton.addEventListener('click', () => {
+    drawer.append(column);
+    drawer.showModal();
+    drawer.scrollTop = 0;
+    menuButton.setAttribute('aria-expanded', 'true');
+    place();
+  });
+  drawer.addEventListener('close', () => {
+    main.prepend(column);
+    menuButton.setAttribute('aria-expanded', 'false');
+    place();
+  });
+  place();
+  drawIcon();
+  new ResizeObserver(measure).observe(nav.querySelector('.menu'));
+})();
+</script>
+  <div class="main-inner index posts-expand">
+
+  
   
   <div class="topic-guide guide-demos">
     <header class="guide-head">
@@ -513,18 +880,7 @@ mjx-container[display="true"] + br {
 </noscript>
 
 
-  <div class="home-bar">
-    <img src="/images/avatar.png" width="32" height="32" alt="">
-    <strong>刘宇杭</strong>
-    <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-menu"/></svg>
-</button>
-  </div>
-  <dialog id="home-menu" aria-label="站点导航">
-    <button type="button" class="home-close" aria-label="关闭菜单">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-close"/></svg>
-</button>
-  </dialog>
+  
 
   <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
   <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
@@ -536,37 +892,8 @@ mjx-container[display="true"] + br {
     </div>
   </dialog>
   
-  <template id="navigation-parts">
-    <button class="theme-switch" type="button" aria-label="切换深浅模式">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <defs>
-          <mask id="moon-phase" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-            <rect width="24" height="24" fill="white"/>
-            <circle class="moon-shade" cx="15.7" cy="8" r="8.45" fill="black"/>
-          </mask>
-        </defs>
-        <circle class="orb" cx="12" cy="12" r="9" fill="currentColor" mask="url(#moon-phase)"/>
-        <path class="sun-rays" d="M12 1.6v2.6m0 15.6v2.6M1.6 12h2.6m15.6 0h2.6M4.65 4.65 6.5 6.5m11 11 1.85 1.85M4.65 19.35l1.85-1.85m11-11 1.85-1.85" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" opacity="0"/>
-      </svg>
-    </button>
-    <div class="nav-motion" aria-hidden="true">
-      <div class="nav-wash"></div>
-      <svg class="nav-cord" width="34" height="100%">
-        <defs>
-          <linearGradient id="cord-color" gradientUnits="userSpaceOnUse" x1="0" x2="0">
-            <stop offset="0" stop-color="#1672ad" stop-opacity="0"/>
-            <stop offset=".4" stop-color="#1672ad"/><stop offset=".6" stop-color="#1672ad"/>
-            <stop offset="1" stop-color="#1672ad" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path fill="none" stroke="#c7dbea" stroke-width="1.4" stroke-linecap="round"/>
-        <path fill="none" stroke="url(#cord-color)" stroke-width="2"/>
-      </svg>
-      <div class="nav-light"><div class="nav-beam"></div><div class="nav-emitter"></div></div>
-    </div>
-  </template>
+  
 <script src="/js/site-shell.js"></script>
-<script src="/js/navigation.js"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
