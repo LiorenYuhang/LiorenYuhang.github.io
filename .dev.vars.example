@@ -20,3 +20,13 @@ AI_CACHE_TTL_SECONDS=3600
 AI_PROVIDER_CONFIG_VERSION=1
 AI_CACHE_VERSION=1
 SITE_URL=https://lyhhub.pages.dev
+
+# Loopback-only guestbook. Keep the random setup key and 32-byte hex encryption key local.
+COMMENTS_PREVIEW=0
+COMMENTS_SETUP_KEY=
+COMMENTS_MAIL_KEY=
+
+# Production only. Set separately on Pages. Use a different random COMMENTS_MAIL_KEY.
+# COMMENTS_RATE_KEY=
+# COMMENTS_TURNSTILE_SITEKEY=
+# COMMENTS_TURNSTILE_SECRET=

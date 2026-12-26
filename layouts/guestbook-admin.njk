@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <title>留言管理 · {{ config.author | escape }}</title>
+  <link rel="icon" href="/images/LYH.png">
+  <link rel="stylesheet" href="/css/site-shell.css">
+  <link rel="stylesheet" href="/css/discussion.css">
+  <link rel="stylesheet" href="/css/guestbook-admin.css">
+  <script type="module" src="/js/guestbook-admin.js"></script>
+</head>
+<body>
+  <main class="owner">
+    <nav class="owner-nav">
+      <a href="/guestbook/">← 返回留言板</a>
+      <span id="local-preview" hidden>本地预览</span>
+      <button id="sign-out" hidden>退出登录</button>
+    </nav>
+    <noscript>请启用 JavaScript 管理留言。</noscript>
+    <p id="connection" role="status">正在检查登录状态…</p>
+    <section id="signin" class="owner-panel" hidden>
+      <img class="owner-avatar" src="/images/avatar.png" width="60" height="60" alt="">
+      <h1>站长登录</h1>
+      <p id="login-hint">登录后可管理全站留言和文章评论。</p>
+      <form id="login-form" method="post" action="/api/comments?view=session">
+        <label class="owner-field" id="setup-field" hidden>一次性初始化码
+          <input name="setupKey" type="password" maxlength="128" autocomplete="off" placeholder="粘贴本机的站长初始化码">
+        </label>
+        <label class="owner-field">站长账号
+          <input name="username" required minlength="3" maxlength="40" autocomplete="username" placeholder="输入站长账号">
+        </label>
+        <label class="owner-field">密码
+          <input name="password" required type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="输入站长密码">
+        </label>
+        <label class="owner-field" id="confirm-field" hidden>确认密码
+          <input name="confirmPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="再输入一次密码">
+        </label>
+        <label class="remember"><input name="remember" type="checkbox"> 在这台电脑上保持登录 30 天</label>
+        <p role="alert" class="owner-error"></p>
+        <button class="owner-primary" type="submit">登录</button>
+      </form>
+    </section>
+    <section id="dashboard" class="owner-panel" hidden>
+      <header class="owner-heading">
+        <h1>留言管理 <small lang="en">Inbox</small></h1>
+        <button id="mail-toggle" aria-expanded="false" aria-controls="mail-panel">
+          <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mail"/></svg>
+          邮件通知 <span id="mail-state"></span>
+        </button>
+      </header>
+      <section id="mail-panel" hidden aria-label="邮件通知设置">
+        <h2>QQ 邮箱通知</h2>
+        <p>每条新留言或文章评论都会发到下方 QQ 邮箱。邮件含昵称、内容和原文链接，不含访客填写的邮箱。</p>
+        <form id="mail-form" method="post" action="/api/comments?view=mail" autocomplete="off">
+          <label class="owner-field">收发邮箱
+            <input name="account" type="email" placeholder="你的邮箱@qq.com" required autocomplete="off" maxlength="72">
+          </label>
+          <label class="owner-field">SMTP 授权码
+            <input name="code" type="password" minlength="8" maxlength="128" required placeholder="请勿填写 QQ 登录密码" autocomplete="off">
+          </label>
+          <button type="submit" class="owner-primary">验证并启用</button>
+        </form>
+        <p id="mail-help"><a href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer">打开 QQ 邮箱 ↗</a>，在设置中开启 IMAP/SMTP 并生成授权码。授权码将加密保存。</p>
+        <div id="mail-controls" hidden>
+          <strong></strong>
+          <button id="test-mail">发送测试邮件</button>
+          <button id="disable-mail">停用并移除授权码</button>
+        </div>
+        <p id="mail-result" role="status"></p>
+      </section>
+      <section class="discussion" data-thread="admin" aria-label="站长收件箱">
+        <p class="discussion-feedback" role="status"></p>
+        <div class="discussion-top discussion-heading">
+          <h2>站长收件箱 <small class="discussion-count"></small></h2>
+        </div>
+      <div class="inbox-filters" role="group" aria-label="筛选留言">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="guestbook" aria-pressed="false">留言板</button>
+        <button type="button" data-filter="posts" aria-pressed="false">文章评论</button>
+        <button type="button" data-filter="hidden" aria-pressed="false">已隐藏</button>
+        <button type="button" class="inbox-refresh" title="刷新收件箱">
+          <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-1 5m1-11v6h-6"/></svg>
+          刷新
+        </button>
+      </div>
+        <div class="discussion-list"></div>
+        <button class="discussion-more" type="button" hidden>加载更多</button>
+      </section>
+      <template id="discussion-sources">
+        {% for post in site.posts.toArray() %}
+          <a data-slug="{{ post.slug | escape }}" href="{{ url_for(post.path) }}#comments">{{ post.title | escape }}</a>
+        {% endfor %}
+      </template>
+    </section>
+  </main>
+</body>
+</html>

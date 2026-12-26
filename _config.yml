@@ -100,6 +100,7 @@ exclude:
 ignore:
   - '**/source/_data/head.njk'
   - '**/source/_data/body-end.njk'
+  - '**/source/_data/discussion.njk'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

@@ -15,6 +15,7 @@ custom_file_path:
   head: source/_data/head.njk
   style: source/_data/styles.styl
   bodyEnd: source/_data/body-end.njk
+  comment: source/_data/discussion.njk
 
 favicon:
   small: /images/LYH.png
@@ -26,6 +27,7 @@ menu:
   about: /about/ || fa fa-user
   文章: /archives/ || fa fa-archive
   tags: /tags/ || fa fa-tags
+  留言: /guestbook/ || fa fa-comment
   search: /search/ || fa fa-search
 
 menu_settings:

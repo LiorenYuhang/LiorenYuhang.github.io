@@ -10,6 +10,9 @@
 </script>
 <link rel="stylesheet" href="{{ url_for('/css/site-shell.css') }}">
 <link rel="stylesheet" href="{{ url_for('/css/navigation.css') }}">
+{% if page.comments and (is_post() or page.type == 'guestbook') %}
+  <link rel="stylesheet" href="{{ url_for('/css/discussion.css') }}">
+{% endif %}
 <link rel="preload" href="{{ url_for('/js/site-shell.js') }}" as="script">
 {% if is_post() or is_archive() or is_category() %}
   {# Wait for the reading layout, not for article images or videos. #}

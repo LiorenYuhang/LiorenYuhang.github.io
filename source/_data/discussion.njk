@@ -1,0 +1,50 @@
+{% set board = page.type == 'guestbook' %}
+{% if board or is_post() %}
+  <section id="comments" class="discussion" data-thread="{{ 'guestbook' if board else (page.slug | escape) }}" aria-label="{{ '留言板' if board else '文章评论' }}">
+    {% if not board %}
+      <div class="discussion-top">
+        <h2>文章评论</h2>
+        <a href="{{ url_for('/guestbook/') }}">去留言板 <span aria-hidden="true">↗</span></a>
+      </div>
+    {% endif %}
+    <form class="discussion-compose" action="/api/comments" method="post">
+      <textarea id="discussion-body" name="body" maxlength="500" rows="{{ 4 if board else 3 }}" aria-label="{{ '留言内容' if board else '评论内容' }}" placeholder="{{ '写下你想说的话…' if board else '关于这篇文章，你有什么想法或问题？' }}" required></textarea>
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+      <div class="discussion-meta">
+        <span>无需登录，{{ '留言' if board else '评论' }}将公开显示</span>
+        <output for="discussion-body">0 / 500</output>
+      </div>
+      <div class="discussion-fields">
+        <label>
+          <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-user"/></svg>
+          <input name="nickname" maxlength="20" autocomplete="nickname" placeholder="昵称（选填）" aria-label="昵称，选填，留空则匿名">
+        </label>
+        <label>
+          <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mail"/></svg>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="邮箱（选填，仅站长可见）" aria-label="邮箱，选填，仅站长可见">
+        </label>
+        <button class="discussion-send" type="submit" disabled>
+          <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Zm8 3L21 3"/></svg>
+          {{ '发布留言' if board else '发表评论' }}
+        </button>
+      </div>
+    </form>
+    <noscript>请启用 JavaScript 查看和发表{{ '留言' if board else '评论' }}。</noscript>
+    <p class="discussion-feedback" role="status"></p>
+    <div class="discussion-top discussion-heading">
+      <h2><span>{{ '全部留言' if board else '全部评论' }}</span> <small class="discussion-count"></small></h2>
+      {% if board %}
+        <a class="inbox-switch" href="/admin/" target="_blank" rel="noopener">
+          <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13 6 5h12l3 8v6H3Zm0 0h6l1 3h4l1-3h6"/></svg>
+          <span>站长登录</span>
+        </a>
+      {% endif %}
+    </div>
+    <div class="discussion-list"></div>
+    <button class="discussion-more" type="button" hidden>加载更多</button>
+  </section>
+  <script type="module">
+    import init from '/js/discussion.js';
+    init(document.querySelector('.main-inner'));
+  </script>
+{% endif %}
