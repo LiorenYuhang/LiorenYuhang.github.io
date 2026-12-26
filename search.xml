@@ -129,13 +129,13 @@
             
             <tag> 6-PUS </tag>
             
+            <tag> PID控制 </tag>
+            
             <tag> ROS 2 </tag>
             
             <tag> 实机控制 </tag>
             
             <tag> 双IMU </tag>
-            
-            <tag> PID控制 </tag>
             
             <tag> LADRC </tag>
             
@@ -530,9 +530,9 @@
       
         <tags>
             
-            <tag> Hexo </tag>
-            
             <tag> 教程 </tag>
+            
+            <tag> Hexo </tag>
             
             <tag> GitHub Pages </tag>
             
