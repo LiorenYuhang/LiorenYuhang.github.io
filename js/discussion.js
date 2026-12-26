@@ -60,7 +60,7 @@ function loadTurnstile() {
   return turnstileReady;
 }
 
-async function verify(form, sitekey) {
+async function verify(form, sitekey, notice) {
   const api = await loadTurnstile();
   const box = element('div', 'discussion-verification');
   form.after(box);
@@ -76,6 +76,7 @@ async function verify(form, sitekey) {
         sitekey, action: 'comment', appearance: 'interaction-only', retry: 'never',
         size: box.clientWidth < 300 ? 'compact' : 'normal',
         theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+        'before-interactive-callback': () => notice('请勾选上方的验证框，验证通过后将自动提交。'),
         'response-field': false, callback: resolve, 'error-callback': fail,
         'timeout-callback': fail, 'expired-callback': fail
       });
@@ -292,7 +293,7 @@ export default function init(main) {
     try {
       if (siteKey) {
         notice('正在进行人机验证…');
-        data.turnstileToken = await verify(form, siteKey);
+        data.turnstileToken = await verify(form, siteKey, notice);
       }
       notice('正在提交…');
       const result = await request('', false, 'POST', { thread, ...data });
