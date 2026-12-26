@@ -150,6 +150,37 @@ html { scrollbar-gutter: stable; }
   pointer-events: none;
   margin: 0;
 }
+
+/* List ↔ post. Animate the viewport, not the full height of a long article.
+   The desktop rail and mobile dock keep their own stationary layer. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .main > :is(.column, .bottom-menu) { view-transition-name: reader-nav; }
+  ::view-transition { background: var(--canvas); }
+  ::view-transition-group(reader-nav),
+  ::view-transition-new(reader-nav) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(reader-nav) { display: none; }
+  :root:has(.main > .article-index:not([inert])) {
+    --reader-from: -14px;
+    --reader-to: 9px;
+  }
+  ::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: reader-out 145ms cubic-bezier(.32,0,.24,1) both;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: reader-in 215ms cubic-bezier(.2,.76,.23,1) both;
+  }
+  @keyframes reader-out {
+    to { transform: translateX(var(--reader-to, -9px)); opacity: 0; }
+  }
+  @keyframes reader-in {
+    from { transform: translateX(var(--reader-from, 14px)); opacity: .7; }
+  }
+}
+
 .main .column, .main .site-title { opacity: 1 !important; }
 .main .column .animated, .main .column .menu-item { visibility: visible; animation: none; }
 .main .header { box-shadow: none; }

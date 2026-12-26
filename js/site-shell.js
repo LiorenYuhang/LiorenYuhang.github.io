@@ -7,16 +7,28 @@
   const menu = document.getElementById('home-menu');
   const search = nav.querySelector('a[href="/search/"]');
 
+  // The list may have been mounted by sections.js after the initial load.
+  // Keep posts as real documents so their outline, media and scripts load normally.
+  function readerPair(url) {
+    if (!url) return false;
+    const other = new URL(url);
+    if (other.origin !== location.origin) return false;
+    if (main.querySelector('.main-inner.post')) return /^\/(archives|categories)\//.test(other.pathname);
+    return [...main.querySelectorAll('.article-index:not([inert]) .article-entry')]
+      .some(link => link.pathname === other.pathname);
+  }
+  window.addEventListener('pageswap', event => {
+    if (event.viewTransition && !readerPair(event.activation?.entry?.url)) {
+      event.viewTransition.skipTransition();
+    }
+  });
+
   // Keep NexT's original TOC anchors and scroll tracking.
   const panels = overview.parentElement;
   if (panels.querySelector('.post-toc .nav-link')) {
-    const sidebar = panels.parentElement;
-    sidebar.classList.remove('sidebar-nav-active', 'sidebar-toc-active');
-    sidebar.classList.add('sidebar-overview-active');
-    sidebar.append(overview);
+    panels.parentElement.append(overview);
     outline.append(panels);
     main.append(outlineToggle, outline);
-    main.classList.add('with-outline');
 
     // Wide screens have room for the original TOC alongside the article.
     const wide = matchMedia('(min-width: 1500px)');
@@ -63,6 +75,16 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    // NexT starts a 200ms scroll on document load. Restore before the first
+    // frame instead of scrolling underneath the transition. Cached history
+    // restores its own position without firing DOMContentLoaded again.
+    if (!location.hash && readerPair(window.navigation?.activation?.from?.url || document.referrer)) {
+      window.anime?.remove(document.scrollingElement);
+      try {
+        const top = localStorage.getItem('bookmark' + location.pathname);
+        if (top !== null) window.scrollTo({ top: Number(top), behavior: 'instant' });
+      } catch {}
+    }
     const assistant = document.querySelector('.book-mark-link');
     if (assistant) {
       assistant.setAttribute('aria-label', 'AI 助手');

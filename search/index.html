@@ -77,6 +77,12 @@
 <link rel="preload" href="/js/site-shell.js" as="script">
 
 
+<script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"selector_matches":".article-index .article-entry:not([hidden])"},"eagerness":"moderate"}]}
+</script>
+
+
+
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
@@ -839,7 +845,7 @@ mjx-container[display="true"] + br {
 
       </a>
     
-      <a class="lookup-entry" href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/" data-tags="Stewart平台 并联机器人 6-PUS PID控制 ROS 2 实机控制 双IMU LADRC 主动姿态稳定" data-description="基于双 IMU 与共同的 SO(3) 前馈链路，比较 6-PUS Stewart 实机的 PID、LADRC 姿态残差控制，分析人工扰动、输出限幅、偏心负载、过流与输入时效对控制效果和运行可靠性的影响。">
+      <a class="lookup-entry" href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/" data-tags="Stewart平台 并联机器人 6-PUS ROS 2 实机控制 双IMU PID控制 LADRC 主动姿态稳定" data-description="基于双 IMU 与共同的 SO(3) 前馈链路，比较 6-PUS Stewart 实机的 PID、LADRC 姿态残差控制，分析人工扰动、输出限幅、偏心负载、过流与输入时效对控制效果和运行可靠性的影响。">
         <time datetime="2026-10-12">2026.10.12</time>
         <span class="lookup-copy">6-PUS Stewart并联机构研究（四）：主动姿态稳定——控制方案对比与工程实践</span>
         <span class="lookup-kind">机器人研究</span>

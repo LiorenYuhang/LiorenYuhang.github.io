@@ -76,6 +76,15 @@
 <link rel="stylesheet" href="/css/navigation.css">
 <link rel="preload" href="/js/site-shell.js" as="script">
 
+  
+  <link rel="expect" href="#reader-outline" blocking="render">
+
+
+<script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"selector_matches":".article-index .article-entry:not([hidden])"},"eagerness":"moderate"}]}
+</script>
+
+
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">

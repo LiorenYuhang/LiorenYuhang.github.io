@@ -96,6 +96,11 @@
 <link rel="stylesheet" href="/css/navigation.css">
 <link rel="preload" href="/js/site-shell.js" as="script">
 
+  
+  <link rel="expect" href="#reader-outline" blocking="render">
+
+
+
 <script type="speculationrules">
   {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
 </script>
@@ -221,7 +226,7 @@ mjx-container[display="true"] + br {
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
-  <main class="main">
+  <main class="main with-outline">
   <div class="home-bar">
     <img src="/images/avatar.png" width="32" height="32" alt="">
     <strong>刘宇杭</strong>
@@ -272,7 +277,7 @@ mjx-container[display="true"] + br {
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+    <div class="sidebar-inner sidebar-overview-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           文章目录
