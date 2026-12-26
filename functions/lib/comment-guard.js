@@ -25,7 +25,8 @@ async function verify(request, env, token, ip) {
       method: "POST",
       body: new URLSearchParams({ secret, response: token, remoteip: ip }),
       signal: AbortSignal.timeout(10000),
-      redirect: "error"
+      // Workers accepts "manual" or "follow". Never forward the secret to a redirect.
+      redirect: "manual"
     });
     if (!response.ok) throw new Error("Siteverify unavailable");
     const result = await response.json();
