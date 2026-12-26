@@ -38,7 +38,12 @@ hexo.extend.filter.register('after_render:html', html => {
   if (!html.includes(contacts) || !content.test(html)) {
     throw new Error('[site-shell] Cannot locate the sidebar or content in the NexT layout');
   }
-  return html.replace(main, () => main + mobile)
+  // NexT initially puts the TOC above the profile. Reserve its own column
+  // before paint so the avatar and the text width are stable on long posts.
+  const toc = 'class="sidebar-inner sidebar-nav-active sidebar-toc-active"';
+  const shell = html.includes(toc) ? '<main class="main with-outline">' : main;
+  return html.replace(main, () => shell + mobile)
+    .replace(toc, 'class="sidebar-inner sidebar-overview-active"')
     .replace(contacts, () => menu + contacts)
     .replace(content, tag => init + tag + trail);
 });

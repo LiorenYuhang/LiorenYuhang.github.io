@@ -11,6 +11,15 @@
 <link rel="stylesheet" href="{{ url_for('/css/site-shell.css') }}">
 <link rel="stylesheet" href="{{ url_for('/css/navigation.css') }}">
 <link rel="preload" href="{{ url_for('/js/site-shell.js') }}" as="script">
+{% if is_post() or is_archive() or is_category() %}
+  {# Wait for the reading layout, not for article images or videos. #}
+  <link rel="expect" href="#reader-outline" blocking="render">
+{% endif %}
+{% if not is_post() %}
+<script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"selector_matches":".article-index .article-entry:not([hidden])"},"eagerness":"moderate"}]}
+</script>
+{% endif %}
 {% if is_post() or is_tag() or is_category() or page.layout == 'topic' %}
 <script type="speculationrules">
   {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
