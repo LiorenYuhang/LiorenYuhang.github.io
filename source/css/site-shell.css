@@ -71,8 +71,6 @@ html { scrollbar-gutter: stable; }
     .research-focus-card, .about-intro, #reader-outline) {
     transition: background-color .34s, color .3s, border-color .34s, box-shadow .34s, filter .34s;
   }
-  .main-inner { animation: reveal-page .115s ease-out; }
-  @keyframes reveal-page { from { opacity: .35; } }
 }
 .main {
   display: grid;
@@ -133,9 +131,11 @@ html { scrollbar-gutter: stable; }
 
 /* NexT's existing profile, navigation and contact links. */
 .main > .column {
+  /* Match the initial gutter plus NexT's headband when a bookmark restores scroll. */
+  --rail-top: calc(var(--gutter) + 3px);
   position: sticky;
-  top: 14px;
-  max-height: calc(100dvh - 25px);
+  top: var(--rail-top);
+  max-height: calc(100dvh - var(--rail-top) - 11px);
   overflow-y: auto;
   scrollbar-width: thin;
 }

@@ -2,6 +2,7 @@
   <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
 {% endmacro %}
 
+  <!--site:mobile-->
   <div class="home-bar">
     <img src="{{ url_for(theme.avatar.url) }}" width="32" height="32" alt="">
     <strong>{{ config.author | escape }}</strong>
@@ -10,6 +11,7 @@
   <dialog id="home-menu" aria-label="站点导航">
     <button type="button" class="home-close" aria-label="关闭菜单">{{ icon('close') }}</button>
   </dialog>
+  <!--site:mobile-end-->
 
   <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
   <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
@@ -28,7 +30,8 @@
       {% endif %}
     </nav>
   {% endif %}
-  <template id="navigation-parts">
+  <!--site:navigation-->
+  <template id="navigation-parts" {% if is_post() or is_category() or is_archive() %}data-articles{% endif %}>
     <button class="theme-switch" type="button" aria-label="切换深浅模式">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <defs>
@@ -57,8 +60,9 @@
       <div class="nav-light"><div class="nav-beam"></div><div class="nav-emitter"></div></div>
     </div>
   </template>
+  <script>{{ navigation_script() | safe }}</script>
+  <!--site:navigation-end-->
 <script src="{{ url_for('/js/site-shell.js') }}"></script>
-<script src="{{ url_for('/js/navigation.js') }}"></script>
 <script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
