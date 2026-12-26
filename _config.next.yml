@@ -3,7 +3,8 @@
 
 # Gemini 方案（卡片式，最现代）
 scheme: Gemini
-darkmode: true
+# 由站点的日月按钮统一切换，避免 NexT 用系统配色覆盖手动选择。
+darkmode: false
 
 # 文章图片放大
 mediumzoom: true
@@ -25,6 +26,7 @@ menu:
   about: /about/ || fa fa-user
   文章: /archives/ || fa fa-archive
   tags: /tags/ || fa fa-tags
+  search: /search/ || fa fa-search
 
 menu_settings:
   icons: true
@@ -109,13 +111,9 @@ bookmark:
   color: "#222"
   save: auto
 
-# 本地搜索
+# /search/ 复用本地全文索引，不再加载弹窗。
 local_search:
-  enable: true
-  trigger: auto
-  top_n_per_article: 1
-  unescape: false
-  preload: false
+  enable: false
 
 # 标签云
 tagcloud:
@@ -127,16 +125,9 @@ tagcloud:
   orderby: length
   order: -1
 
-# 动效
+# 侧栏和页面过渡由站点脚本负责，避免每次切页重复播放入场动画。
 motion:
-  enable: true
-  transition:
-    # 避免窄窗口加载后切换到桌面宽度时，侧栏因未初始化入场动画而隐藏。
-    sidebar: false
-    post_block: fade
-    post_header: fade
-    post_body: fade
-    coll_header: fade
+  enable: false
 
 # 打赏关闭
 reward_settings:

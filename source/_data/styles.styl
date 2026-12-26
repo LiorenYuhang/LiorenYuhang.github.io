@@ -6,17 +6,8 @@
 /* --- 霞鹜文楷字体 --- */
 @import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
 
-/* --- 页面背景灰黑渐变 --- */
 body {
   font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: linear-gradient(180deg, #f0f0f0 0%, #e8e8e8 15%, #ffffff 40%);
-  background-attachment: fixed;
-}
-
-/* --- 暗色模式下渐变 --- */
-[data-theme="dark"] body {
-  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 30%, #0f0f23 100%);
-  background-attachment: fixed;
 }
 
 /* --- 代码保持等宽 --- */
@@ -76,7 +67,7 @@ code, pre, .highlight {
 
 /* --- 分割线 --- */
 hr {
-  background: linear-gradient(90deg, transparent, #ddd, #ddd, transparent);
+  background: linear-gradient(90deg, transparent, var(--line), var(--line), transparent);
   height: 1px;
   border: none;
 }
@@ -111,16 +102,16 @@ code {
 
 /* --- 顶部黑色区域 --- */
 .header {
-  background: #222 !important;
+  background: var(--motto, #222) !important;
 }
 
 .header-inner {
-  background: #222 !important;
+  background: var(--motto, #222) !important;
   padding: 25px 0 !important;
 }
 
 .site-meta {
-  background: #222 !important;
+  background: var(--motto, #222) !important;
 }
 
 .header .site-title,
@@ -144,39 +135,6 @@ code {
   margin-left: auto !important;
 }
 
-/* --- 侧边栏菜单 --- */
-.sidebar-menu {
-  margin-top: 16px;
-  padding: 12px 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
-}
-
-.sidebar-menu a {
-  display: block;
-  padding: 8px 16px;
-  color: #555;
-  font-size: 15px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  border-radius: 6px;
-  margin: 2px 0;
-}
-
-.sidebar-menu a:hover {
-  background: #f5f5f5;
-  color: #222;
-}
-
-[data-theme="dark"] .sidebar-menu {
-  border-color: #333;
-}
-
-[data-theme="dark"] .sidebar-menu a:hover {
-  background: #2a2a2a;
-  color: #ddd;
-}
-
 /* --- 邮箱复制提示 --- */
 .email-copied-toast {
   position: absolute;
@@ -197,6 +155,36 @@ code {
 @keyframes toast-fade {
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
   to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* NexT 的标签字号沿用词频，夜间相应提高文字与分隔线的对比度。 */
+for $level in (0 .. 10) {
+  [data-theme="dark"] .tag-cloud-{$level} {
+    color: mix(#dce7f1, #a1b4c8, $level * 10);
+    border-bottom-color: currentColor;
+  }
+}
+
+[data-theme="dark"] .tag-cloud a:hover {
+  color: var(--blue);
+}
+
+[data-theme="dark"] .posts-expand .post-meta-container,
+[data-theme="dark"] .post-body figure:not(.highlight) figcaption,
+[data-theme="dark"] .posts-collapse .collection-header small,
+[data-theme="dark"] .footer {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .posts-collapse .post-content::before {
+  background: var(--line);
+}
+
+[data-theme="dark"] .posts-collapse .post-header,
+[data-theme="dark"] .post-body blockquote,
+[data-theme="dark"] .post-body .table-container th,
+[data-theme="dark"] .post-body .table-container td {
+  border-color: var(--line);
 }
 
 /* ========================================
@@ -310,32 +298,6 @@ html.is-about-page .post-title {
   font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  html.is-about-page .about-intro,
-  html.is-about-page .about-tag,
-  html.is-about-page .research-focus-card {
-    background: var(--tint);
-    border-color: var(--line);
-    color: var(--ink);
-  }
-
-  html.is-about-page .about-kicker,
-  html.is-about-page .research-focus-marker,
-  html.is-about-page .research-focus-keywords {
-    color: var(--muted);
-  }
-}
-
-[data-theme="dark"] .research-focus-card {
-  background: #25292d;
-  border-color: #41474d;
-}
-
-[data-theme="dark"] .research-focus-marker,
-[data-theme="dark"] .research-focus-card .research-focus-keywords {
-  color: #b2c3cf;
-}
-
 @media (max-width: 1100px) {
   .research-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -424,29 +386,23 @@ html.is-about-page h2[id="专利-Patents"] + p + p + p > strong:first-child {
 }
 
 [data-theme="dark"] .about-intro,
-[data-theme="dark"] .about-project {
-  border-color: #444;
-  background: rgba(30, 30, 46, 0.55);
+[data-theme="dark"] .about-project,
+[data-theme="dark"] .about-tags .about-tag,
+[data-theme="dark"] .research-focus-card {
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 [data-theme="dark"] .about-kicker,
-[data-theme="dark"] .about-tag,
-[data-theme="dark"] .about-project p {
-  color: #bbb;
-}
-
-[data-theme="dark"] .about-research-tags .about-tag {
-  border-color: #555;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-[data-theme="dark"] .about-tool-tags .about-tag {
-  border-color: #444;
-  background: transparent;
+[data-theme="dark"] .about-project p,
+[data-theme="dark"] .research-focus-marker,
+[data-theme="dark"] .research-focus-card .research-focus-keywords {
+  color: var(--muted);
 }
 
 [data-theme="dark"] .about-project-heading {
-  border-color: #444;
+  border-color: var(--line);
 }
 
 @media (max-width: 767px) {
@@ -465,83 +421,59 @@ html.is-about-page h2[id="专利-Patents"] + p + p + p > strong:first-child {
 
 [data-theme="dark"]
   #ai-panel
-    background: #1e1e2e
-    color: #ddd
+    background: var(--paper)
+    color: var(--ink)
 
   #ai-panel-header
   #ai-panel-status
   #ai-panel-input-wrap
-    border-color: #333
+  .ai-btn-clear
+    border-color: var(--line)
 
   #ai-panel-header .ai-title
-    color: #ddd
+  #ai-panel-close:hover
+  .ai-source-card .ai-src-title
+    color: var(--ink)
 
+  #ai-panel-header .ai-subtitle
   #ai-panel-status
-    color: #888
+  #ai-panel-close
+  .ai-btn-clear
+  .ai-loading-row
+  .ai-welcome
+  .ai-source-card .ai-src-excerpt
+    color: var(--muted)
 
   #ai-panel-input
-    background: #2a2a3e
-    color: #ddd
-    border-color: #444
-    &:focus
-      border-color: #666
-      background: #2a2a3e
+  .ai-msg-bot .ai-bubble
+  .ai-source-card
+  .ai-prompt-tag
+  .ai-btn-stop
+    background: var(--tint)
+    color: var(--ink)
+    border-color: var(--line)
+
+  #ai-panel-input:focus
+    border-color: var(--blue)
 
   .ai-msg-user .ai-bubble
-    background: #1a3a5c
-    color: #ddd
-
-  .ai-msg-bot .ai-bubble
-    background: #2a2a3e
-    color: #ddd
-
-  .ai-source-card
-    background: #252536
-    border-color: #333
-    &:hover
-      background: #2a2a3e
-
-    .ai-src-title
-      color: #ddd
-
-    .ai-src-excerpt
-      color: #999
-
-  .ai-prompt-tag
-    background: #2a2a3e
-    color: #ddd
-    border-color: #444
-    &:hover
-      background: #333
+  .ai-source-card:hover
+  .ai-prompt-tag:hover
+  .ai-btn-stop:hover
+  .ai-btn-clear:hover
+    background: #294564
+    color: var(--ink)
 
   .ai-btn-send
-    background: #555
+    background: var(--blue)
+    color: var(--paper)
     &:hover
-      background: #777
-
-  .ai-btn-stop
-    background: #444
-    color: #ccc
+      background: var(--ink)
+    &:disabled
+      background: var(--muted)
 
   #ai-panel-messages::-webkit-scrollbar-thumb
-    background: #444
-
-// prefers-color-scheme 后备
-@media (prefers-color-scheme: dark)
-  html:not([data-theme])
-    #ai-panel
-      background: #1e1e2e
-      color: #ddd
-    #ai-panel-input
-      background: #2a2a3e
-      color: #ddd
-      border-color: #444
-    .ai-msg-user .ai-bubble
-      background: #1a3a5c
-      color: #ddd
-    .ai-msg-bot .ai-bubble
-      background: #2a2a3e
-      color: #ddd
+    background: var(--line)
 
 
 /* Local Content Hub prototype: every rule stays inside the homepage. */

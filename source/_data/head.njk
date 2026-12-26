@@ -1,5 +1,16 @@
-<script>document.title = "刘宇杭";</script>
+<script>
+  document.title = "刘宇杭";
+  // Resolve the palette before the first paint, even when storage is blocked.
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem('lyh-theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  })();
+</script>
 <link rel="stylesheet" href="{{ url_for('/css/site-shell.css') }}">
+<link rel="stylesheet" href="{{ url_for('/css/navigation.css') }}">
+<link rel="preload" href="{{ url_for('/js/navigation.js') }}" as="script">
 {% if is_page() and page.type == 'about' %}
   <script>document.documentElement.classList.add('is-about-page');</script>
 {% endif %}

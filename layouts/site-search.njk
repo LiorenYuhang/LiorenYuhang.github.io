@@ -1,0 +1,93 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}搜索 | {{ title }}{% endblock %}
+{% block class %}site-search{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% macro icon(name) %}
+  <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
+{% endmacro %}
+
+{% macro illustration(name) %}
+  {% if name == 'stability' %}
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <path d="M10 15h52M36 5v51" opacity=".35" stroke-dasharray="2 3"/>
+      <g fill="var(--tint)"><ellipse cx="36" cy="46" rx="22" ry="6" transform="rotate(-10 36 46)"/>
+      <path d="M14.3 49.8v3c1 7 44.5-1.2 43.4-7.8v-3c1 6.4-42.2 14.4-43.4 7.8Z"/>
+      <path d="M19 14v3c0 6 34 6 34 0v-3Z"/><ellipse cx="36" cy="14" rx="17" ry="4.5"/></g>
+      <path d="m20 48 3-29m5 31-1-29m6 28 11-28m-4 26-10-26m17 24-1-25m6 23-2-24"/>
+      <path d="m20 48 1.5-14m6.5 16-.5-15m5.5 14 5.3-13.5M40 47l-4.8-12.6M47 45l-.5-12m5.5 10-1-12" stroke-width="3.2"/>
+      <path d="M33 5h6v8h-6Z" fill="var(--paper)"/>
+    </svg>
+  {% elif name == 'reliability' %}
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <rect x="10" y="10" width="48" height="35" rx="4"/>
+      <path d="M10 17h48M15 13.5h1m3 0h1m3 0h1M17 49h14M20 45v4"/>
+      <path d="M15 32h6l4-9 5 16 4-11 2 4h3m12 0h3" stroke-width="1.9"/>
+      <circle cx="47" cy="39" r="10" fill="var(--tint)"/>
+      <path d="m54.6 46.2 7 7" stroke-width="3"/>
+      <path d="M47 34v6m0 3v.4" stroke-width="2"/>
+    </svg>
+  {% elif name == 'dds' %}
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <path d="M11 9v40h51M11 19h48m-48 10h48M11 39h48" opacity=".42" stroke-dasharray="2 3"/>
+      <path d="M11 9v40h51"/>
+      <path d="M16 40 26 37 36 33 46 25 56 12" stroke-width="1.85"/>
+      <path d="M16 42 26 39 36 38 46 34 56 29" stroke-dasharray="3 3"/>
+      <path d="M16 44 26 42 36 42 46 40 56 37" opacity=".7"/>
+      <g fill="var(--tint)"><circle cx="16" cy="40" r="1.65"/><circle cx="26" cy="37" r="1.65"/><circle cx="36" cy="33" r="1.65"/><circle cx="46" cy="25" r="1.65"/><circle cx="56" cy="12" r="2"/></g>
+    </svg>
+  {% elif name == 'assistant' %}
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <path d="M36 12H16a5 5 0 0 0-5 5v20a5 5 0 0 0 5 5h3v9l11-9h14a5 5 0 0 0 5-5v-7"/>
+      <path d="M19 22h16m-16 6h21m-21 6h12"/>
+      <path d="M48 6c1.8 8.5 3.8 10.5 12 12-8.2 1.6-10.2 3.5-12 12-1.5-8.5-3.5-10.4-12-12 8.5-1.5 10.5-3.5 12-12Z" fill="var(--paper)"/>
+      <path d="M59 25q.5 5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
+    </svg>
+  {% elif name == 'fish' %}
+    <svg viewBox="0 0 72 60" aria-hidden="true">
+      <path d="M26 25q5-13 17-11l-2 7M31 40q2 7 10 8l-1-6"/>
+      <path d="M20 32c8-13 27-17 39-1-10 15-28 17-39 1Zm0 0c-3-6-8-9-13-9 3 6 3 12 0 18 6 0 10-3 13-9Z" fill="var(--tint)"/>
+      <path d="M45 21c-7 6-8 14-1 21m-9-13q-5-1-8 4 4 3 8 1"/>
+      <circle cx="50" cy="29.6" r="1.4" fill="currentColor"/>
+      <path d="M54 34q2 .5 4-2M12 28l4 4-4 4M18 49q3-2 6 0t6 0"/>
+      <circle cx="59" cy="21" r="1.8"/><circle cx="55" cy="12" r="3"/>
+    </svg>
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+  <link rel="stylesheet" href="{{ url_for('/css/site-search.css') }}">
+  <h1>搜索 <small lang="en">Search</small></h1>
+  <form class="lookup" role="search" action="{{ url_for('/search/') }}" data-index="{{ url_for(config.search.path) }}">
+    {{ icon('search') }}
+    <input type="search" name="q" placeholder="搜索文章，例如 6-PUS、ROS 2" autocomplete="off" aria-label="搜索文章" spellcheck="false">
+    <button type="button" aria-label="清空搜索" hidden>{{ icon('close') }}</button>
+  </form>
+  <h2 aria-live="polite" aria-atomic="true"><span>精选文章</span><small></small></h2>
+  <div class="search-picks">
+    {% for item in page.featured %}
+      <a class="lookup-entry" href="{{ url_for(item.post.path) }}">
+        <span class="lookup-mini">{{ illustration(item.icon) }}</span>
+        <span class="lookup-copy">
+          <strong>{{ item.title | escape }}</strong>
+          <small>{{ item.lead | escape }}</small>
+        </span>
+        <span class="lookup-kind">{{ item.category | escape }}</span>
+        {{ icon('next') }}
+      </a>
+    {% endfor %}
+  </div>
+  <div class="lookup-matches" hidden>
+    {% for item in page.articles %}
+      <a class="lookup-entry" href="{{ url_for(item.post.path) }}" data-tags="{{ item.tags | escape }}" data-description="{{ item.post.description | default('') | escape }}">
+        <time datetime="{{ date(item.post.date, 'YYYY-MM-DD') }}">{{ date(item.post.date, 'YYYY.MM.DD') }}</time>
+        <span class="lookup-copy">{{ item.post.title | escape }}</span>
+        <span class="lookup-kind">{{ item.category | escape }}</span>
+        {{ icon('next') }}
+      </a>
+    {% endfor %}
+  </div>
+  <p class="lookup-status" role="status" hidden></p>
+  <script defer src="{{ url_for('/js/site-search.js') }}"></script>
+{% endblock %}
