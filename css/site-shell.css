@@ -1,7 +1,9 @@
 /* Shared NexT frame, sidebar and responsive navigation. */
-body {
+:root {
+  --canvas: #f0f2f4;
+  --motto: #222;
   --ink: #1d2934;
-  --muted: #617589;
+  --muted: #586f84;
   --blue: #226290;
   --line: #dee7ef;
   --paper: #fff;
@@ -9,19 +11,68 @@ body {
   --card: linear-gradient(110deg, #fafcfd, var(--tint));
   --serif: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
   --pad: clamp(38px, 3vw, 72px);
-  background: #f0f2f4;
+  --card-shadow: 0 3px 15px #263b4f08, 0 1px 3px #21314312;
 }
-@media (prefers-color-scheme: dark) {
-  body {
-    --ink: #e4edf6;
-    --muted: #a7bbce;
-    --blue: #95ccfa;
-    --line: #354559;
-    --paper: #192535;
-    --tint: #22364d;
-    --card: linear-gradient(110deg, #1d2d41, var(--tint));
-    background: #101923;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0d1520;
+  --motto: #101b2b;
+  --ink: #dce7f1;
+  --muted: #a1b4c8;
+  --blue: #95ccfa;
+  --line: #2e4054;
+  --paper: #172332;
+  --tint: #203349;
+  --card: linear-gradient(110deg, var(--paper), var(--tint));
+  --card-shadow: 0 0 0 1px var(--line), 0 4px 15px #030b1642;
+  /* Keep NexT's reader, tables and code in the same palette as the shell. */
+  --body-bg-color: var(--canvas);
+  --content-bg-color: var(--paper);
+  --card-bg-color: var(--tint);
+  --text-color: var(--ink);
+  --selection-bg: #b4d6fb;
+  --selection-color: #10233c;
+  --blockquote-color: var(--muted);
+  --link-color: #c4ddf2;
+  --link-hover-color: var(--blue);
+  --table-row-odd-bg-color: #1b2c3f;
+  --table-row-hover-bg-color: var(--tint);
+  --menu-item-bg-color: var(--tint);
+  --theme-color: var(--motto);
+  --btn-default-bg: var(--tint);
+  --btn-default-color: var(--ink);
+  --btn-default-border-color: var(--line);
+  --highlight-background: #101b29;
+  --highlight-foreground: #d9e7f4;
+  --highlight-gutter-background: #142030;
+  --highlight-gutter-foreground: #98adbf;
+}
+html, html[data-theme] body { background: var(--canvas); }
+html { scrollbar-gutter: stable; }
+/* The original blueprints have opaque white areas. Keep the strokes visible
+   against the dark grid without modifying images in the actual posts. */
+[data-theme="dark"] :is(.home-sketch, .guide-sketch) {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+[data-theme="dark"] .post-body img:not(:hover, .medium-zoom-image--opened) { opacity: .87; }
+[data-theme="dark"] figure.highlight { color-scheme: dark; }
+[data-theme="dark"] .highlight .hljs { color: var(--highlight-foreground); background: var(--highlight-background); }
+[data-theme="dark"] .highlight :is(.comment,.hljs-comment,.quote,.hljs-quote) { color: #97abc1; }
+[data-theme="dark"] .highlight :is(.keyword,.hljs-keyword,.meta,.hljs-meta,.attr,.hljs-attr,.selector-tag,.hljs-selector-tag) { color: #89c8f9; }
+[data-theme="dark"] .highlight :is(.string,.hljs-string,.regexp,.hljs-regexp,.variable,.hljs-variable) { color: #b1daa0; }
+[data-theme="dark"] .highlight :is(.number,.hljs-number,.type,.hljs-type,.literal,.hljs-literal,.name,.hljs-name) { color: #f1b782; }
+[data-theme="dark"] .highlight :is(.title,.hljs-title,.built_in,.hljs-built_in,.function,.hljs-function,.attribute,.hljs-attribute) { color: #d6b1ff; }
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-changing, .theme-changing .home-sky::before, .theme-changing .home-sky::after,
+  .theme-changing :where(body, .main, .main-inner, .column, .post-block, .bottom-menu,
+    .home-bar, .header, .site-meta, .site-brand-container, .site-author, .site-description, .home-chapter, .home-sketch,
+    .lookup, .lookup-mini, .lookup-copy small, .lookup-kind, .menu-item a, .theme-switch,
+    .research-focus-card, .about-intro, #reader-outline) {
+    transition: background-color .34s, color .3s, border-color .34s, box-shadow .34s, filter .34s;
   }
+  .main-inner { animation: reveal-page .115s ease-out; }
+  @keyframes reveal-page { from { opacity: .35; } }
 }
 .main {
   display: grid;
@@ -42,7 +93,7 @@ body {
   padding: 0;
   border-radius: 8px;
   background: var(--paper);
-  box-shadow: 0 3px 15px #263b4f08, 0 1px 3px #21314312;
+  box-shadow: var(--card-shadow);
   overflow: hidden;
 }
 .main :where(.column, .main-inner.index, #reader-outline) a { border: 0; color: inherit; text-decoration: none; }
@@ -78,8 +129,7 @@ body {
   background: var(--ink);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
 }
-.search-active .book-mark-link, .back-to-top:not(.back-to-top-on) { visibility: hidden; }
-.search-pop-overlay { z-index: 1060; }
+.back-to-top:not(.back-to-top-on) { visibility: hidden; }
 
 /* NexT's existing profile, navigation and contact links. */
 .main > .column {
@@ -119,8 +169,8 @@ body {
   background: transparent;
 }
 .main .sidebar-nav { display: none !important; }
-.main .site-overview-wrap { gap: 0; }
-.main .site-author { padding: 26px 0 20px; }
+.main .sidebar-panel.site-overview-wrap { gap: 0; animation: none; transition: none; transform: none; }
+.main .site-author { position: relative; padding: 26px 0 20px; }
 .main .site-author-image {
   display: block;
   margin: 0 auto 12px;
@@ -141,21 +191,23 @@ html .main .site-overview-wrap .site-description {
   border: none;
   height: auto;
   visibility: visible;
-  padding: 0 16px 20px;
+  padding: 0;
+  margin-bottom: 16px;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
 }
-.main .menu { display: grid; gap: 2px; padding: 0; }
-.main .menu .menu-item { display: block; }
+.main .menu { display: grid; gap: 0; padding: 0; margin: 0; }
+.main .menu .menu-item { display: block; padding: 0; margin: 0; }
 .main .menu-item a {
   margin: 0;
-  padding: 11px 20px;
+  padding: 12px 15% 12px 21%;
   font-size: 15px;
   gap: 17px;
   letter-spacing: .06em;
   color: inherit;
   cursor: pointer;
 }
-.main .menu-item a:is(:hover, .menu-item-active) { background: var(--tint); color: var(--blue); }
-.main .menu-item-active::after { background: currentColor; width: 5px; height: 5px; right: 18px; }
 .main .sidebar .links-of-author {
   display: flex;
   align-items: center;
@@ -219,7 +271,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
   .main { --pad: 29px; grid-template-columns: 218px minmax(0, 1fr); gap: 16px; width: 96%; }
 }
 @media (max-height: 755px) {
-  .main .menu-item a { padding-block: 8px; }
+  .main .menu-item a { padding-block: 10px; }
   .main .site-meta { padding: 15px 0; }
   .main .site-author { padding: 18px 0; }
   .main .site-author-image { width: 81px !important; height: 81px !important; }
@@ -359,7 +411,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
   .main .site-author-image { width: clamp(100px, 5.5vw, 126px) !important; height: clamp(100px, 5.5vw, 126px) !important; }
   .main .site-author-name { font-size: clamp(20px, 1.1vw, 24px); }
   html .main .site-overview-wrap .site-description, .main .links-of-author a { font-size: clamp(13px, .75vw, 16px); }
-  .main .menu-item a { padding: clamp(11px, .65vw, 16px) 22px; font-size: clamp(15px, .87vw, 19px); }
+  .main .menu-item a { padding-block: clamp(12px, .65vw, 16px); font-size: clamp(15px, .87vw, 19px); }
 }
 @media (max-width: 767px) {
   .main .main-inner:not(.index) .post-block { padding: 24px var(--pad); }

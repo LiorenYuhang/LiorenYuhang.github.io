@@ -7,10 +7,9 @@
   const menu = document.getElementById('home-menu');
   const toggle = document.querySelector('.home-bar button');
   const column = document.querySelector('.column');
-  const search = column.querySelector('.menu-item-search .popup-trigger');
-  const overlay = column.querySelector('.search-pop-overlay');
+  const search = nav.querySelector('a[href="/search/"]');
 
-  // Move NexT's live nodes, preserving its search, TOC anchors and scroll tracking.
+  // Move NexT's live nodes, preserving TOC anchors and scroll tracking.
   main.prepend(toggle.parentElement);
   main.append(menu);
   const social = overview.querySelector('.links-of-author');
@@ -53,10 +52,11 @@
       const previous = new URL(document.referrer);
       const path = previous.pathname;
       const label = path.startsWith('/start-here/') ? '返回专题' :
+        path.startsWith('/search/') ? '返回搜索' :
         path.startsWith('/tags/') ? '返回标签' :
         /^\/(archives|categories)\//.test(path) ? '返回文章列表' : '';
       if (previous.origin === location.origin && label) {
-        back.href = previous.pathname;
+        back.href = previous.pathname + previous.search;
         back.textContent = label;
         // Restore scroll and selected demo only for a confirmed same-tab return.
         back.addEventListener('click', event => {
@@ -69,19 +69,6 @@
         });
       }
     }
-  }
-
-  // Keep NexT's search outside the sticky column and the mobile dialog.
-  if (overlay) document.body.append(overlay);
-  if (search) {
-    search.tabIndex = 0;
-    search.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        search.click();
-      }
-    });
-    search.addEventListener('click', () => menu.close());
   }
 
   // Keep the theme's navigation links and handlers, changing only their icons.
@@ -100,11 +87,6 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    // NexT marks exact paths and taxonomy children. Include posts and topic pages.
-    const current = main.querySelector('.main-inner.post, .article-index, .main-inner.category') ? '/archives/' :
-      main.querySelector('.topic-guide, .main-inner.index') ? '/' : null;
-    if (current) nav.querySelector('a[href="' + current + '"]')?.classList.add('menu-item-active');
-    nav.querySelector('.menu-item-active')?.setAttribute('aria-current', 'page');
     const assistant = document.querySelector('.book-mark-link');
     if (assistant) {
       assistant.setAttribute('aria-label', 'AI 助手');
@@ -135,13 +117,18 @@
     });
   }
 
-  // NexT also listens for Ctrl/Cmd+K. Never open search behind a modal.
+  // Preserve the existing search shortcut without opening a second search UI.
+  const input = main.querySelector('.site-search input[type="search"]');
+  if (input && matchMedia('(pointer: fine)').matches && document.referrer && !location.search) {
+    input.focus({ preventScroll: true });
+  }
   window.addEventListener('keydown', event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      if (main.querySelector('dialog:modal:not(#home-menu)')) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      } else if (menu.open) menu.close();
+    if (search && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (event.repeat || main.querySelector('dialog:modal:not(#home-menu)')) return;
+      if (menu.open) menu.close();
+      if (input) { input.focus(); input.select(); }
+      else search.click();
     }
   }, true);
 })();

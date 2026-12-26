@@ -1,0 +1,277 @@
+(() => {
+  const root = document.documentElement;
+  const main = document.querySelector('.main');
+  const nav = main.querySelector('.sidebar-menu');
+  const links = [...nav.querySelectorAll('.menu-item a[href]')];
+  if (!links.length) return;
+  const profile = main.querySelector('.site-author');
+  const contacts = main.querySelector('.links-of-author');
+  const drawer = document.getElementById('home-menu');
+  const menuButton = main.querySelector('[aria-controls="home-menu"]');
+  const parts = document.getElementById('navigation-parts').content;
+  const themeButton = parts.querySelector('.theme-switch');
+  const track = parts.querySelector('.nav-motion');
+  const cord = track.querySelector('.nav-cord');
+  const gradient = cord.querySelector('linearGradient');
+  const paths = cord.querySelectorAll('path');
+  const light = track.querySelector('.nav-light');
+  const emitter = track.querySelector('.nav-emitter');
+  const beam = track.querySelector('.nav-beam');
+  const wash = track.querySelector('.nav-wash');
+  const orb = themeButton.querySelector('.orb');
+  const shade = themeButton.querySelector('.moon-shade');
+  const rays = themeButton.querySelector('.sun-rays');
+  const narrow = matchMedia('(max-width: 991px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(n, max));
+  const smooth = n => { const t = clamp(n); return t * t * (3 - 2 * t); };
+  const mix = (a, b, ratio) => a + (b - a) * ratio;
+  const last = links.length - 1;
+  const path = location.pathname.replace(/index\.html$/, '');
+  const section = main.querySelector('.post.main-inner, .article-index, .main-inner.category')
+    ? '/archives/' : path;
+  const current = Math.max(0, links.findIndex(link => section === link.pathname ||
+    (link.pathname !== '/' && section.startsWith(link.pathname))));
+  links[current].setAttribute('aria-current', 'page');
+  nav.setAttribute('aria-label', '站点导航');
+  nav.prepend(track);
+  for (const link of links) {
+    link.draggable = false;
+    const title = document.createElement('span');
+    title.textContent = link.textContent.trim();
+    link.replaceChildren(...link.querySelectorAll('svg'), title);
+  }
+
+  let horizontal, step, edge, frame, travel, drag, pending, skipClick = false;
+  let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
+  let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
+  function place() {
+    horizontal = narrow.matches && !drawer.open;
+    nav.classList.toggle('bottom-menu', horizontal);
+    if (horizontal) {
+      main.append(nav);
+      menuButton.before(themeButton);
+    } else {
+      contacts.before(nav);
+      profile.append(themeButton);
+    }
+    measure();
+  }
+  function measure() {
+    const rect = nav.querySelector('.menu').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    step = (horizontal ? rect.width : rect.height) / links.length;
+    edge = parseFloat(getComputedStyle(nav).getPropertyValue('--track'));
+    track.style.height = step * links.length + 'px';
+    track.style.setProperty('--step', step + 'px');
+    track.style.setProperty('--edge', edge + 'px');
+    draw();
+  }
+  function drawIcon() {
+    themeButton.setAttribute('aria-label', goal ? '切换到浅色模式' : '切换到深色模式');
+    const phase = smooth((night - .04) / .78), sun = smooth((night - .31) / .62);
+    orb.setAttribute('r', 9 - 4.35 * phase);
+    shade.setAttribute('cx', 15.7 + 9 * phase);
+    shade.setAttribute('cy', 8 - 6 * phase);
+    rays.setAttribute('opacity', sun);
+    rays.style.transform = 'rotate(' + (-44 * (1 - sun)) + 'deg) scale(' + (.64 + .36 * sun) + ')';
+  }
+  function drawCord(center, slide) {
+    const length = step * links.length, bend = mix(.68 * lift - 3.5 * bounce, 1.75 - edge, slide);
+    const points = [];
+    for (let i = 0; i <= 86; i++) {
+      const y = 5 + (length - 10) * i / 86;
+      const offset = y - center, d = Math.abs(offset), phase = age - d / 880;
+      const wave = phase > 0 && age < .1 ? Math.sin(phase * 75) * Math.exp(-24 * phase - d / 43)
+        * 1.6 * smooth(d / 14) * (1 - smooth(age / .1)) : 0;
+      const bow = Math.exp(-Math.pow((offset + speed * .14) / 22, 2));
+      const x = edge + smooth((y - 5) / 15) * smooth((length - 5 - y) / 15) * (bow * bend + wave);
+      points.push((i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2));
+    }
+    const shape = points.join(' ');
+    for (const p of paths) p.setAttribute('d', shape);
+    gradient.setAttribute('y1', center - 31);
+    gradient.setAttribute('y2', center + 31);
+  }
+  function draw() {
+    if (!step) return;
+    const velocity = clamp(Math.abs(speed) / 20), y = position * step;
+    const slide = smooth((night - .025) / .68), morph = smooth((night - .135) / .69);
+    const shine = smooth((night - .21) / .54), spread = smooth((night - .26) / .74);
+    const day = 1 - smooth((night - .035) / .5);
+    // Continuous geometry: one point moves to the edge and stretches into the lamp.
+    const x = mix(edge + lift - (horizontal ? 1 : 3.5) * bounce, 1.75, slide);
+    const w = mix(10.8 - velocity * 1.5 - bounce * .7, 3.5, morph);
+    const h = mix(10.8 + velocity * 2.6 + bounce * 1.2, Math.min(36, step * .54) * (1 + .31 * velocity - .08 * bounce), morph);
+    light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    emitter.style.width = w + 'px';
+    emitter.style.height = h + 'px';
+    emitter.style.backgroundColor = 'rgb(' + mix(23,224,shine) + ' ' + mix(110,237,shine) + ' ' + mix(168,255,shine) + ')';
+    emitter.style.boxShadow = 'inset 0 0 0 ' + 1.3 * (1 - shine) + 'px rgba(255,255,255,' + (1 - shine) + ')';
+    emitter.style.setProperty('--power', shine * .96);
+    beam.style.transform = 'translateX(' + (-w * .49) + 'px) skewY(' + (-tilt * 8.5) + 'deg) scale(' +
+      (.035 + .965 * spread) + ',' + (.26 + .74 * morph) * (1 + velocity * .1) + ')';
+    beam.style.opacity = .96 * smooth((night - .22) / .59);
+    wash.style.transform = 'translate3d(0,' + y + 'px,0) scaleX(' + (.78 + .22 * day) + ')';
+    wash.style.opacity = day * (1 - .24 * velocity);
+    cord.style.opacity = 1 - smooth((night - .12) / .5);
+    if (night < .62) drawCord(y + step / 2, slide);
+    links.forEach((link, i) => {
+      const weight = 1 - smooth(Math.abs(i - (position - tilt * .15 * morph)) / .94);
+      const focus = weight * (1 - .6 * velocity);
+      link.style.setProperty('--heat', 100 * weight + '%');
+      link.style.setProperty('--shift', ((2.3 + .7 * morph - .9 * bounce) * focus) + 'px');
+      link.style.setProperty('--size', 1 + focus * (.104 - .04 * bounce));
+      link.style.setProperty('--weight', 1.62 + weight * .27);
+    });
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  function settle(to) {
+    position = to;
+    speed = lift = bounce = tilt = 0;
+    age = 1;
+    travel = null;
+  }
+  function move(to) {
+    const delta = to - position, d = Math.abs(delta);
+    if (reduced.matches || d < .03) { settle(to); draw(); return; }
+    const times = [75, 150, 175, 190, 200], index = Math.min(3, Math.floor(d));
+    const duration = mix(times[index], times[index + 1], clamp(d - index));
+    const bound = Math.min(3.8, 2 * d + .08);
+    const tangent = Math.abs(speed) > .05 ? clamp(speed * duration / 1000, -bound, bound) : delta * .92;
+    travel = { from: position, to, delta, tangent, duration, lift, bounce,
+      peak: 7 * (.59 + .1025 * d), elapsed: 0, last: performance.now() };
+    schedule();
+  }
+  function advance(now) {
+    const m = travel;
+    const dt = Math.max(0, now - m.last);
+    m.elapsed += dt;
+    m.last = now;
+    const t = clamp(m.elapsed / m.duration), p = smooth(t);
+    position = clamp(m.from + m.delta * p + m.tangent * t * (1-t) * (1-t), 0, last);
+    speed = (m.delta * 6*t*(1-t) + m.tangent * (1-t)*(1-3*t)) * 1000 / m.duration;
+    tilt = mix(tilt, clamp(speed / 19, -1, 1), 1 - Math.exp(-dt * .048)) * (1 - smooth((t-.73)/.27));
+    lift = m.peak * 4*t*(1-t) + m.lift * (1-p);
+    age = t < 1 ? 1 : (m.elapsed - m.duration) / 1000;
+    bounce = t < 1 ? m.bounce * (1-p) : Math.sin(20*Math.PI*age) * Math.exp(-26*age) * 1.17;
+    if (t >= 1 && (night === 1 || age >= .1)) settle(m.to);
+  }
+  function tick(now) {
+    frame = 0;
+    if (night !== goal) {
+      night = clamp(night + (goal ? 1 : -1) * Math.max(0, now - themeTime) / 380);
+      themeTime = now;
+      drawIcon();
+    }
+    if (travel) advance(now);
+    draw();
+    if (night !== goal || travel) schedule();
+    if (night === goal) root.classList.remove('theme-changing');
+  }
+
+  function applyTheme(dark, animate) {
+    goal = Number(dark);
+    const changing = animate && !reduced.matches && night !== goal;
+    root.classList.toggle('theme-changing', changing);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    if (!changing) night = goal;
+    themeTime = performance.now();
+    drawIcon();
+    if (changing) schedule(); else draw();
+  }
+  function syncTheme() {
+    let saved;
+    try { saved = localStorage.getItem('lyh-theme'); } catch {}
+    applyTheme(saved === 'dark' || (saved !== 'light' && system.matches), false);
+  }
+  themeButton.addEventListener('click', () => {
+    applyTheme(!goal, true);
+    try { localStorage.setItem('lyh-theme', root.dataset.theme); } catch {}
+  });
+  system.addEventListener('change', syncTheme);
+  window.addEventListener('storage', event => { if (event.key === 'lyh-theme') syncTheme(); });
+  reduced.addEventListener('change', () => { settle(current); applyTheme(!!goal, false); });
+
+  // Keep real links and native browser history. Hand only the unfinished motion
+  // to the next document, using the last drawn frame rather than network time.
+  const handoff = 'lyh-nav-flight';
+  function start(link) {
+    move(links.indexOf(link));
+    pending = link.pathname;
+  }
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (skipClick && event.detail) { event.preventDefault(); return; }
+    start(link);
+  });
+  window.addEventListener('pagehide', () => {
+    if (pending && travel) {
+      try {
+        sessionStorage.setItem(handoff, JSON.stringify({ path: pending, at: Date.now(), travel }));
+      } catch {}
+    }
+    pending = null;
+  });
+  function resume() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(handoff));
+      sessionStorage.removeItem(handoff);
+      if (!data || reduced.matches || data.path !== path || Date.now() - data.at > 5000 ||
+          data.travel.to !== current || !Number.isFinite(data.travel.elapsed)) return;
+      travel = data.travel;
+      travel.last = performance.now();
+      advance(travel.last);
+      draw();
+      schedule();
+    } catch {}
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { settle(current); syncTheme(); place(); }
+  });
+
+  // Optional direct manipulation. A plain tap or a modified click remains a link.
+  const axis = event => horizontal ? event.clientX : event.clientY;
+  nav.addEventListener('pointerdown', event => {
+    skipClick = false;
+    if (!event.isPrimary || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    drag = { id: event.pointerId, start: axis(event) };
+  });
+  nav.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId || !step) return;
+    if (!skipClick) {
+      if (Math.abs(axis(event) - drag.start) < 7) return;
+      skipClick = true;
+      nav.setPointerCapture(event.pointerId);
+    }
+    const rect = nav.getBoundingClientRect();
+    settle(clamp((axis(event) - (horizontal ? rect.left : rect.top)) / step - .5, 0, last));
+    if (!reduced.matches) lift = 3;
+    draw();
+  });
+  function release(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = null;
+    if (!skipClick) return;
+    const target = Math.round(position);
+    if (event.type !== 'pointerup' || target === current) move(current);
+    else {
+      start(links[target]);
+      location.assign(links[target].href);
+    }
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  nav.addEventListener('lostpointercapture', release);
+  narrow.addEventListener('change', place);
+  menuButton.addEventListener('click', place);
+  drawer.addEventListener('close', place);
+  place();
+  drawIcon();
+  resume();
+  new ResizeObserver(measure).observe(nav.querySelector('.menu'));
+})();

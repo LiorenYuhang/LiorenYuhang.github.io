@@ -28,6 +28,7 @@
   background: var(--dawn) center 95% / cover no-repeat;
   mask-image: linear-gradient(90deg, transparent, #0004 10%, #000e 32%, #000 40%);
 }
+[data-theme="dark"] .home-sky::before, [data-theme="dark"] .home-sky::after { filter: brightness(.79) saturate(.91); }
 .home-question { padding: 32px 0 32px var(--pad); max-width: 52%; }
 .home-question h2 {
   font: 600 clamp(29px, 2.55vw, 39px)/1.4 var(--serif);
