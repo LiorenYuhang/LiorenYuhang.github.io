@@ -54,7 +54,7 @@
       </header>
       <section id="mail-panel" hidden aria-label="邮件通知设置">
         <h2>QQ 邮箱通知</h2>
-        <p>每条新留言或文章评论都会发到下方 QQ 邮箱。邮件含昵称、内容和原文链接，不含访客填写的邮箱。</p>
+        <p>新留言和文章评论会发到下方 QQ 邮箱。首次回复时，如果访客留了邮箱，默认从此邮箱通知对方。你可以在保存回复前取消勾选。</p>
         <form id="mail-form" method="post" action="/api/comments?view=mail" autocomplete="off">
           <label class="owner-field">收发邮箱
             <input name="account" type="email" placeholder="你的邮箱@qq.com" required autocomplete="off" maxlength="72">

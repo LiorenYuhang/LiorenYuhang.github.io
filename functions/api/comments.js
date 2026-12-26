@@ -1,5 +1,6 @@
 import { authRequest, isAdmin } from "../lib/comments-auth.js";
-import { mailSettings, notify } from "../lib/comment-mail.js";
+import { commentSource, mailSettings, notify, notifyVisitor } from "../lib/comment-mail.js";
+import { isMailbox } from "../lib/qq-smtp.js";
 import { looksLikeSpam, saveComment } from "../lib/comment-guard.js";
 
 const productionOrigin = "https://lyhhub.pages.dev";
@@ -34,7 +35,7 @@ async function list(db, params, admin, siteKey) {
     values = [thread];
   }
 
-  const fields = admin ? ", thread, email, published, mail_status AS mailStatus" : "";
+  const fields = admin ? ", thread, email, published, mail_status AS mailStatus, reply_mail_status AS replyMailStatus" : "";
   const order = thread ? "pinned DESC, created_at DESC, id DESC" : "created_at DESC, id DESC";
   const count = db.prepare(`SELECT COUNT(*) AS total FROM comments WHERE ${where}`);
   const [summary, page] = await db.batch([
@@ -55,8 +56,7 @@ async function add(context, data, origin) {
   if (typeof nickname !== "string" || nickname.length > 20 || /[\r\n]/.test(nickname)) {
     return error("昵称最多 20 个字。");
   }
-  if (typeof email !== "string" || email.length > 254 ||
-      (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))) {
+  if (typeof email !== "string" || email.length > 254 || (email.trim() && !isMailbox(email.trim()))) {
     return error("请检查邮箱格式。");
   }
   if (typeof body !== "string" || !body.trim() || body.length > 500) {
@@ -64,14 +64,8 @@ async function add(context, data, origin) {
   }
   if (looksLikeSpam(nickname, body)) return error("请检查留言内容，避免广告或过多链接。");
 
-  // Only published Hexo pages may supply titles or links for notifications.
-  let source = { title: "留言板", path: "/guestbook/" };
-  if (thread !== "guestbook") {
-    const index = await env.ASSETS.fetch(new Request(origin + "/comment-sources.json"));
-    if (!index.ok) return error("无法读取文章列表。", 503);
-    source = (await index.json()).find(post => post.slug === thread);
-    if (!source) return error("留言页面无效。");
-  }
+  const source = await commentSource(env, thread, origin);
+  if (!source) return error("留言页面无效。");
   const saved = await saveComment(context, data, origin === productionOrigin);
   if (saved.error) return error(saved.error, saved.status);
   const { item } = saved;
@@ -80,7 +74,8 @@ async function add(context, data, origin) {
   return json({ published: true }, 201);
 }
 
-async function moderate(db, method, data) {
+async function moderate(context, method, data, origin) {
+  const db = context.env.AI_BUDGET_DB;
   const { id, thread, reply, pinned, published } = data;
   if (!Number.isSafeInteger(id) || id < 1) return error("留言编号无效。");
   let query;
@@ -89,8 +84,23 @@ async function moderate(db, method, data) {
   } else if (typeof reply === "string") {
     if (reply.length > 500) return error("回复最多 500 个字。");
     const text = reply.trim() || null;
-    query = db.prepare("UPDATE comments SET reply = ?, reply_at = ? WHERE thread = ? AND id = ?")
-      .bind(text, text ? Date.now() : null, thread, id);
+    if (text && data.notifyVisitor === true) {
+      // Claim the first reply atomically. Repeated saves cannot claim the same message.
+      const first = await db.prepare(
+        "UPDATE comments SET reply = ?, reply_at = ?, reply_mail_status = 'pending' " +
+        "WHERE thread = ? AND id = ? AND published = 1 AND email <> '' " +
+        "AND reply IS NULL AND reply_mail_status IS NULL RETURNING id, thread, body, reply, email"
+      ).bind(text, Date.now(), thread, id).first();
+      if (first) {
+        context.waitUntil(notifyVisitor(context.env, first, origin));
+        return json({ ok: true });
+      }
+    }
+    // Preserve a first opt-out or prior delivery result even if the reply is cleared.
+    query = db.prepare(
+      "UPDATE comments SET reply = ?, reply_at = ?, " +
+      "reply_mail_status = COALESCE(reply_mail_status, ?) WHERE thread = ? AND id = ?"
+    ).bind(text, text ? Date.now() : null, text ? "skipped" : null, thread, id);
   } else if (typeof pinned === "boolean") {
     query = db.prepare("UPDATE comments SET pinned = ? WHERE thread = ? AND id = ?")
       .bind(Number(pinned), thread, id);
@@ -145,7 +155,7 @@ export async function onRequest(context) {
     }
     const data = await request.json().catch(() => null);
     if (!validThread(data?.thread)) return error("留言页面无效。");
-    return method === "POST" ? await add(context, data, url.origin) : await moderate(db, method, data);
+    return method === "POST" ? await add(context, data, url.origin) : await moderate(context, method, data, url.origin);
   } catch {
     return error("留言服务暂时不可用，请稍后重试。", 500);
   }

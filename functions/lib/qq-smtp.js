@@ -3,6 +3,17 @@ import { connect } from "cloudflare:sockets";
 const utf8 = new TextEncoder();
 const base64 = text => btoa(String.fromCharCode(...utf8.encode(text)));
 
+// The same single ASCII address is used in both SMTP commands and the To header.
+export function isMailbox(value) {
+  if (typeof value !== "string" || value.length > 254 || !/^[!-~]+$/.test(value)) return false;
+  const [local, domain, extra] = value.split("@");
+  if (!domain || extra !== undefined || local.length > 64 ||
+      !local.split(".").every(part => /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+$/i.test(part))) return false;
+  const labels = domain.split(".");
+  return labels.length > 1 && /[a-z]/i.test(labels.at(-1)) &&
+    labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+}
+
 // Keep each encoded word intact, including when a Chinese title needs several lines.
 function subjectHeader(subject) {
   const words = [];
@@ -18,7 +29,7 @@ function subjectHeader(subject) {
   return words.map(value => "=?UTF-8?B?" + base64(value) + "?=").join("\r\n ");
 }
 
-function mailData(account, { subject, text }) {
+function mailData(account, recipient, { subject, text }) {
   if (typeof subject !== "string" || !subject || /[\r\n]/.test(subject) ||
       typeof text !== "string" || !text || text.length > 12000) {
     throw new Error("rejected");
@@ -26,7 +37,7 @@ function mailData(account, { subject, text }) {
   const body = base64(text.replace(/\r\n?|\n/g, "\r\n")).match(/.{1,76}/g);
   return [
     "From: <" + account + ">",
-    "To: <" + account + ">",
+    "To: <" + recipient + ">",
     "Subject: " + subjectHeader(subject),
     "Date: " + new Date().toUTCString().replace("GMT", "+0000"),
     "Message-ID: <" + crypto.randomUUID() + "@qq.com>",
@@ -39,7 +50,7 @@ function mailData(account, { subject, text }) {
 
 class SmtpError extends Error {}
 
-async function exchange(socket, account, code, mail) {
+async function exchange(socket, account, code, recipient, mail) {
   await socket.opened;
   const reader = socket.readable.getReader();
   const writer = socket.writable.getWriter();
@@ -74,7 +85,7 @@ async function exchange(socket, account, code, mail) {
     await command(btoa(code), 235, "auth");
     if (mail) {
       await command("MAIL FROM:<" + account + ">", 250, "rejected");
-      await command("RCPT TO:<" + account + ">", 250, "rejected");
+      await command("RCPT TO:<" + recipient + ">", 250, "rejected");
       await command("DATA", 354, "rejected");
       await command(mail, 250, "rejected");
     }
@@ -87,12 +98,15 @@ async function exchange(socket, account, code, mail) {
 }
 
 // With no message, verify the authorization code without submitting an email.
-export async function qqSmtp({ account, code }, message = null) {
+export async function qqSmtp({ account, code }, message = null, recipient) {
   if (typeof account !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}@qq\.com$/i.test(account) ||
       account.includes("..") || typeof code !== "string" || !/^[!-~]{1,128}$/.test(code)) {
     throw new Error("auth");
   }
-  const mail = message === null ? null : mailData(account, message);
+  // Only an omitted argument means self-delivery. A missing visitor address must fail.
+  if (arguments.length < 3) recipient = account;
+  if (!isMailbox(recipient)) throw new Error("rejected");
+  const mail = message === null ? null : mailData(account, recipient, message);
   let socket, timer;
   try {
     socket = connect({ hostname: "smtp.qq.com", port: 465 }, { secureTransport: "on" });
@@ -100,7 +114,7 @@ export async function qqSmtp({ account, code }, message = null) {
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new SmtpError("connect")), 15000);
     });
-    await Promise.race([exchange(socket, account, code, mail), timeout]);
+    await Promise.race([exchange(socket, account, code, recipient, mail), timeout]);
   } catch (err) {
     // Never pass SMTP responses or socket diagnostics through to logs or callers.
     throw new Error(err instanceof SmtpError ? err.message : "connect");

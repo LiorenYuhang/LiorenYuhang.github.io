@@ -71,6 +71,14 @@ export async function mailSettings({ request, env }, json, error) {
   }
 }
 
+// Use only trusted site paths and published titles, never a visitor-supplied URL.
+export async function commentSource(env, thread, origin) {
+  if (thread === "guestbook") return { title: "留言板", path: "/guestbook/" };
+  const index = await env.ASSETS.fetch(new Request(origin + "/comment-sources.json"));
+  if (!index.ok) throw new Error("sources");
+  return (await index.json()).find(post => post.slug === thread);
+}
+
 export function notification(item, source, origin) {
   const kind = item.thread === "guestbook" ? "留言" : "文章评论";
   const time = new Date(item.created_at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
@@ -100,4 +108,38 @@ export async function notify(env, item, source, origin) {
     if (e.message === "auth") state = "auth";
   }
   await db.prepare("UPDATE comments SET mail_status = ? WHERE id = ?").bind(state, item.id).run();
+}
+
+// Only the authenticated first-reply update supplies this recipient and message.
+export async function notifyVisitor(env, item, origin) {
+  const db = env.AI_BUDGET_DB;
+  let state = "failed";
+  try {
+    const row = await db.prepare(
+      "SELECT published, (SELECT secret FROM comments_mail WHERE id = 1) AS secret " +
+      "FROM comments WHERE id = ? AND reply_mail_status = 'pending'"
+    ).bind(item.id).first();
+    if (!row?.published) state = "skipped";
+    else if (!row.secret) state = "disabled";
+    else {
+      const source = await commentSource(env, item.thread, origin);
+      if (!source) throw new Error("sources");
+      const kind = item.thread === "guestbook" ? "留言" : "评论";
+      const config = await open(env, row.secret);
+      await qqSmtp(config, {
+        subject: "【刘宇杭个人网站】你的" + kind + "收到了站长回复",
+        text: [
+          "你好！你在「" + source.title + "」的" + kind + "收到了回复。",
+          "", "你的" + kind, item.body, "", "站长回复", item.reply,
+          "", "查看原文　" + origin + source.path + "#comments",
+          "", "你收到此邮件是因为该" + kind + "填写了这个邮箱。若非本人操作，请忽略。"
+        ].join("\n")
+      }, item.email);
+      state = "sent";
+    }
+  } catch (e) {
+    if (e.message === "auth") state = "auth";
+  }
+  await db.prepare("UPDATE comments SET reply_mail_status = ? WHERE id = ? AND reply_mail_status = 'pending'")
+    .bind(state, item.id).run();
 }
