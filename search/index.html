@@ -75,9 +75,6 @@
 <link rel="stylesheet" href="/css/site-shell.css">
 <link rel="stylesheet" href="/css/navigation.css">
 <link rel="preload" href="/js/site-shell.js" as="script">
-<script type="speculationrules">
-  {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
-</script>
 
 
   <noscript>
@@ -358,7 +355,7 @@ mjx-container[display="true"] + br {
   const last = links.length - 1;
   const path = location.pathname.replace(/index\.html$/, '');
   const section = template.hasAttribute('data-articles') ? '/archives/' : path;
-  const current = Math.max(0, links.findIndex(link => section === link.pathname ||
+  let current = Math.max(0, links.findIndex(link => section === link.pathname ||
     (link.pathname !== '/' && section.startsWith(link.pathname))));
   links[current].setAttribute('aria-current', 'page');
   nav.setAttribute('aria-label', '站点导航');
@@ -383,7 +380,7 @@ mjx-container[display="true"] + br {
     link.replaceChildren(...link.querySelectorAll('svg'), title);
   }
 
-  let horizontal, step, edge, frame, travel, drag, pending, fallback, skipClick = false;
+  let horizontal, step, edge, frame, travel, drag, pending, fallback, sections, skipClick = false;
   let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
@@ -509,8 +506,7 @@ mjx-container[display="true"] + br {
     }
     if (travel) advance(now);
     draw();
-    // Keep the main movement in one document. The short settling bounce can
-    // continue while the browser loads the destination.
+    // Detail pages still use native document navigation.
     if (pending && (!travel || travel.elapsed >= travel.duration)) follow();
     if (night !== goal || travel) schedule();
     if (night === goal) root.classList.remove('theme-changing');
@@ -542,6 +538,7 @@ mjx-container[display="true"] + br {
   function cancelPending() {
     clearTimeout(fallback);
     pending = null;
+    sections?.cancel();
   }
   function follow() {
     if (!pending) return;
@@ -554,6 +551,11 @@ mjx-container[display="true"] + br {
     const to = links.indexOf(link);
     // The press may already have moved the indicator most of the way.
     if (travel?.to !== to) move(to);
+    if (sections) {
+      if (drawer.open) drawer.close();
+      sections.open(link);
+      return;
+    }
     pending = link;
     if (!travel || travel.elapsed >= travel.duration || document.hidden) return follow();
     // Background tabs can suspend requestAnimationFrame.
@@ -565,7 +567,7 @@ mjx-container[display="true"] + br {
   nav.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (skipClick && event.detail) { event.preventDefault(); return; }
-    if (event.defaultPrevented || !plain(event) || !local(link) || reduced.matches) return;
+    if (event.defaultPrevented || !plain(event) || !local(link) || (reduced.matches && !sections)) return;
     event.preventDefault();
     if (link.href === location.href) {
       cancelPending();
@@ -577,7 +579,7 @@ mjx-container[display="true"] + br {
   });
   window.addEventListener('pagehide', cancelPending);
   window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && pending) {
+    if (event.key === 'Escape' && (pending || sections?.loading)) {
       cancelPending();
       move(current);
     }
@@ -585,6 +587,32 @@ mjx-container[display="true"] + br {
   window.addEventListener('pageshow', event => {
     if (event.persisted) { settle(current); syncTheme(); place(); }
   });
+
+  // Only top-level sections share a live sidebar. Keep ordinary links as the
+  // fallback while the enhancement loads and on articles or topic pages.
+  if (path === links[current].pathname) {
+    const module = import('/js/sections.js').catch(() => null);
+    document.addEventListener('DOMContentLoaded', async () => {
+      const api = await module;
+      if (!api) return;
+      sections = api.setupSections(links, current, reduced, to => {
+        if (to !== current && travel?.to !== to) move(to);
+        links[current].removeAttribute('aria-current');
+        links[current].classList.remove('menu-item-active');
+        current = to;
+        links[current].setAttribute('aria-current', 'page');
+        links[current].classList.add('menu-item-active');
+      });
+      main.addEventListener('click', event => {
+        const link = event.target.closest('.page-trail a, .brand, .home-heading a');
+        if (!link || !plain(event) || event.defaultPrevented || link.origin !== location.origin) return;
+        const target = links.find(item => item.href === link.href);
+        if (!target) return;
+        event.preventDefault();
+        select(target);
+      });
+    }, { once: true });
+  }
 
   // Preview on press, but only navigate on a confirmed click or drag release.
   const axis = event => horizontal ? event.clientX : event.clientY;
@@ -594,7 +622,10 @@ mjx-container[display="true"] + br {
     cancelPending();
     const link = event.target.closest('a[href]');
     drag = { id: event.pointerId, start: axis(event), link };
-    if (local(link) && !reduced.matches) move(links.indexOf(link));
+    if (local(link)) {
+      if (!reduced.matches) move(links.indexOf(link));
+      sections?.prepare(link);
+    }
   });
   nav.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId || !step) return;
@@ -643,6 +674,9 @@ mjx-container[display="true"] + br {
   place();
   drawIcon();
   new ResizeObserver(measure).observe(nav.querySelector('.menu'));
+  new ResizeObserver(() => {
+    if (!narrow.matches) main.style.setProperty('--rail-height', column.offsetHeight + 'px');
+  }).observe(column);
 })();
 </script>
   <div class="main-inner site-search">
@@ -859,7 +893,7 @@ mjx-container[display="true"] + br {
 
       </a>
     
-      <a class="lookup-entry" href="/2026/08/27/6-pus-stewart-2-simscape-pid-adrc/" data-tags="Stewart平台 并联机器人 6-PUS Simscape PID控制 自抗扰控制 ADRC 多体动力学 仿真" data-description="记录 6-PUS Stewart 并联机构从 CAD 导入、参数化 Simscape Multibody 建模、运动学闭环检验，到力驱动关节空间 PID 内环与集中式 MIMO-LADRC 控制器的完整演进与仿真对比。">
+      <a class="lookup-entry" href="/2026/08/27/6-pus-stewart-2-simscape-pid-adrc/" data-tags="Stewart平台 并联机器人 6-PUS 仿真 Simscape PID控制 自抗扰控制 ADRC 多体动力学" data-description="记录 6-PUS Stewart 并联机构从 CAD 导入、参数化 Simscape Multibody 建模、运动学闭环检验，到力驱动关节空间 PID 内环与集中式 MIMO-LADRC 控制器的完整演进与仿真对比。">
         <time datetime="2026-08-27">2026.08.27</time>
         <span class="lookup-copy">6-PUS Stewart并联机构研究（二）：从Simscape简化建模到PID/ADRC闭环控制</span>
         <span class="lookup-kind">机器人研究</span>
@@ -877,7 +911,7 @@ mjx-container[display="true"] + br {
 
       </a>
     
-      <a class="lookup-entry" href="/2026/08/05/6-PUS%20Stewart%E5%B9%B6%E8%81%94%E6%9C%BA%E6%9E%84%E7%A0%94%E7%A9%B6%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E4%BB%8ESolidWorks%E4%B8%89%E7%BB%B4%E6%A8%A1%E5%9E%8B%E5%88%B0%E8%BF%90%E5%8A%A8%E5%AD%A6%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E5%88%86%E6%9E%90/" data-tags="Stewart平台 并联机器人 6-PUS 仿真 MATLAB 运动学 工作空间" data-description="面向一台具体的6-PUS Stewart并联机构，记录从几何参数、坐标系和正逆运动学到工作空间验证的建模过程。">
+      <a class="lookup-entry" href="/2026/08/05/6-PUS%20Stewart%E5%B9%B6%E8%81%94%E6%9C%BA%E6%9E%84%E7%A0%94%E7%A9%B6%EF%BC%88%E4%B8%80%EF%BC%89%EF%BC%9A%E4%BB%8ESolidWorks%E4%B8%89%E7%BB%B4%E6%A8%A1%E5%9E%8B%E5%88%B0%E8%BF%90%E5%8A%A8%E5%AD%A6%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E5%88%86%E6%9E%90/" data-tags="Stewart平台 并联机器人 6-PUS MATLAB 运动学 工作空间 仿真" data-description="面向一台具体的6-PUS Stewart并联机构，记录从几何参数、坐标系和正逆运动学到工作空间验证的建模过程。">
         <time datetime="2026-08-05">2026.08.05</time>
         <span class="lookup-copy">6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析</span>
         <span class="lookup-kind">机器人研究</span>
@@ -915,7 +949,10 @@ mjx-container[display="true"] + br {
     
   </div>
   <p class="lookup-status" role="status" hidden></p>
-  <script defer src="/js/site-search.js"></script>
+  <script type="module">
+    import init from "/js/site-search.js";
+    init(document.querySelector('.main-inner.site-search'));
+  </script>
 
 </div>
   </main>
@@ -983,24 +1020,19 @@ mjx-container[display="true"] + br {
     if (header) header.textContent = '记录思考，对抗遗忘。';
   })();
 
-  var emailLinks = document.querySelectorAll(
-    '.links-of-author-item a[href^="mailto:"], .email-copy-link[href^="mailto:"]'
-  );
-
-  emailLinks.forEach(function(emailLink) {
+  document.addEventListener('click', function(e) {
+    var emailLink = e.target.closest('.links-of-author-item a[href^="mailto:"], .email-copy-link[href^="mailto:"]');
+    if (!emailLink) return;
+    e.preventDefault();
     var email = emailLink.getAttribute('href').replace('mailto:', '');
     var item = emailLink.closest('.links-of-author-item') || emailLink.parentElement;
-
-    emailLink.addEventListener('click', function(e) {
-      e.preventDefault();
-      navigator.clipboard.writeText(email).then(function() {
-        var toast = document.createElement('span');
-        toast.className = 'email-copied-toast';
-        toast.textContent = '已复制';
-        item.style.position = 'relative';
-        item.appendChild(toast);
-        setTimeout(function() { toast.remove(); }, 1500);
-      });
+    navigator.clipboard.writeText(email).then(function() {
+      var toast = document.createElement('span');
+      toast.className = 'email-copied-toast';
+      toast.textContent = '已复制';
+      item.style.position = 'relative';
+      item.appendChild(toast);
+      setTimeout(function() { toast.remove(); }, 1500);
     });
   });
 })();

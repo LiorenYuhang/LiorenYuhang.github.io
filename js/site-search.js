@@ -1,5 +1,4 @@
-(() => {
-  const page = document.querySelector('.main-inner.site-search');
+export default function init(page) {
   const form = page.querySelector('.lookup');
   const input = form.querySelector('input');
   const clear = form.querySelector('button');
@@ -93,6 +92,7 @@
   }
 
   function search() {
+    if (!page.isConnected || page.inert) return;
     const url = new URL(location.href);
     const query = input.value.trim();
     if (query) url.searchParams.set('q', query);
@@ -114,6 +114,9 @@
     search();
     input.focus();
   });
-  window.addEventListener('popstate', restore);
-  restore();
-})();
+  page.addEventListener('section:activate', restore);
+  window.addEventListener('popstate', () => {
+    if (page.isConnected && !page.inert) restore();
+  });
+  if (document.contains(page) && !page.inert) restore();
+}

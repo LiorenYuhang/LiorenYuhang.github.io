@@ -70,26 +70,27 @@
     }
   });
 
-  for (const dialog of main.querySelectorAll('dialog')) {
-    dialog.querySelector('.home-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-  }
+  main.addEventListener('click', event => {
+    const dialog = event.target.closest('dialog');
+    if (!dialog) return;
+    if (event.target.closest('.home-close')) return dialog.close();
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
 
   // Preserve the existing search shortcut without opening a second search UI.
-  const input = main.querySelector('.site-search input[type="search"]');
-  if (input && matchMedia('(pointer: fine)').matches && document.referrer && !location.search) {
-    input.focus({ preventScroll: true });
+  const searchInput = () => main.querySelector('.site-search:not([inert]) input[type="search"]');
+  if (matchMedia('(pointer: fine)').matches && document.referrer && !location.search) {
+    searchInput()?.focus({ preventScroll: true });
   }
   window.addEventListener('keydown', event => {
     if (search && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (event.repeat || main.querySelector('dialog:modal:not(#home-menu)')) return;
       if (menu.open) menu.close();
+      const input = searchInput();
       if (input) { input.focus(); input.select(); }
       else search.click();
     }

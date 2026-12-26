@@ -131,13 +131,24 @@ html { scrollbar-gutter: stable; }
 
 /* NexT's existing profile, navigation and contact links. */
 .main > .column {
-  /* Match the initial gutter plus NexT's headband when a bookmark restores scroll. */
+  /* Keep the rail in the viewport, independent of the shorter content column. */
   --rail-top: calc(var(--gutter) + 3px);
-  position: sticky;
+  position: fixed;
+  width: var(--rail);
   top: var(--rail-top);
   max-height: calc(100dvh - var(--rail-top) - 11px);
   overflow-y: auto;
   scrollbar-width: thin;
+}
+@media (min-width: 992px) {
+  .main { min-height: var(--rail-height, 0px); }
+  .main > .main-inner { grid-column: 2; }
+}
+.main > .main-inner.leaving {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  margin: 0;
 }
 .main .column, .main .site-title { opacity: 1 !important; }
 .main .column .animated, .main .column .menu-item { visibility: visible; animation: none; }
@@ -268,7 +279,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
 #home-menu .home-close { top: 4px; right: 4px; background: none; }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-  .main { --pad: 29px; grid-template-columns: 218px minmax(0, 1fr); gap: 16px; width: 96%; }
+  .main { --pad: 29px; --rail: 218px; gap: 16px; width: 96%; }
 }
 @media (max-height: 755px) {
   .main .menu-item a { padding-block: 10px; }
@@ -277,7 +288,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
   .main .site-author-image { width: 81px !important; height: 81px !important; }
 }
 @media (max-width: 991px) {
-  .main { --pad: 5.5vw; display: block; width: 100%; margin: 0; }
+  .main { --pad: 5.5vw; display: block; width: 100%; margin: 0; overflow-x: clip; }
   .headband { display: block; }
   .main > .column { display: none; }
   .main-inner { border-radius: 0; box-shadow: none; }
