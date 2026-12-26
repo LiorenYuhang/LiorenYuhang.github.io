@@ -1,8 +1,9 @@
-// Only the five menu destinations share a document. Keep their real URLs,
+// Only the menu destinations share a document. Keep their real URLs,
 // rendered HTML and native links for direct visits and non-JS navigation.
 const assets = {
   '/': 'home',
   '/archives/': 'articles',
+  '/guestbook/': 'discussion',
   '/search/': 'site-search'
 };
 

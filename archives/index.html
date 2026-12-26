@@ -74,6 +74,7 @@
 </script>
 <link rel="stylesheet" href="/css/site-shell.css">
 <link rel="stylesheet" href="/css/navigation.css">
+
 <link rel="preload" href="/js/site-shell.js" as="script">
 
   
@@ -280,7 +281,7 @@ mjx-container[display="true"] + br {
   <div class="site-description" itemprop="description">机器人 · 感知与控制 · 医工交叉</div>
 </div>
   <nav class="site-nav sidebar-menu">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-留言"><a href="/guestbook/" rel="section"><i class="fa fa-comment fa-fw"></i>留言</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
   </ul>
 </nav><div class="links-of-author animated">
       <span class="links-of-author-item">
@@ -371,7 +372,7 @@ mjx-container[display="true"] + br {
   nav.prepend(track);
   const icons = {
     home: 'home', user: 'user', archive: 'post',
-    tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
+    tags: 'tag', comment: 'comment', search: 'search', github: 'github', envelope: 'mail'
   };
   const sample = menuButton.querySelector('svg');
   const sprite = sample.querySelector('use').getAttribute('href').split('#')[0];

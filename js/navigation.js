@@ -39,7 +39,7 @@
   nav.prepend(track);
   const icons = {
     home: 'home', user: 'user', archive: 'post',
-    tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
+    tags: 'tag', comment: 'comment', search: 'search', github: 'github', envelope: 'mail'
   };
   const sample = menuButton.querySelector('svg');
   const sprite = sample.querySelector('use').getAttribute('href').split('#')[0];

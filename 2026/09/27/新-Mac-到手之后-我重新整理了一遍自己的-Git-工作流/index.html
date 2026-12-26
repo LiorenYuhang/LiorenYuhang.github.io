@@ -82,6 +82,9 @@
 </script>
 <link rel="stylesheet" href="/css/site-shell.css">
 <link rel="stylesheet" href="/css/navigation.css">
+
+  <link rel="stylesheet" href="/css/discussion.css">
+
 <link rel="preload" href="/js/site-shell.js" as="script">
 
   
@@ -290,7 +293,7 @@ mjx-container[display="true"] + br {
   <div class="site-description" itemprop="description">机器人 · 感知与控制 · 医工交叉</div>
 </div>
   <nav class="site-nav sidebar-menu">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-文章"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>文章</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-留言"><a href="/guestbook/" rel="section"><i class="fa fa-comment fa-fw"></i>留言</a></li><li class="menu-item menu-item-search"><a href="/search/" rel="section"><i class="fa fa-search fa-fw"></i>搜索</a></li>
   </ul>
 </nav><div class="links-of-author animated">
       <span class="links-of-author-item">
@@ -382,7 +385,7 @@ mjx-container[display="true"] + br {
   nav.prepend(track);
   const icons = {
     home: 'home', user: 'user', archive: 'post',
-    tags: 'tag', search: 'search', github: 'github', envelope: 'mail'
+    tags: 'tag', comment: 'comment', search: 'search', github: 'github', envelope: 'mail'
   };
   const sample = menuButton.querySelector('svg');
   const sprite = sample.querySelector('use').getAttribute('href').split('#')[0];
@@ -1006,6 +1009,52 @@ mjx-container[display="true"] + br {
 
 
 
+
+
+    
+
+  <section id="comments" class="discussion" data-thread="新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流" aria-label="文章评论">
+    
+      <div class="discussion-top">
+        <h2>文章评论</h2>
+        <a href="/guestbook/">去留言板 <span aria-hidden="true">↗</span></a>
+      </div>
+    
+    <form class="discussion-compose" action="/api/comments" method="post">
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+      <div class="discussion-meta">
+        <span>无需登录，评论将公开显示</span>
+        <output for="discussion-body">0 / 500</output>
+      </div>
+      <div class="discussion-fields">
+        <label>
+          <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-user"/></svg>
+          <input name="nickname" maxlength="20" autocomplete="nickname" placeholder="昵称（选填）" aria-label="昵称，选填，留空则匿名">
+        </label>
+        <label>
+          <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mail"/></svg>
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="邮箱（选填，仅站长可见）" aria-label="邮箱，选填，仅站长可见">
+        </label>
+        <button class="discussion-send" type="submit" disabled>
+          <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Zm8 3L21 3"/></svg>
+          发表评论
+        </button>
+      </div>
+    </form>
+    <noscript>请启用 JavaScript 查看和发表评论。</noscript>
+    <p class="discussion-feedback" role="status"></p>
+    <div class="discussion-top discussion-heading">
+      <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
+      
+    </div>
+    <div class="discussion-list"></div>
+    <button class="discussion-more" type="button" hidden>加载更多</button>
+  </section>
+  <script type="module">
+    import init from '/js/discussion.js';
+    init(document.querySelector('.main-inner'));
+  </script>
 
 
 </div>

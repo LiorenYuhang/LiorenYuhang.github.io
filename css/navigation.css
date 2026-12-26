@@ -102,7 +102,7 @@
     radial-gradient(ellipse 52% 38% at 27% 50%,#91bbff3a,transparent);
   filter: blur(3px);
 }
-/* The same five links move from the sidebar to the bottom of the viewport. */
+/* The same links move from the sidebar to the bottom of the viewport. */
 @media (max-width: 991px) {
   html { scrollbar-gutter: auto; }
   html, body { --dock-space: calc(69px + env(safe-area-inset-bottom, 0px)); }
