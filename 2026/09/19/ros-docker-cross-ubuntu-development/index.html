@@ -1331,7 +1331,7 @@ mjx-container[display="true"] + br {
       <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示</span>
+        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">邮箱仅站长可见，用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1341,7 +1341,7 @@ mjx-container[display="true"] + br {
         </label>
         <label>
           <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mail"/></svg>
-          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="邮箱（选填，仅站长可见）" aria-label="邮箱，选填，仅站长可见">
+          <input name="email" type="email" maxlength="254" autocomplete="email" placeholder="邮箱（选填）" aria-label="邮箱，选填" aria-describedby="discussion-email-hint">
         </label>
         <button class="discussion-send" type="submit" disabled>
           <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Zm8 3L21 3"/></svg>

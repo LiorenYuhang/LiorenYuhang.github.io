@@ -102,12 +102,14 @@
 .discussion :is(input, textarea)::placeholder { color: var(--muted); opacity: .9; }
 .discussion-meta {
   display: flex;
+  gap: .75em;
   justify-content: space-between;
   padding: .25em 1.45em 1em;
   color: var(--muted);
   font-size: .83em;
   font-variant-numeric: tabular-nums;
 }
+.discussion-meta output { white-space: nowrap; }
 .discussion-fields {
   display: flex;
   align-items: center;
@@ -263,6 +265,25 @@
 [data-theme="dark"] .discussion :is(.inbox-delete,.is-error) { color: #ffa69b; }
 .inbox-editor { text-align: right; margin-top: 1em; }
 .inbox-editor textarea { padding: .8em; border: 1px solid var(--line); border-radius: 7px; }
+.inbox-reply-mail {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .1em 1em;
+  margin-top: .7em;
+  text-align: left;
+  color: var(--muted);
+  font-size: .9em;
+}
+.inbox-reply-mail label {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 32px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.inbox-reply-mail input { width: 16px; height: 16px; accent-color: var(--blue); }
 .inbox-editor .discussion-send { margin: .8em 0 0 1em; }
 @media (max-width: 767px) {
   .main .post .discussion { padding-inline: var(--pad); }
@@ -275,6 +296,7 @@
     padding: .8em 1.1em 1em;
   }
   .discussion-fields input, .discussion textarea { font-size: 16px; }
+  #discussion-email-hint { display: block; }
   .discussion-fields label + label { padding-left: 0; border: 0; }
   .discussion-fields label { border-bottom: 1px solid var(--line); padding-bottom: .35em; }
   .discussion-fields .discussion-send { margin-top: .25em; min-height: 44px; }

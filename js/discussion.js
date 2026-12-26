@@ -147,10 +147,30 @@ export default function init(main) {
       reply.value = item.reply || '';
       reply.placeholder = '以站长身份回复…';
       reply.setAttribute('aria-label', '站长回复');
-      const publish = button('保存回复', () => save({ reply: reply.value }), 'discussion-send');
+      const mail = element('div', 'inbox-reply-mail');
+      const notify = element('input');
+      notify.type = 'checkbox';
+      if (item.reply || item.replyMailStatus) {
+        mail.textContent = '仅首次回复时可发送邮件通知。';
+      } else if (!item.published) {
+        mail.textContent = '内容已隐藏，不会发送邮件通知。';
+      } else if (!item.email) {
+        mail.textContent = '访客未填写邮箱，不会发送邮件通知。';
+      } else {
+        const option = element('label');
+        const hint = element('span', '', '发送后，对方可见你的发件邮箱。');
+        hint.id = 'reply-mail-hint-' + item.id;
+        notify.setAttribute('aria-describedby', hint.id);
+        notify.checked = true;
+        option.append(notify, '同时发送邮件通知对方');
+        mail.append(option, hint);
+      }
+      const publish = button('保存回复', () => save({
+        reply: reply.value, notifyVisitor: notify.checked
+      }), 'discussion-send');
       reply.oninput = () => { publish.disabled = !reply.value.trim(); };
       reply.oninput();
-      editor.append(reply, button('取消', () => {
+      editor.append(reply, mail, button('取消', () => {
         editor.remove();
         actions.hidden = false;
         error.textContent = '';
@@ -188,8 +208,13 @@ export default function init(main) {
       const link = sources.get(item.thread);
       origin.append(link ? link.cloneNode(true) : item.thread === 'guestbook' ? '留言板' : '文章评论');
       if (item.email) origin.append(element('span', '', item.email));
-      const states = { pending: '通知发送中', sent: '发信服务器已接受', auth: '邮箱授权失效', failed: '通知发送失败' };
-      if (item.mailStatus) origin.append(element('span', 'mail-' + item.mailStatus, states[item.mailStatus]));
+      const states = {
+        pending: '发送中，刷新可查看结果', sent: '发信服务器已接受', auth: '邮箱授权失效',
+        failed: '发送失败', disabled: '邮件服务未启用', skipped: '未发送'
+      };
+      for (const [kind, state] of [['站长通知', item.mailStatus], ['访客通知', item.replyMailStatus]]) {
+        if (states[state]) origin.append(element('span', 'mail-' + state, kind + ' · ' + states[state]));
+      }
       content.append(origin);
     }
     content.append(element('p', 'discussion-text', item.body));
