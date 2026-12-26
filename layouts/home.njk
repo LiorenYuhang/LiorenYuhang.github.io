@@ -30,7 +30,7 @@
   <dialog id="stargazer" aria-labelledby="stargazer-title" aria-describedby="stargazer-quote">
     <div class="home-book">
       <button type="button" class="home-close" aria-label="关闭{{ home.star_title | escape }}">{{ icon('close') }}</button>
-      <img src="{{ url_for(home.artwork) }}" width="1080" height="1478" alt="《朝》，一个人坐在篝火旁，仰望划过夜空的流星">
+      <img src="{{ url_for(home.artwork) }}" width="1080" height="1478" alt="《{{ home.star_title | escape }}》，一个人坐在篝火旁，仰望划过夜空的流星">
       <div class="home-story">
         <h2 id="stargazer-title">{{ home.star_title | escape }}</h2>
         <div class="home-divider" aria-hidden="true">✦</div>
