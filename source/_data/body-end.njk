@@ -76,24 +76,19 @@
     if (header) header.textContent = '记录思考，对抗遗忘。';
   })();
 
-  var emailLinks = document.querySelectorAll(
-    '.links-of-author-item a[href^="mailto:"], .email-copy-link[href^="mailto:"]'
-  );
-
-  emailLinks.forEach(function(emailLink) {
+  document.addEventListener('click', function(e) {
+    var emailLink = e.target.closest('.links-of-author-item a[href^="mailto:"], .email-copy-link[href^="mailto:"]');
+    if (!emailLink) return;
+    e.preventDefault();
     var email = emailLink.getAttribute('href').replace('mailto:', '');
     var item = emailLink.closest('.links-of-author-item') || emailLink.parentElement;
-
-    emailLink.addEventListener('click', function(e) {
-      e.preventDefault();
-      navigator.clipboard.writeText(email).then(function() {
-        var toast = document.createElement('span');
-        toast.className = 'email-copied-toast';
-        toast.textContent = '已复制';
-        item.style.position = 'relative';
-        item.appendChild(toast);
-        setTimeout(function() { toast.remove(); }, 1500);
-      });
+    navigator.clipboard.writeText(email).then(function() {
+      var toast = document.createElement('span');
+      toast.className = 'email-copied-toast';
+      toast.textContent = '已复制';
+      item.style.position = 'relative';
+      item.appendChild(toast);
+      setTimeout(function() { toast.remove(); }, 1500);
     });
   });
 })();

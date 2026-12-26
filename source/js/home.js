@@ -1,21 +1,23 @@
-// Loaded only on the first page of the Hexo index.
-(() => {
-  const star = document.getElementById('home-star');
-  const story = document.getElementById('stargazer');
+export default function init(page) {
+  const star = page.querySelector('#home-star');
+  const story = page.querySelector('#stargazer');
   const menu = document.getElementById('home-menu');
   let visible = false;
   let timer;
   function reveal() {
     clearTimeout(timer);
+    if (!page.isConnected || page.inert) return;
     star.classList.add('lit');
     observer.disconnect();
     searchState.disconnect();
+    page.removeEventListener('section:activate', waitForStar);
     menu.removeEventListener('toggle', waitForStar);
     document.removeEventListener('visibilitychange', waitForStar);
   }
   function waitForStar() {
     clearTimeout(timer);
-    if (visible && !document.hidden && !menu.open && !document.body.classList.contains('search-active')) {
+    if (visible && page.isConnected && !page.inert && !document.hidden &&
+        !menu.open && !document.body.classList.contains('search-active')) {
       timer = setTimeout(reveal, 4000);
     }
   }
@@ -24,6 +26,7 @@
     waitForStar();
   }, { threshold: 0.55 });
   observer.observe(star);
+  page.addEventListener('section:activate', waitForStar);
   document.addEventListener('visibilitychange', waitForStar);
   menu.addEventListener('toggle', waitForStar);
   const searchState = new MutationObserver(waitForStar);
@@ -34,5 +37,7 @@
     story.showModal();
     story.scrollTop = 0;
   });
-  story.addEventListener('close', () => star.focus({ preventScroll: true }));
-})();
+  story.addEventListener('close', () => {
+    if (page.isConnected && !page.inert) star.focus({ preventScroll: true });
+  });
+}

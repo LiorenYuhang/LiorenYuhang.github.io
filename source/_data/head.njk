@@ -11,9 +11,8 @@
 <link rel="stylesheet" href="{{ url_for('/css/site-shell.css') }}">
 <link rel="stylesheet" href="{{ url_for('/css/navigation.css') }}">
 <link rel="preload" href="{{ url_for('/js/site-shell.js') }}" as="script">
+{% if is_post() or is_tag() or is_category() or page.layout == 'topic' %}
 <script type="speculationrules">
   {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
 </script>
-{% if is_page() and page.type == 'about' %}
-  <script>document.documentElement.classList.add('is-about-page');</script>
 {% endif %}

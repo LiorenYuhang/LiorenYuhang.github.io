@@ -89,5 +89,8 @@
     {% endfor %}
   </div>
   <p class="lookup-status" role="status" hidden></p>
-  <script defer src="{{ url_for('/js/site-search.js') }}"></script>
+  <script type="module">
+    import init from "{{ url_for('/js/site-search.js') }}";
+    init(document.querySelector('.main-inner.site-search'));
+  </script>
 {% endblock %}

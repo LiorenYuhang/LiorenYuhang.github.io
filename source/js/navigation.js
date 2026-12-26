@@ -32,7 +32,7 @@
   const last = links.length - 1;
   const path = location.pathname.replace(/index\.html$/, '');
   const section = template.hasAttribute('data-articles') ? '/archives/' : path;
-  const current = Math.max(0, links.findIndex(link => section === link.pathname ||
+  let current = Math.max(0, links.findIndex(link => section === link.pathname ||
     (link.pathname !== '/' && section.startsWith(link.pathname))));
   links[current].setAttribute('aria-current', 'page');
   nav.setAttribute('aria-label', '站点导航');
@@ -57,7 +57,7 @@
     link.replaceChildren(...link.querySelectorAll('svg'), title);
   }
 
-  let horizontal, step, edge, frame, travel, drag, pending, fallback, skipClick = false;
+  let horizontal, step, edge, frame, travel, drag, pending, fallback, sections, skipClick = false;
   let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
@@ -183,8 +183,7 @@
     }
     if (travel) advance(now);
     draw();
-    // Keep the main movement in one document. The short settling bounce can
-    // continue while the browser loads the destination.
+    // Detail pages still use native document navigation.
     if (pending && (!travel || travel.elapsed >= travel.duration)) follow();
     if (night !== goal || travel) schedule();
     if (night === goal) root.classList.remove('theme-changing');
@@ -216,6 +215,7 @@
   function cancelPending() {
     clearTimeout(fallback);
     pending = null;
+    sections?.cancel();
   }
   function follow() {
     if (!pending) return;
@@ -228,6 +228,11 @@
     const to = links.indexOf(link);
     // The press may already have moved the indicator most of the way.
     if (travel?.to !== to) move(to);
+    if (sections) {
+      if (drawer.open) drawer.close();
+      sections.open(link);
+      return;
+    }
     pending = link;
     if (!travel || travel.elapsed >= travel.duration || document.hidden) return follow();
     // Background tabs can suspend requestAnimationFrame.
@@ -239,7 +244,7 @@
   nav.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (skipClick && event.detail) { event.preventDefault(); return; }
-    if (event.defaultPrevented || !plain(event) || !local(link) || reduced.matches) return;
+    if (event.defaultPrevented || !plain(event) || !local(link) || (reduced.matches && !sections)) return;
     event.preventDefault();
     if (link.href === location.href) {
       cancelPending();
@@ -251,7 +256,7 @@
   });
   window.addEventListener('pagehide', cancelPending);
   window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && pending) {
+    if (event.key === 'Escape' && (pending || sections?.loading)) {
       cancelPending();
       move(current);
     }
@@ -259,6 +264,32 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) { settle(current); syncTheme(); place(); }
   });
+
+  // Only top-level sections share a live sidebar. Keep ordinary links as the
+  // fallback while the enhancement loads and on articles or topic pages.
+  if (path === links[current].pathname) {
+    const module = import('/js/sections.js').catch(() => null);
+    document.addEventListener('DOMContentLoaded', async () => {
+      const api = await module;
+      if (!api) return;
+      sections = api.setupSections(links, current, reduced, to => {
+        if (to !== current && travel?.to !== to) move(to);
+        links[current].removeAttribute('aria-current');
+        links[current].classList.remove('menu-item-active');
+        current = to;
+        links[current].setAttribute('aria-current', 'page');
+        links[current].classList.add('menu-item-active');
+      });
+      main.addEventListener('click', event => {
+        const link = event.target.closest('.page-trail a, .brand, .home-heading a');
+        if (!link || !plain(event) || event.defaultPrevented || link.origin !== location.origin) return;
+        const target = links.find(item => item.href === link.href);
+        if (!target) return;
+        event.preventDefault();
+        select(target);
+      });
+    }, { once: true });
+  }
 
   // Preview on press, but only navigate on a confirmed click or drag release.
   const axis = event => horizontal ? event.clientX : event.clientY;
@@ -268,7 +299,10 @@
     cancelPending();
     const link = event.target.closest('a[href]');
     drag = { id: event.pointerId, start: axis(event), link };
-    if (local(link) && !reduced.matches) move(links.indexOf(link));
+    if (local(link)) {
+      if (!reduced.matches) move(links.indexOf(link));
+      sections?.prepare(link);
+    }
   });
   nav.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId || !step) return;
@@ -317,4 +351,7 @@
   place();
   drawIcon();
   new ResizeObserver(measure).observe(nav.querySelector('.menu'));
+  new ResizeObserver(() => {
+    if (!narrow.matches) main.style.setProperty('--rail-height', column.offsetHeight + 'px');
+  }).observe(column);
 })();

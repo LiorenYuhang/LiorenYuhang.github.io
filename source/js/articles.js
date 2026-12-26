@@ -1,10 +1,9 @@
-(() => {
-  const index = document.querySelector('.article-index');
-  const filters = [...index.querySelectorAll('.article-filters a')];
-  const groups = index.querySelectorAll('.article-year');
-  const combined = index.querySelector('.article-legacy');
-  const initial = index.querySelector('.article-filters [aria-current]') || combined;
-  const entries = [...index.querySelectorAll('.article-entry')].map(link => ({
+export default function init(page) {
+  const filters = [...page.querySelectorAll('.article-filters a')];
+  const groups = page.querySelectorAll('.article-year');
+  const combined = page.querySelector('.article-legacy');
+  const initial = page.querySelector('.article-filters [aria-current]') || combined;
+  const entries = [...page.querySelectorAll('.article-entry')].map(link => ({
     link, categories: JSON.parse(link.dataset.categories), initiallyHidden: link.hidden
   }));
 
@@ -29,13 +28,17 @@
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
           event.altKey || event.shiftKey) return;
       event.preventDefault();
-      if (filter.hasAttribute('aria-current')) return;
+      if (!page.isConnected || page.inert || filter.hasAttribute('aria-current')) return;
       history.pushState(null, '', filter.href);
       select(filter);
     });
   }
-  window.addEventListener('popstate', () => {
+  function restore() {
     // Back to an old bookmark must restore its server-rendered selection.
     select(filters.find(tab => tab.pathname === location.pathname) || initial);
+  }
+  page.addEventListener('section:activate', restore);
+  window.addEventListener('popstate', () => {
+    if (page.isConnected && !page.inert) restore();
   });
-})();
+}

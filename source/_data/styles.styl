@@ -25,7 +25,7 @@ code, pre, .highlight {
 
 /* --- 桌面端侧边栏个人简介保持单行 --- */
 @media (min-width: 992px) {
-  html:not(.is-about-page) .site-overview-wrap .site-description {
+  html .site-overview-wrap .site-description {
     font-size: 12px;
     letter-spacing: -0.3px;
     white-space: nowrap;
@@ -191,8 +191,8 @@ for $level in (0 .. 10) {
    About 页面
    ======================================== */
 
-html.is-about-page .post-header,
-html.is-about-page .post-title {
+.main-inner:has(.about-intro) .post-header,
+.main-inner:has(.about-intro) .post-title {
   text-align: left;
 }
 
@@ -364,21 +364,21 @@ html.is-about-page .post-title {
   text-align: left;
 }
 
-html.is-about-page h2[id="论文-Publications"] + p,
-html.is-about-page h2[id="论文-Publications"] + p + p,
-html.is-about-page h2[id="论文-Publications"] + p + p + p {
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p,
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p + p,
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p + p + p {
   margin-bottom: 1.45em;
 }
 
-html.is-about-page h2[id="论文-Publications"] + p > strong:first-child,
-html.is-about-page h2[id="论文-Publications"] + p + p > strong:first-child,
-html.is-about-page h2[id="论文-Publications"] + p + p + p > strong:first-child {
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p > strong:first-child,
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p + p > strong:first-child,
+.main-inner:has(.about-intro) h2[id="论文-Publications"] + p + p + p > strong:first-child {
   font-weight: 500;
 }
 
-html.is-about-page h2[id="专利-Patents"] + p > strong:first-child,
-html.is-about-page h2[id="专利-Patents"] + p + p > strong:first-child,
-html.is-about-page h2[id="专利-Patents"] + p + p + p > strong:first-child {
+.main-inner:has(.about-intro) h2[id="专利-Patents"] + p > strong:first-child,
+.main-inner:has(.about-intro) h2[id="专利-Patents"] + p + p > strong:first-child,
+.main-inner:has(.about-intro) h2[id="专利-Patents"] + p + p + p > strong:first-child {
   font-size: 0.96em;
   font-weight: 500;
   letter-spacing: 0;

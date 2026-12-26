@@ -75,7 +75,10 @@
       {% endfor %}
     </section>
   </div>
-  <script defer src="{{ url_for('/js/home.js') }}"></script>
+  <script type="module">
+    import init from "{{ url_for('/js/home.js') }}";
+    init(document.querySelector('.main-inner.index'));
+  </script>
 {% else %}
   {% for post in page.posts.toArray() %}
     {{ partial('_macro/post.njk', {post: post, is_index: true}) }}

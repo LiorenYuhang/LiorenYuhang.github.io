@@ -35,5 +35,8 @@
       {% endfor %}
     </section>
   {% endfor %}
-  <script defer src="{{ url_for('/js/articles.js') }}"></script>
+  <script type="module">
+    import init from "{{ url_for('/js/articles.js') }}";
+    init(document.querySelector('.main-inner.article-index'));
+  </script>
 {% endblock %}
