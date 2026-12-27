@@ -311,21 +311,19 @@
     8%, 100% { transform: rotate(-25deg) translateX(-285%); opacity: 0; }
   }
 }
-/* Daylight. Use coloured rays against the pale sky, with a white glint
-   at each centre. The label halo keeps connections behind the lettering. */
+/* Clear sky: white cores with colour in the halos and fine, oblique rays. */
 [data-theme="light"] .is-sky .tag-panel {
   color: #213b58;
   background:
-    radial-gradient(ellipse at 6% 12%, #cbe6ff, transparent 55%),
-    radial-gradient(ellipse at 93% 9%, #e7e1ff, transparent 49%),
-    radial-gradient(ellipse at 15% 97%, #ffedd6, transparent 43%),
-    radial-gradient(ellipse at 93% 100%, #d3f0f3, transparent 54%),
-    #f5faff;
-  box-shadow: inset 0 0 0 1px #6798c535;
+    radial-gradient(ellipse at 93% 101%, #fff7dc 1%, #fff4e561 28%, transparent 55%),
+    radial-gradient(ellipse at 3% 95%, #e0f7ff 0%, transparent 48%),
+    radial-gradient(ellipse at 5% 1%, #88c8f3 2%, transparent 68%),
+    linear-gradient(170deg, #88afe8 2%, #b7d6f5 53%, #e3edfc 88%);
+  box-shadow: inset 0 0 0 1px #507eb844;
 }
-[data-theme="light"] .tag-filter button { color: #314d68; }
+[data-theme="light"] .is-sky .tag-sky { filter: brightness(1.25); opacity: .85; }
+[data-theme="light"] .is-sky .tag-filter button { color: #213f60; }
 [data-theme="light"] .tag-filter button:is([aria-pressed="true"], :hover) {
-  color: #133e69;
   background: #ffffffbf;
   box-shadow: 0 1px 4px #2853801a, inset 0 0 0 1px #5386b626;
 }
@@ -335,22 +333,43 @@
 }
 [data-theme="light"] .main .is-sky .tag-words a {
   color: color-mix(in srgb, #132842 78%, var(--accent));
-  text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 1px 2px #fff;
+  text-shadow: 0 1px 3px #f9fcffca, 0 0 8px #f5fbffb5;
 }
 [data-theme="light"] .is-sky .tag-words i::before {
-  width: calc(6px + var(--weight) * 6px);
-  background: var(--accent);
-  box-shadow: 0 0 0 1.5px #fff, 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent),
-    0 0 12px 4px var(--star);
+  pointer-events: none;
+  width: calc(4.5px + var(--weight) * 6px);
+  background: white;
+  box-shadow: 0 0 3px 1px white, 0 0 6px 2px var(--star),
+    0 0 13px 4px color-mix(in srgb, var(--accent) 59%, transparent);
 }
 [data-theme="light"] .is-sky .tag-words i::after {
-  width: calc(13px + var(--weight) * 22px);
-  background: radial-gradient(circle, white 0 8%, var(--accent) 12%);
-  clip-path: polygon(50% 0, 57% 42%, 100% 50%, 57% 58%, 50% 100%, 43% 58%, 0 50%, 43% 42%);
+  pointer-events: none;
+  width: calc(16px + var(--weight) * 38px);
+  background:
+    radial-gradient(ellipse 50% 3.5%, white 20%, #fff8 54%, transparent),
+    radial-gradient(ellipse 3% 34%, white 28%, #fffa 47%, transparent),
+    radial-gradient(ellipse closest-side, white 7%, #ffffff4d 29%, transparent 66%);
+  clip-path: none;
+  rotate: -19deg;
 }
-[data-theme="light"] .is-sky .tag-words .minor i::before {
-  width: 4.5px;
-  box-shadow: 0 0 0 1px #ffffffd9, 0 0 6px 1px var(--star);
+[data-theme="light"] .is-sky .tag-words .minor:not(.marked) i::before {
+  width: 4.2px;
+  box-shadow: 0 0 3px 1px color-mix(in srgb, var(--accent) 68%, transparent), 0 0 9px var(--star);
+}
+[data-theme="light"] .is-sky .tag-words a.marked i::after { display: block; }
+[data-theme="light"] .is-sky .tag-lines { opacity: .9; }
+[data-theme="light"] .is-sky .tag-lines path {
+  stroke: color-mix(in srgb, #446b95 54%, var(--accent));
+  stroke-width: .98;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="light"] .is-sky .tag-words i { animation-name: tag-daylight; }
+  @keyframes tag-daylight {
+    0%, 100% { opacity: .9; transform: scale(.98); }
+    26% { opacity: 1; transform: scale(1.07); }
+    59% { opacity: .8; transform: scale(.9); }
+    76% { opacity: .98; transform: scale(1.03); }
+  }
 }
 [data-theme="light"] .is-sky .tag-words .minor span { color: #254360; }
 [data-theme="light"] .is-sky .tag-words .minor:is(:hover, :focus-visible, .marked) span {
@@ -363,15 +382,21 @@
   color: color-mix(in srgb, var(--accent) 64%, #071933);
   text-shadow: 0 0 3px white, 0 0 7px white, 0 0 12px var(--star);
 }
-[data-theme="light"] .is-sky .tag-words a:is(:hover, :focus-visible, .marked) i {
+[data-theme="light"] .is-sky .tag-words a.marked i {
+  opacity: 1 !important; /* Override the paused twinkle even at its dimmest. */
+  outline-color: transparent;
+}
+[data-theme="light"] .is-sky .tag-words a.marked i::before,
+[data-theme="light"] .is-sky .tag-words a.marked i::after { scale: 1.22; }
+[data-theme="light"] .is-sky .tag-words a:focus-visible i {
   outline-color: var(--accent);
 }
 [data-theme="light"] .is-sky :focus-visible { outline-color: #255f93; }
 [data-theme="light"] .is-sky .tag-caption { color: #46627f; }
 [data-theme="light"] .tag-caption svg, [data-theme="light"] .tag-caption .tag-more { color: #296491; }
 [data-theme="light"] .is-sky .tag-field::after {
-  background: linear-gradient(90deg, #4588c6, #5fa3ef75 20%, transparent);
-  filter: drop-shadow(0 0 3px #fff);
+  background: linear-gradient(90deg, #fff, #fffa 23%, transparent);
+  filter: drop-shadow(0 0 4px #fff);
 }
 @container (max-width: 805px) {
   .tag-group { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 1.1em; }
