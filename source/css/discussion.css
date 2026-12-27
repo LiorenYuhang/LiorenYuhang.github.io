@@ -161,12 +161,6 @@
   padding: 1.8em 0 .8em;
   border-bottom: 1px solid var(--line);
 }
-.inbox-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 32px;
-}
 .discussion-entry {
   display: grid;
   grid-template-columns: 2.65em minmax(0, 1fr);
