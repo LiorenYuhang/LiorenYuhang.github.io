@@ -1,6 +1,6 @@
 'use strict';
 
-// This process is separate from Hexo. Only the loopback author page sees draft tags.
+// Draft tags stay in the local CLI or loopback author page, separate from Hexo.
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -23,28 +23,55 @@ const example = [
   '手眼标定, 工作空间, 双IMU'
 ].join('\n');
 
-function articles(dir) {
+function readArticle(file) {
+  return metadata(fs.readFileSync(file, 'utf8'));
+}
+
+function articles(dir, skip) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(file => {
     const name = path.join(dir, file.name);
-    if (file.isDirectory()) return articles(name);
+    if (file.isDirectory()) return articles(name, skip);
     if (!file.isFile() || !/\.md$/i.test(file.name)) return [];
-    return [metadata(fs.readFileSync(name, 'utf8'))];
+    if (skip?.has(fs.realpathSync.native(name))) return [];
+    return [readArticle(name)];
   });
 }
 
-function render(mode, form) {
+function publishedPosts(skip) {
   const config = yaml.load(fs.readFileSync(path.join(root, '_config.yml'), 'utf8'));
+  const all = articles(path.join(root, 'source/_posts'), skip);
+  const isLive = p => p.published && (config.future || !p.date || new Date(p.date) <= new Date());
+  return { config, live: all.filter(isLive), unpublished: all.filter(p => !isLive(p)) };
+}
+
+function checkTags(paths) {
+  if (!paths.length) throw new Error('请指定本次稿件，例如 npm run tags:check -- "source/_drafts/文章.md"');
+  // An edited post may already be in _posts. Count it exactly once.
+  const selected = new Set(paths.map(file => fs.realpathSync.native(file)));
+  const { config, live } = publishedPosts(selected);
+  const posts = live.concat([...selected].map(readArticle));
+  const { normalized, items } = classify(readRules(), posts, config);
+  const names = new Set(normalized.slice(live.length).flat());
+  const pending = [...names].map(name => items.get(name)).filter(tag => !tag.confirmed);
+  console.log(selected.size + ' 篇稿件，' + names.size + ' 个标签，' + pending.length + ' 个待确认');
+  for (const tag of pending) {
+    const vote = tag.suggestion;
+    const advice = vote ? '建议归入「' + vote.title + '」，' + vote.count + '/' + tag.count + ' 篇支持'
+      : tag.reason + '，暂列「其他」';
+    console.log(tag.name + ' · ' + advice);
+  }
+}
+
+function render(mode, form) {
+  const { config, live, unpublished } = publishedPosts();
   const rules = readRules();
   const version = String(fs.statSync(rulesPath).mtimeMs);
-  const all = articles(path.join(root, 'source/_posts'));
-  const isLive = p => p.published && (config.future || !p.date || new Date(p.date) <= new Date());
-  const live = all.filter(isLive);
   const sample = form.get('sample') ?? example;
   const extras = mode === 'sample' ? sample.split(/\r?\n/).map(line => ({
     tags: line.split(/[,，]/).map(name => name.trim()).filter(Boolean)
   })).filter(row => row.tags.length) : mode === 'drafts'
-    ? articles(draftDir).concat(all.filter(p => !isLive(p))) : [];
+    ? articles(draftDir).concat(unpublished) : [];
   const posts = live.concat(extras);
   const current = classify(rules, live, config);
   const review = classify(rules, posts, config);
@@ -87,6 +114,16 @@ function render(mode, form) {
     live: live.length, extra: extras.length, pending: pending.length, total: current.total,
     saved: form.get('saved') === '1'
   });
+}
+
+if (process.argv[2] === '--check') {
+  try {
+    checkTags(process.argv.slice(3));
+  } catch (err) {
+    console.error('标签检查未完成，' + err.message);
+    process.exitCode = 1;
+  }
+  return;
 }
 
 http.createServer(async (req, res) => {
