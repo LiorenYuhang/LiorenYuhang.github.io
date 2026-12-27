@@ -6,6 +6,7 @@ function randomSequence() {
 
 function paintSky(canvas) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
+  const day = document.documentElement.dataset.theme === 'light';
   const scale = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = w * scale;
   canvas.height = h * scale;
@@ -14,13 +15,21 @@ function paintSky(canvas) {
   ctx.scale(scale, scale);
   const random = randomSequence();
   // A diagonal band of distant stars and fine, graduated celestial arcs.
-  for (let i = 0; i < w * h / 85; i++) {
+  for (let i = 0; i < w * h / (day ? 205 : 85); i++) {
     const x = random() * w;
     const y = i % 2 ? random() * h :
       h * (.85 - .7 * x / w + (random() + random() + random() - 1.5) * .23);
     const r = random() ** 6;
-    ctx.fillStyle = 'rgba(189,221,255,' + (.09 + r * .54) + ')';
-    ctx.fillRect(x, y, .48 + r, .48 + r);
+    if (day && r > .94) {
+      // Occasional pinpricks of light in the palest parts of the sky.
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 3, y - .55, 6, 1.1);
+      ctx.fillRect(x - .55, y - 3, 1.1, 6);
+    } else {
+      ctx.fillStyle = day ? 'rgba(59,116,177,' + (.09 + r * .36) + ')'
+        : 'rgba(189,221,255,' + (.09 + r * .54) + ')';
+      ctx.fillRect(x, y, .48 + r, .48 + r);
+    }
   }
   ctx.translate(w * .51, h * .55);
   ctx.rotate(-.38);
@@ -29,7 +38,7 @@ function paintSky(canvas) {
   for (const factor of [.24, .39, .51, .76]) {
     ctx.beginPath();
     ctx.ellipse(0, 0, radius * factor, h * factor * .76, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#85bdf12e';
+    ctx.strokeStyle = day ? '#447cba36' : '#85bdf12e';
     ctx.stroke();
     if (factor !== .51) continue;
     ctx.beginPath();
@@ -39,7 +48,7 @@ function paintSky(canvas) {
       ctx.moveTo(radius * factor * x, h * factor * .76 * y);
       ctx.lineTo((radius * factor + tick) * x, (h * factor * .76 + tick) * y);
     }
-    ctx.strokeStyle = '#9bc7ee56';
+    ctx.strokeStyle = day ? '#447cba68' : '#9bc7ee56';
     ctx.stroke();
   }
 }
@@ -52,7 +61,9 @@ const anchors = {
   ros:       [[.286,.657], [.104,.58], [.174,.844], [.37,.887]],
   ai:        [[.814,.192], [.736,.366], [.915,.302], [.703,.062]],
   tools:     [[.516,.786], [.434,.546], [.61,.625], [.62,.9]],
-  web:       [[.818,.686], [.888,.492], [.912,.816], [.756,.886]]
+  web:       [[.818,.686], [.888,.492], [.912,.816], [.756,.886]],
+  notes:     [[.155,.467]],
+  tag:       [[.672,.766]]
 };
 const portrait = {
   mechanism: [[.215,.103], [.675,.058], [.32,.255]],
@@ -60,15 +71,18 @@ const portrait = {
   ros: [[.237,.428], [.17,.603]],
   ai: [[.692,.52], [.84,.68]],
   tools: [[.415,.75], [.185,.87]],
-  web: [[.74,.885]]
+  web: [[.74,.885]],
+  notes: [[.18,.72]],
+  tag: [[.46,.57]]
 };
 
-function arrange(nodes, width, height, solo) {
+function arrange(nodes, width, height, solo, amplitude) {
   const narrow = width < 640;
   const pattern = narrow ? portrait : anchors;
   const random = randomSequence();
   const placed = [];
   for (const node of nodes) {
+    node.link.hidden = false;
     node.link.classList.remove('minor');
     node.anchor = !solo && pattern[node.group]?.[node.rank];
     node.label = solo || !!node.anchor || (!pattern[node.group] && !node.rank);
@@ -76,11 +90,15 @@ function arrange(nodes, width, height, solo) {
   for (const node of nodes) {
     node.w = node.link.offsetWidth;
     node.h = node.link.offsetHeight;
-    node.color = getComputedStyle(node.link).getPropertyValue('--star').trim();
   }
   // Fit large labels first, then distribute the fainter stars around them.
   const order = [...nodes].sort((a, b) => Number(b.label) - Number(a.label) || b.w - a.w);
   for (const node of order) {
+    // Keep unabridged long names in the wrapping index, never outside the chart.
+    if (node.w > width - 56) {
+      node.link.hidden = true;
+      continue;
+    }
     const [cx, cy] = node.anchor || (!solo && pattern[node.group]?.[0]) || [.5, .45];
     let best = -Infinity;
     const w = node.label ? node.w : 24, h = node.label ? node.h : 24;
@@ -88,14 +106,26 @@ function arrange(nodes, width, height, solo) {
     for (let i = 0; i < 160 || (best < 0 && i < 550); i++) {
       const x = i ? pad + random() * (width - 2 * pad) : Math.min(width - pad, Math.max(pad, cx * width));
       const y = i ? 19 + random() * (height - h - 21) : cy * height;
+      if (y < 16 || y + h > height + 5) continue;
       let space = Math.min(width, height);
       for (const other of placed) {
         const dx = Math.abs(x - other.x) - (w + other.boxW) / 2;
         const dy = y < other.y ? other.y - y - h : y - other.y - other.boxH;
+        // For close boxes, reserve the maximum relative motion of the waves
+        // used by positionStars. The extra pixel covers rounding of text sizes.
+        if (dx < amplitude * 10 + 1 && dy < amplitude * 15 + 1) {
+          const u = (x - other.x) / width, v = (y - other.y) / height;
+          if (dx < amplitude * (1.4 + 4 * Math.abs(5 * u + 2 * v)) + 1 &&
+              dy < amplitude * (2 + 6 * Math.abs(3 * u - 5 * v)) + 1) {
+            space = -1;
+            break;
+          }
+        }
         space = Math.min(space, Math.max(dx, dy));
       }
       const distance = Math.hypot(x - cx * width, y - cy * height);
-      const score = space < 0 ? space - 1000 : solo
+      if (space < 0) continue;
+      const score = solo
         ? Math.min(space, x - pad + 30, width - x - pad + 30, y + 10, height - y - h + 30)
         : Math.min(space, node.label ? 10 : 31) - distance * (node.label ? .4 : .19);
       if (score > best) {
@@ -104,18 +134,23 @@ function arrange(nodes, width, height, solo) {
       }
       if (!i && !solo && space > 8) break;
     }
+    if (best === -Infinity) {
+      node.link.hidden = true;
+      continue;
+    }
     placed.push(node);
     node.link.classList.toggle('minor', !node.label);
     node.link.style.left = node.x + 'px';
     node.link.style.top = node.y + 'px';
-    const edge = node.w / 2 + 16;
+    const edge = node.w * .54 + 17;
     const offset = Math.max(edge - node.x, Math.min(0, width - edge - node.x));
     node.link.style.setProperty('--tip-x', 12 + offset + 'px');
+    node.link.style.setProperty('--tip-y', node.y > height - 48 ? '-28px' : '23px');
   }
 
   // Reveal names of neighbouring stars only where the chart has room.
   for (const node of nodes) {
-    if (node.label) continue;
+    if (node.label || node.link.hidden) continue;
     const gap = node.w / 2 + 11;
     const positions = [[0, 19], [0, -27], [gap, -4], [-gap, -4]];
     const free = positions.find(([dx, dy]) => {
@@ -132,27 +167,26 @@ function arrange(nodes, width, height, solo) {
   }
 }
 
-const related = (a, b) => a.posts.some(id => b.posts.includes(id));
-
 function connect(svg, nodes, active, solo) {
   const lines = document.createDocumentFragment();
   const edges = [];
   function line(a, b, opacity) {
     const edge = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    edge.setAttribute('stroke', a.color);
+    edge.dataset.group = a.group;
     edge.setAttribute('opacity', opacity);
     edges.push({ edge, a, b });
     lines.append(edge);
   }
   // Limit the overview to short co-occurrences. Hover reveals every neighbour.
   const joined = new Set();
+  const shown = new Set(nodes);
   const limit = svg.clientWidth * .17 + 60;
   for (const a of nodes) {
     if (active) {
-      if (a !== active && related(active, a)) line(active, a, .56);
+      if (active.neighbours.has(a)) line(active, a, .56);
       continue;
     }
-    const adjacent = nodes.filter(b => a !== b && related(a, b))
+    const adjacent = [...a.neighbours].filter(b => shown.has(b))
       .map(b => ({ b, length: Math.hypot(b.x - a.x, b.y - a.y) }))
       .sort((p, q) => p.length - q.length);
     for (const { b, length } of adjacent.slice(0, a.label && !solo ? 3 : 2)) {
@@ -174,13 +208,37 @@ export default function init(page) {
   const canvas = field.querySelector('canvas');
   const lines = field.querySelector('.tag-lines');
   const caption = atlas.querySelector('.tag-caption span');
+  const more = atlas.querySelector('.tag-more');
+  const lookup = atlas.querySelector('.tag-lookup');
+  const search = lookup.querySelector('input');
+  const sections = [...field.querySelectorAll('section')];
   const views = atlas.querySelector('.tag-views');
   const filters = [...atlas.querySelectorAll('.tag-filter button')];
-  const nodes = [...field.querySelectorAll('a')].map((link, id) => ({
-    id, link, group: link.closest('section').dataset.group, posts: link.dataset.posts.split(','),
-    rank: Array.prototype.indexOf.call(link.parentNode.children, link),
-    name: link.querySelector('span').textContent
-  }));
+  const compact = word => word.toLowerCase().replace(/\s/g, '');
+  const nodes = [];
+  const byPost = new Map();
+  for (const section of sections) {
+    const title = section.querySelector('h2').textContent.trim();
+    section.querySelectorAll('a').forEach((link, rank) => {
+      const name = link.querySelector('span').textContent;
+      const node = {
+        id: nodes.length, link, rank, name, group: section.dataset.group,
+        posts: link.dataset.posts.split(',').filter(Boolean), neighbours: new Set(),
+        keywords: compact([name, title, link.dataset.aliases || ''].join('|'))
+      };
+      // Index shared articles once. Hovering only reads the stored neighbours.
+      for (const post of node.posts) {
+        if (!byPost.has(post)) byPost.set(post, []);
+        const siblings = byPost.get(post);
+        for (const sibling of siblings) {
+          sibling.neighbours.add(node);
+          node.neighbours.add(sibling);
+        }
+        siblings.push(node);
+      }
+      nodes.push(node);
+    });
+  }
   let sky = false, group = '', visible = nodes, active = null, size;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const random = randomSequence();
@@ -238,7 +296,7 @@ export default function init(page) {
     syncMotion();
     let count = 0;
     for (const item of visible) {
-      const neighbour = node && node !== item && related(node, item);
+      const neighbour = node && node.neighbours.has(item);
       if (neighbour) count++;
       item.link.classList.toggle('marked', node === item);
       item.link.classList.toggle('related', !!neighbour);
@@ -246,6 +304,7 @@ export default function init(page) {
     }
     if (!sky) return;
     if (node) caption.textContent = node.name + ' · ' + node.posts.length + ' 篇文章 · ' + count + ' 个关联标签';
+    else if (!more.hidden) caption.textContent = '当前显示 ' + visible.length + ' 个标签';
     else caption.textContent = group
       ? filters.find(btn => btn.dataset.group === group).textContent.trim() + ' · ' + visible.length + ' 个标签'
       : '字号表示文章数，连线表示标签在同一篇文章中出现';
@@ -253,21 +312,51 @@ export default function init(page) {
     positionStars();
   }
 
+  // A theme change only repaints the backdrop. SVG and labels follow CSS,
+  // keeping the same selection and the current point in the drift animation.
+  function refreshSky() {
+    if (!sky || !canvas.clientWidth || !canvas.clientHeight) return;
+    const key = canvas.clientWidth + '/' + canvas.clientHeight + '/' + document.documentElement.dataset.theme;
+    if (key !== size) {
+      paintSky(canvas);
+      size = key;
+    }
+  }
+  new MutationObserver(refreshSky).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
   function draw() {
     const w = field.clientWidth, h = field.clientHeight;
     if (!sky || !w || !h) return;
-    if (size !== w + '/' + h) {
-      paintSky(canvas);
-      size = w + '/' + h;
+    refreshSky();
+    const candidates = nodes.filter(n => !group || n.group === group);
+    // Keep each subject represented as the collection grows. Bound the number
+    // of animated links and the placement work by the available screen area.
+    const limit = Math.min(160, Math.floor(w * h / 1700));
+    if (candidates.length > limit) {
+      candidates.sort((a, b) => a.rank - b.rank || b.posts.length - a.posts.length);
+      for (const node of candidates.slice(limit)) node.link.hidden = true;
     }
-    arrange(visible, w, h, !!group);
-    amplitude = Math.min(1, w / 900);
+    const batch = candidates.slice(0, limit);
+    amplitude = Math.min(1, w / 900, w * h / (batch.length * 2100));
+    arrange(batch, w, h, !!group, amplitude);
+    visible = candidates.filter(node => !node.link.hidden);
+    more.hidden = visible.length === candidates.length;
     for (const node of visible) {
       node.phaseX = 5 * node.x / w + 2 * node.y / h;
       node.phaseY = 3 * node.x / w - 5 * node.y / h;
     }
     highlight(null);
   }
+
+  function filterIndex() {
+    if (active) highlight(null);
+    const query = compact(search.value);
+    for (const node of nodes) node.link.hidden = !node.keywords.includes(query);
+    visible = nodes.filter(node => !node.link.hidden);
+    for (const section of sections) section.hidden = !section.querySelector('a:not([hidden])');
+    lookup.querySelector('span').textContent = !query ? '' : visible.length ? visible.length + ' 个标签' : '未找到标签';
+  }
+  search.addEventListener('input', filterIndex);
 
   function show(asSky, selected) {
     if (active) highlight(null);
@@ -280,11 +369,15 @@ export default function init(page) {
     atlas.classList.toggle('is-sky', sky);
     for (const btn of views.children) btn.setAttribute('aria-pressed', (btn.dataset.view === 'sky') === sky);
     for (const btn of filters) btn.setAttribute('aria-pressed', btn.dataset.group === group);
-    for (const section of field.querySelectorAll('section')) {
+    for (const section of sections) {
       section.hidden = !!group && section.dataset.group !== group;
     }
-    visible = nodes.filter(node => !group || node.group === group);
-    draw();
+    lookup.hidden = sky;
+    if (sky) draw();
+    else {
+      search.value = '';
+      filterIndex();
+    }
   }
 
   function switchTo(asSky, selected = '') {
@@ -303,6 +396,11 @@ export default function init(page) {
   for (const btn of filters) {
     btn.addEventListener('click', () => switchTo(true, btn.dataset.group));
   }
+  more.addEventListener('click', () => {
+    switchTo(false);
+    search.focus();
+    lookup.scrollIntoView({ block: 'center' });
+  });
   // On touch screens an unnamed star needs a preview before following its link.
   let preview;
   atlas.addEventListener('pointerdown', event => {

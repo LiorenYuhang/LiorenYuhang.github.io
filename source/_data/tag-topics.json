@@ -1,0 +1,127 @@
+{
+  "groups": [
+    {
+      "id": "mechanism",
+      "title": "机构与仿真",
+      "tags": [
+        "6-PUS",
+        "并联机器人",
+        "Stewart平台",
+        "仿真",
+        "工作空间",
+        "运动学",
+        "逆运动学",
+        "正运动学",
+        "多体动力学",
+        "MATLAB",
+        "Simscape"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "控制与感知",
+      "tags": [
+        "实机控制",
+        "双IMU",
+        "PID控制",
+        "ADRC",
+        "主动姿态稳定",
+        "自抗扰控制",
+        "LADRC",
+        "位置伺服",
+        "原生轴向力控",
+        "电机控制"
+      ]
+    },
+    {
+      "id": "ros",
+      "title": "ROS 与通信",
+      "tags": [
+        "ROS 2",
+        "机器人",
+        "Jazzy",
+        "Zenoh",
+        "机器人系统",
+        "串行通信",
+        "Modbus",
+        "Lyrical",
+        "ROS 1",
+        "Noetic",
+        "运行时可靠性",
+        "性能测试"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "人工智能",
+      "tags": [
+        "AI Agent",
+        "DeepSeek",
+        "ChatGPT",
+        "RAG",
+        "AI助手",
+        "Claude Code",
+        "Hermes",
+        "长期记忆",
+        "本地语音",
+        "技术前沿",
+        "Skydive",
+        "QQ",
+        "QQ邮箱",
+        "Codex"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "开发工具",
+      "tags": [
+        "macOS",
+        "Ubuntu",
+        "Git",
+        "Docker",
+        "GitHub",
+        "Windows",
+        "SSH",
+        "Python",
+        "跨平台开发",
+        "科研工作流"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "网站与云服务",
+      "tags": [
+        "Hexo",
+        "Cloudflare Pages",
+        "JavaScript",
+        "GitHub Pages",
+        "D1",
+        "Serverless",
+        "Markdown渲染",
+        "跨平台部署",
+        "开发复盘",
+        "教程",
+        "Turnstile"
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "随笔与记录",
+      "tags": [
+        "年终回顾",
+        "科研随笔"
+      ]
+    },
+    {
+      "id": "tag",
+      "title": "其他",
+      "tags": []
+    }
+  ],
+  "aliases": {
+    "ROS2": "ROS 2",
+    "ROS-2": "ROS 2",
+    "ROS1": "ROS 1",
+    "ROS-1": "ROS 1"
+  }
+}
