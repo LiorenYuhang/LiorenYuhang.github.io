@@ -1298,7 +1298,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ffff83;
+    background: #fcd087;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2903,54 +2903,6 @@ code {
   z-index: 10;
   pointer-events: none;
   animation: toast-fade 0.25s ease;
-}
-/* NexT 的标签字号沿用词频，夜间相应提高文字与分隔线的对比度。 */
-[data-theme="dark"] .tag-cloud-0 {
-  color: #a1b4c8;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-1 {
-  color: #a6b9cc;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-2 {
-  color: #acbed0;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-3 {
-  color: #b2c3d4;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-4 {
-  color: #b8c8d8;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-5 {
-  color: #becddc;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-6 {
-  color: #c4d2e0;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-7 {
-  color: #cad7e4;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-8 {
-  color: #d0dce8;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-9 {
-  color: #d6e1ec;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud-10 {
-  color: #dce7f1;
-  border-bottom-color: currentColor;
-}
-[data-theme="dark"] .tag-cloud a:hover {
-  color: var(--blue);
 }
 [data-theme="dark"] .posts-expand .post-meta-container,
 [data-theme="dark"] .post-body figure:not(.highlight) figcaption,

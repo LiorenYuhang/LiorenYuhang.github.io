@@ -1,0 +1,291 @@
+/* A single set of links, presented as an index until the chart is ready. */
+.tag-atlas {
+  container-type: inline-size;
+  padding: 5px var(--pad) var(--pad);
+  color: var(--ink);
+  text-align: left;
+  font-size: clamp(14px, .9vw, 18px);
+}
+.tag-atlas *, .tag-atlas *::before, .tag-atlas *::after { box-sizing: border-box; }
+.tag-atlas [hidden] { display: none !important; }
+.tag-atlas :is(h1, h2) { margin: 0; color: inherit; font: inherit; font-weight: 700; }
+.tag-atlas button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.tag-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 21px; }
+.tag-heading h1 { font-size: clamp(25px, 2.6cqw, 37px); line-height: 1.45; letter-spacing: .06em; }
+.tag-heading > span { color: var(--muted); }
+.tag-views {
+  display: flex;
+  margin-left: auto;
+  gap: 2px;
+  padding: 3px;
+  background: var(--tint);
+  border-radius: 9px;
+}
+.tag-views button { min-height: 33px; padding: 0 16px; color: var(--muted); border-radius: 6px; }
+.tag-views button:hover { color: var(--blue); }
+.tag-views button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 1px 4px #101d3824;
+  color: var(--blue);
+  font-weight: 600;
+}
+.tag-atlas [data-group] { --star: #c3dafa; --accent: #56728b; }
+.tag-atlas [data-group="mechanism"] { --star: #7dcbff; --accent: #2171b0; }
+.tag-atlas [data-group="control"]   { --star: #67ead2; --accent: #148474; }
+.tag-atlas [data-group="ros"]       { --star: #ffca7d; --accent: #aa6515; }
+.tag-atlas [data-group="ai"]        { --star: #c1a1ff; --accent: #8056c3; }
+.tag-atlas [data-group="tools"]     { --star: #ff9fa2; --accent: #b74c57; }
+.tag-atlas [data-group="web"]       { --star: #99dfa0; --accent: #3d8050; }
+[data-theme="dark"] .tag-atlas [data-group] { --accent: var(--star); }
+.tag-filter, .tag-sky, .tag-lines, .tag-caption, .tag-words i { display: none; }
+.tag-group {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  align-items: start;
+  gap: 1em;
+  padding-block: 1.55em;
+  border-top: 1px solid var(--line);
+}
+.tag-group:last-child { padding-bottom: 0; }
+.tag-group h2 {
+  display: flex;
+  align-items: center;
+  gap: .72em;
+  font-size: 1.07em;
+  line-height: 1.5;
+  min-height: 34px;
+}
+.tag-group h2 svg { color: var(--accent); width: 1.48em; height: 1.48em; }
+.tag-words { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 10px; }
+.main .tag-words a {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 9%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+  color: color-mix(in srgb, var(--ink) 84%, var(--accent));
+  text-decoration: none;
+  font-size: calc(1em + var(--weight) * 1em);
+  line-height: 1.5;
+}
+.tag-words span { min-width: 0; overflow-wrap: anywhere; }
+.tag-words sup { top: 0; align-self: flex-start; font: 500 clamp(11px, .68vw, 14px)/1.5 Arial, sans-serif; color: var(--accent); }
+.main .tag-words a:is(:hover, :focus-visible, .related) {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.main .tag-words a:is(:hover, :focus-visible) { border-color: var(--accent); }
+
+/* Night-sky view. Group colours are keyed to the same icons in the index. */
+.is-sky .tag-panel {
+  border-radius: 11px;
+  overflow: hidden;
+  color: #edf6ff;
+  background:
+    radial-gradient(ellipse at 18% 43%, #11396188, transparent 53%),
+    radial-gradient(ellipse at 85% 25%, #352e7155, transparent 43%),
+    linear-gradient(155deg, #091932, #09132b 57%, #0c2541);
+}
+.is-sky .tag-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4em;
+  padding: 17px 2.3cqw 0;
+  font-size: clamp(13px, 1.32cqw, 17px);
+}
+.tag-filter button { color: #ccdaef; min-height: 34px; padding: 0 .78em; border-radius: 6px; }
+.tag-filter button:is([aria-pressed="true"], :hover) { color: #fff; background: #93b4e329; }
+.tag-filter i { border-radius: 50%; width: 7px; height: 7px; background: var(--star); box-shadow: 0 0 8px color-mix(in srgb, var(--star) 55%, transparent); }
+.is-sky .tag-field {
+  position: relative;
+  isolation: isolate;
+  height: clamp(460px, 53cqw, 680px);
+}
+.is-sky :is(.tag-sky, .tag-lines) {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.is-sky .tag-sky { height: calc(100% + 130px); top: -70px; z-index: -1; }
+.is-sky .tag-filter, .is-sky .tag-caption { position: relative; z-index: 1; }
+.tag-lines { stroke-width: 1; }
+.is-sky :is(.tag-group, .tag-words) { display: contents; }
+.is-sky :is(.tag-group h2, .tag-words sup) { display: none; }
+.main .is-sky .tag-words a {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: calc(clamp(14px, 1.42cqw, 17px) + var(--weight) * clamp(16px, 2.1cqw, 26px));
+  white-space: nowrap;
+  line-height: 1.3;
+  min-width: 24px;
+  color: color-mix(in srgb, var(--star) 24%, white);
+  text-shadow: 0 1px 4px #031333, 0 0 8px #06142e;
+  transform: translateX(-50%);
+  margin-top: -12px;
+}
+.is-sky .tag-words i {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  grid-template: 24px / 24px;
+  place-items: center;
+  border-radius: 50%;
+}
+.is-sky .tag-words i::before, .is-sky .tag-words i::after { content: ""; grid-area: 1 / 1; }
+.is-sky .tag-words i::before {
+  width: calc(5px + var(--weight) * 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 3px 1px var(--star), 0 0 12px 3px var(--star);
+}
+.is-sky .tag-words i::after {
+  width: calc(8px + var(--weight) * 25px);
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 55% 44%, 100% 50%, 55% 56%, 50% 100%, 45% 56%, 0 50%, 45% 44%);
+}
+.is-sky .tag-words .minor i::before {
+  width: 4px;
+  background: var(--star);
+  box-shadow: 0 0 6px var(--star);
+}
+.is-sky .minor i::after, .is-sky .minor span { display: none; }
+/* Ignore the empty space either side of a star above a wide label. */
+@media (hover: hover) and (pointer: fine) {
+  .is-sky .tag-words a:not(.minor) { pointer-events: none; }
+  .is-sky .tag-words a:not(.minor) :is(i, span) { pointer-events: auto; }
+}
+.is-sky .tag-words .minor:where(:hover, :focus-visible, .marked, .related.can-label) span {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: var(--label-y, 23px);
+  left: var(--label-x, 50%);
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #d3e5fd;
+}
+.is-sky .tag-words .minor:is(:hover, :focus-visible, .marked) span {
+  top: 23px;
+  left: var(--tip-x);
+  pointer-events: auto;
+  padding: 4px 9px;
+  border: 1px solid #83b4df44;
+  border-radius: 5px;
+  background: #0b1c35;
+  font-size: 14px;
+  color: white;
+}
+.main .is-sky .tag-words a:is(:hover, :focus-visible, .related) { color: white; z-index: 1; }
+.main .is-sky .tag-words a:is(:hover, :focus-visible, .marked) { z-index: 2; text-shadow: 0 0 8px var(--star), 0 1px 2px #000; }
+.is-sky .tag-words a:is(:hover, :focus-visible, .marked) i { outline: 1px solid var(--star); outline-offset: 4px; }
+.is-sky .tag-words a.dim { opacity: .33; }
+.is-sky :focus-visible { outline-color: #c2defd; }
+.is-sky .tag-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 51px;
+  padding: 0 10px 10px;
+  color: #c2d2e8;
+  font-size: clamp(12px, 1.26cqw, 15px);
+  text-align: center;
+}
+.tag-caption svg { width: 32px; flex: none; fill: currentColor; color: #8eb7e2; }
+@media (prefers-reduced-motion: no-preference) {
+  .tag-atlas button, .tag-words a { transition: color .18s, background-color .18s, border-color .18s, opacity .18s; }
+  .is-sky .tag-words i {
+    animation: tag-twinkle var(--period) var(--offset) ease-in-out infinite;
+    animation-play-state: var(--sky-motion, paused);
+  }
+  @keyframes tag-twinkle {
+    0%, 100% { opacity: .78; transform: scale(.94); }
+    24% { opacity: 1; transform: scale(1.08); }
+    51% { opacity: .59; transform: scale(.84); }
+    70% { opacity: 1; transform: scale(1.16); }
+    82% { opacity: .88; transform: scale(1); }
+  }
+  .is-sky .tag-field::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 3%;
+    right: 10%;
+    width: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, #fff, #acd6ff80 20%, transparent);
+    filter: drop-shadow(0 0 3px #b8dcff);
+    opacity: 0;
+    pointer-events: none;
+    animation: tag-meteor 13s 1s ease-out infinite;
+    animation-play-state: var(--sky-motion, paused);
+  }
+  @keyframes tag-meteor {
+    0% { transform: rotate(-25deg); }
+    2% { opacity: .9; }
+    8%, 100% { transform: rotate(-25deg) translateX(-285%); opacity: 0; }
+  }
+}
+@container (max-width: 805px) {
+  .tag-group { grid-template-columns: 1fr; gap: 10px; padding-block: 1.1em; }
+  .is-sky .tag-filter { gap: 1px; }
+  .tag-filter button { padding: 0 .38em; gap: 5px; }
+}
+@container (max-width: 630px) {
+  .is-sky .tag-filter { justify-content: center; flex-wrap: wrap; column-gap: max(0px, 5cqw - 17px); }
+  .tag-filter::before { content: ""; flex-basis: 100%; order: 1; }
+  .tag-filter button:nth-child(n+5) { order: 2; }
+}
+@container (max-width: 580px) {
+  .tag-heading { gap: 10px; margin-bottom: 15px; }
+  .tag-heading h1 { font-size: 22px; }
+  .tag-heading > span, .tag-views { font-size: 12px; }
+  .tag-views button { min-height: 32px; padding: 0 9px; gap: 4px; }
+  .tag-words { gap: 8px; }
+  .main .tag-words a { padding: 5px 8px; font-size: calc(14px + var(--weight) * 10px); }
+  .is-sky .tag-field { height: clamp(455px, 126cqw, 535px); }
+  .is-sky .tag-filter { padding-top: 12px; }
+  .tag-filter button { font-size: 12px; gap: 5px; padding: 0 6px; }
+  .main .is-sky .tag-words a { font-size: calc(13px + var(--weight) * 11px); }
+  .is-sky .tag-caption { gap: 6px; padding-bottom: 6px; height: 45px; font-size: 12px; text-wrap: balance; }
+  .tag-caption svg { width: 22px; }
+}
+@container (max-width: 340px) {
+  .tag-heading { display: grid; grid-template-columns: 1fr auto; gap: 1px; }
+  .tag-views { grid-column: 2; grid-row: 1/3; }
+  .tag-heading > span { grid-column: 1; }
+  .tag-filter button { padding: 0 5px; }
+  .tag-caption svg { display: none; }
+}
+@media (max-width: 600px) {
+  .tag-atlas { padding-top: 0; }
+  .is-sky .tag-panel { margin-inline: -3vw; }
+}

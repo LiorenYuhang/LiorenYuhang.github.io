@@ -3,6 +3,7 @@
 const assets = {
   '/': 'home',
   '/archives/': 'articles',
+  '/tags/': 'tags',
   '/guestbook/': 'discussion',
   '/search/': 'site-search'
 };
