@@ -22,7 +22,7 @@
   gap: 7px;
   white-space: nowrap;
 }
-.tag-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 21px; }
+.tag-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 21px; }
 .tag-heading h1 { font-size: clamp(25px, 2.6cqw, 37px); line-height: 1.45; letter-spacing: .06em; }
 .tag-heading > span { color: var(--muted); }
 .tag-views {
@@ -48,11 +48,44 @@
 .tag-atlas [data-group="ai"]        { --star: #c1a1ff; --accent: #8056c3; }
 .tag-atlas [data-group="tools"]     { --star: #ff9fa2; --accent: #b74c57; }
 .tag-atlas [data-group="web"]       { --star: #99dfa0; --accent: #3d8050; }
+.tag-atlas [data-group="notes"]     { --star: #ffa2dc; --accent: #a63381; }
 [data-theme="dark"] .tag-atlas [data-group] { --accent: var(--star); }
 .tag-filter, .tag-sky, .tag-lines, .tag-caption, .tag-words i { display: none; }
+.tag-lookup {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  margin-bottom: 1.2em;
+  color: var(--muted);
+}
+.tag-lookup label {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  min-width: 0;
+  flex: 1;
+  padding-inline: .9em;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+.tag-lookup label:focus-within { border-color: var(--blue); color: var(--blue); }
+.tag-lookup input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.tag-lookup input::placeholder { color: var(--muted); }
+.tag-lookup span { font-size: .9em; }
+.tag-lookup span:empty { display: none; }
 .tag-group {
   display: grid;
-  grid-template-columns: 20% 1fr;
+  grid-template-columns: 20% minmax(0, 1fr);
   align-items: start;
   gap: 1em;
   padding-block: 1.55em;
@@ -61,6 +94,7 @@
 .tag-group:last-child { padding-bottom: 0; }
 .tag-group h2 {
   display: flex;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: .72em;
   font-size: 1.07em;
@@ -92,7 +126,7 @@
 }
 .main .tag-words a:is(:hover, :focus-visible) { border-color: var(--accent); }
 
-/* Night-sky view. Group colours are keyed to the same icons in the index. */
+/* The chart and index share the same group colours. */
 .is-sky .tag-panel {
   border-radius: 11px;
   overflow: hidden;
@@ -104,13 +138,23 @@
 }
 .is-sky .tag-filter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: .4em;
   padding: 17px 2.3cqw 0;
   font-size: clamp(13px, 1.32cqw, 17px);
 }
-.tag-filter button { color: #ccdaef; min-height: 34px; padding: 0 .78em; border-radius: 6px; }
+.is-sky .tag-filter:has(button:nth-child(8)) { justify-content: space-around; }
+.tag-filter button {
+  color: #ccdaef;
+  min-height: 34px;
+  padding: 0 .78em;
+  max-width: 100%;
+  border-radius: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .tag-filter button:is([aria-pressed="true"], :hover) { color: #fff; background: #93b4e329; }
 .tag-filter i { border-radius: 50%; width: 7px; height: 7px; background: var(--star); box-shadow: 0 0 8px color-mix(in srgb, var(--star) 55%, transparent); }
 .is-sky .tag-field {
@@ -129,10 +173,12 @@
 .is-sky .tag-sky { height: calc(100% + 130px); top: -70px; z-index: -1; }
 .is-sky .tag-filter, .is-sky .tag-caption { position: relative; z-index: 1; }
 .tag-lines { stroke-width: 1; }
+.tag-lines path { stroke: var(--accent); }
 .is-sky :is(.tag-group, .tag-words) { display: contents; }
 .is-sky :is(.tag-group h2, .tag-words sup) { display: none; }
 .main .is-sky .tag-words a {
   position: absolute;
+  width: max-content;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -193,7 +239,7 @@
   color: #d3e5fd;
 }
 .is-sky .tag-words .minor:is(:hover, :focus-visible, .marked) span {
-  top: 23px;
+  top: var(--tip-y, 23px);
   left: var(--tip-x);
   pointer-events: auto;
   padding: 4px 9px;
@@ -210,18 +256,29 @@
 .is-sky :focus-visible { outline-color: #c2defd; }
 .is-sky .tag-caption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  height: 51px;
+  min-height: 51px;
   padding: 0 10px 10px;
+  overflow-wrap: anywhere;
   color: #c2d2e8;
   font-size: clamp(12px, 1.26cqw, 15px);
   text-align: center;
 }
 .tag-caption svg { width: 32px; flex: none; fill: currentColor; color: #8eb7e2; }
+.tag-caption .tag-more {
+  color: #c4e6ff;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tag-caption:has(.tag-more:not([hidden])) svg { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .tag-atlas button, .tag-words a { transition: color .18s, background-color .18s, border-color .18s, opacity .18s; }
+  /* Don't fade the index chips through the sky on first paint. */
+  .is-sky .tag-words a { transition-property: opacity; }
   .is-sky .tag-words i {
     animation: tag-twinkle var(--period) var(--offset) ease-in-out infinite;
     animation-play-state: var(--sky-motion, paused);
@@ -254,15 +311,77 @@
     8%, 100% { transform: rotate(-25deg) translateX(-285%); opacity: 0; }
   }
 }
+/* Daylight. Use coloured rays against the pale sky, with a white glint
+   at each centre. The label halo keeps connections behind the lettering. */
+[data-theme="light"] .is-sky .tag-panel {
+  color: #213b58;
+  background:
+    radial-gradient(ellipse at 6% 12%, #cbe6ff, transparent 55%),
+    radial-gradient(ellipse at 93% 9%, #e7e1ff, transparent 49%),
+    radial-gradient(ellipse at 15% 97%, #ffedd6, transparent 43%),
+    radial-gradient(ellipse at 93% 100%, #d3f0f3, transparent 54%),
+    #f5faff;
+  box-shadow: inset 0 0 0 1px #6798c535;
+}
+[data-theme="light"] .tag-filter button { color: #314d68; }
+[data-theme="light"] .tag-filter button:is([aria-pressed="true"], :hover) {
+  color: #133e69;
+  background: #ffffffbf;
+  box-shadow: 0 1px 4px #2853801a, inset 0 0 0 1px #5386b626;
+}
+[data-theme="light"] .tag-filter i {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px #ffffff8c;
+}
+[data-theme="light"] .main .is-sky .tag-words a {
+  color: color-mix(in srgb, #132842 78%, var(--accent));
+  text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 1px 2px #fff;
+}
+[data-theme="light"] .is-sky .tag-words i::before {
+  width: calc(6px + var(--weight) * 6px);
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px #fff, 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 0 12px 4px var(--star);
+}
+[data-theme="light"] .is-sky .tag-words i::after {
+  width: calc(13px + var(--weight) * 22px);
+  background: radial-gradient(circle, white 0 8%, var(--accent) 12%);
+  clip-path: polygon(50% 0, 57% 42%, 100% 50%, 57% 58%, 50% 100%, 43% 58%, 0 50%, 43% 42%);
+}
+[data-theme="light"] .is-sky .tag-words .minor i::before {
+  width: 4.5px;
+  box-shadow: 0 0 0 1px #ffffffd9, 0 0 6px 1px var(--star);
+}
+[data-theme="light"] .is-sky .tag-words .minor span { color: #254360; }
+[data-theme="light"] .is-sky .tag-words .minor:is(:hover, :focus-visible, .marked) span {
+  background: #fff;
+  color: #142e4a;
+  border-color: color-mix(in srgb, var(--accent) 48%, white);
+  box-shadow: 0 3px 12px #1436631a;
+}
+[data-theme="light"] .main .is-sky .tag-words a:is(:hover, :focus-visible, .marked) {
+  color: color-mix(in srgb, var(--accent) 64%, #071933);
+  text-shadow: 0 0 3px white, 0 0 7px white, 0 0 12px var(--star);
+}
+[data-theme="light"] .is-sky .tag-words a:is(:hover, :focus-visible, .marked) i {
+  outline-color: var(--accent);
+}
+[data-theme="light"] .is-sky :focus-visible { outline-color: #255f93; }
+[data-theme="light"] .is-sky .tag-caption { color: #46627f; }
+[data-theme="light"] .tag-caption svg, [data-theme="light"] .tag-caption .tag-more { color: #296491; }
+[data-theme="light"] .is-sky .tag-field::after {
+  background: linear-gradient(90deg, #4588c6, #5fa3ef75 20%, transparent);
+  filter: drop-shadow(0 0 3px #fff);
+}
 @container (max-width: 805px) {
-  .tag-group { grid-template-columns: 1fr; gap: 10px; padding-block: 1.1em; }
+  .tag-group { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 1.1em; }
   .is-sky .tag-filter { gap: 1px; }
   .tag-filter button { padding: 0 .38em; gap: 5px; }
 }
 @container (max-width: 630px) {
-  .is-sky .tag-filter { justify-content: center; flex-wrap: wrap; column-gap: max(0px, 5cqw - 17px); }
-  .tag-filter::before { content: ""; flex-basis: 100%; order: 1; }
-  .tag-filter button:nth-child(n+5) { order: 2; }
+  .is-sky .tag-filter { justify-content: center; column-gap: max(0px, 5cqw - 17px); }
+  .tag-filter:has(button:last-child:nth-child(7))::before { content: ""; flex-basis: 100%; order: 1; }
+  .tag-filter:has(button:last-child:nth-child(7)) button:nth-child(n+5) { order: 2; }
 }
 @container (max-width: 580px) {
   .tag-heading { gap: 10px; margin-bottom: 15px; }
@@ -275,14 +394,15 @@
   .is-sky .tag-filter { padding-top: 12px; }
   .tag-filter button { font-size: 12px; gap: 5px; padding: 0 6px; }
   .main .is-sky .tag-words a { font-size: calc(13px + var(--weight) * 11px); }
-  .is-sky .tag-caption { gap: 6px; padding-bottom: 6px; height: 45px; font-size: 12px; text-wrap: balance; }
+  .is-sky .tag-caption { gap: 6px; padding-bottom: 6px; min-height: 45px; font-size: 12px; text-wrap: balance; }
   .tag-caption svg { width: 22px; }
 }
 @container (max-width: 340px) {
+  .is-sky .tag-field { height: clamp(455px, 1120px - 200cqw, 595px); }
   .tag-heading { display: grid; grid-template-columns: 1fr auto; gap: 1px; }
   .tag-views { grid-column: 2; grid-row: 1/3; }
   .tag-heading > span { grid-column: 1; }
-  .tag-filter button { padding: 0 5px; }
+  .tag-filter button { padding: 0 3px; gap: 4px; }
   .tag-caption svg { display: none; }
 }
 @media (max-width: 600px) {
