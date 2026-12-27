@@ -157,18 +157,6 @@ code {
   to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
-/* NexT 的标签字号沿用词频，夜间相应提高文字与分隔线的对比度。 */
-for $level in (0 .. 10) {
-  [data-theme="dark"] .tag-cloud-{$level} {
-    color: mix(#dce7f1, #a1b4c8, $level * 10);
-    border-bottom-color: currentColor;
-  }
-}
-
-[data-theme="dark"] .tag-cloud a:hover {
-  color: var(--blue);
-}
-
 [data-theme="dark"] .posts-expand .post-meta-container,
 [data-theme="dark"] .post-body figure:not(.highlight) figcaption,
 [data-theme="dark"] .posts-collapse .collection-header small,

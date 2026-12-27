@@ -1,0 +1,77 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}标签 | {{ title }}{% endblock %}
+{% block class %}tag-index{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% block content %}
+  {% set index = tag_index() %}
+  <link rel="stylesheet" href="{{ url_for('/css/tags.css') }}">
+  <div class="tag-atlas">
+    <header class="tag-heading">
+      <h1>标签</h1>
+      <span>{{ index.total }} 个标签 · {{ site.posts.length }} 篇文章</span>
+      <div class="tag-views" role="group" aria-label="标签视图" hidden>
+        <button type="button" data-view="sky" aria-pressed="false">
+          <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 15 10 7l8 4-3 8-9-4"/>
+            <g fill="currentColor" stroke="none">
+              <circle cx="6" cy="15" r="2.3"/><circle cx="15" cy="19" r="2"/>
+              <circle cx="10" cy="7" r="2.5"/><circle cx="18" cy="11" r="2.3"/>
+              <path d="m19 1 .7 2.3L22 4l-2.3.7L19 7l-.7-2.3L16 4l2.3-.7Z"/>
+            </g>
+          </svg>星图
+        </button>
+        <button type="button" data-view="index" aria-pressed="true">
+          <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>
+          </svg>索引
+        </button>
+      </div>
+    </header>
+    <div class="tag-panel">
+      <div class="tag-filter" role="group" aria-label="按主题查看星图">
+        <button type="button" data-group="" aria-pressed="true">全部</button>
+        {% for group in index.groups %}
+          <button type="button" data-group="{{ group.id }}" aria-pressed="false">
+            <i aria-hidden="true"></i>{{ group.title }}
+          </button>
+        {% endfor %}
+      </div>
+      <div class="tag-field">
+        <canvas class="tag-sky" aria-hidden="true"></canvas>
+        <svg class="tag-lines" aria-hidden="true"></svg>
+        {% for group in index.groups %}
+          <section class="tag-group" data-group="{{ group.id }}">
+            <h2>
+              <svg class="home-icon" aria-hidden="true">
+                <use href="{{ url_for('/images/home/linework.svg') }}#i-{{ group.id }}"/>
+              </svg>
+              {{ group.title }}
+            </h2>
+            <div class="tag-words">
+              {% for tag in group.items %}
+                <a href="{{ url_for(tag.path) }}" data-posts="{{ tag.ids | join(',') }}"
+                   aria-label="{{ tag.name | escape }}，{{ tag.count }} 篇文章"
+                   style="--weight:{{ tag.weight }}">
+                  <i aria-hidden="true"></i><span>{{ tag.name | escape }}</span><sup>{{ tag.count }}</sup>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+      <div class="tag-caption">
+        <svg aria-hidden="true" viewBox="0 0 36 16">
+          <path d="m4 11 13-7 14 6" fill="none" stroke="currentColor"/>
+          <circle cx="4" cy="11" r="2"/><circle cx="17" cy="4" r="3.5"/><circle cx="31" cy="10" r="2"/>
+        </svg>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import init from "{{ url_for('/js/tags.js') }}";
+    init(document.querySelector('.main-inner.tag-index'));
+  </script>
+{% endblock %}
