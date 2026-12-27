@@ -59,6 +59,6 @@ hexo.extend.generator.register('site_search', function(locals) {
   return {
     path: 'search/index.html',
     layout: 'site-search',
-    data: { title: '搜索', featured, articles }
+    data: { title: '搜索', type: 'site-search', featured, articles }
   };
 });

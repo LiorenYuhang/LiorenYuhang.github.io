@@ -344,7 +344,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
 }
 
 /* Keep the return links above the page title, outside NexT's animated content. */
-.main .main-inner.article-index:has(> .page-trail) { padding-top: 0; }
+.main .main-inner:is(.article-index, .guestbook, .site-search):has(> .page-trail) { padding-top: 0; }
 /* NexT otherwise treats the first post after a nav as a second card. */
 .main .main-inner:not(.index) .page-trail + .post-block {
   padding-top: 0;
@@ -359,7 +359,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
   font-size: clamp(13px, .88vw, 17px);
   line-height: 1.5;
 }
-.article-index .page-trail { padding-inline: 0; }
+:is(.article-index, .guestbook, .site-search) > .page-trail { padding-inline: 0; }
 .main .main-inner .page-trail a {
   display: inline-flex;
   align-items: center;

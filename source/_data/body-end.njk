@@ -20,7 +20,7 @@
       <button type="button" class="home-close" aria-label="关闭目录">{{ icon('close') }}</button>
     </div>
   </dialog>
-  {% if is_archive() or is_category() or is_post() or is_tag() or page.type == 'tags' or page.type == 'about' %}
+  {% if is_archive() or is_category() or is_post() or is_tag() or page.type in ['tags', 'about', 'guestbook', 'site-search'] %}
     <nav class="page-trail" aria-label="返回导航">
       <a href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
       {% if is_post() %}
