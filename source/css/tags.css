@@ -311,17 +311,24 @@
     8%, 100% { transform: rotate(-25deg) translateX(-285%); opacity: 0; }
   }
 }
-/* Clear sky: white cores with colour in the halos and fine, oblique rays. */
+/* Daylight: ink stars on a soft, warm field. */
 [data-theme="light"] .is-sky .tag-panel {
   color: #213b58;
-  background:
-    radial-gradient(ellipse at 93% 101%, #fff7dc 1%, #fff4e561 28%, transparent 55%),
-    radial-gradient(ellipse at 3% 95%, #e0f7ff 0%, transparent 48%),
-    radial-gradient(ellipse at 5% 1%, #88c8f3 2%, transparent 68%),
-    linear-gradient(170deg, #88afe8 2%, #b7d6f5 53%, #e3edfc 88%);
-  box-shadow: inset 0 0 0 1px #507eb844;
+  background: none;
 }
-[data-theme="light"] .is-sky .tag-sky { filter: brightness(1.25); opacity: .85; }
+/* Fade only the backdrop and arcs, keeping edge labels and controls sharp. */
+[data-theme="light"] .is-sky .tag-sky {
+  background:
+    radial-gradient(ellipse at 12% 92%, #f9f4ea, transparent 54%),
+    radial-gradient(ellipse at 94% 10%, #f1eff3, transparent 52%),
+    linear-gradient(160deg, #e9edef, #fcfcfa 53%, #ecf1ef);
+  filter: saturate(.4);
+  opacity: .85;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 11% 89%, transparent),
+    linear-gradient(transparent 5%, #000 19% 81%, transparent 95%);
+  mask-composite: intersect;
+}
 [data-theme="light"] .is-sky .tag-filter button { color: #213f60; }
 [data-theme="light"] .tag-filter button:is([aria-pressed="true"], :hover) {
   background: #ffffffbf;
@@ -335,26 +342,36 @@
   color: color-mix(in srgb, #132842 78%, var(--accent));
   text-shadow: 0 1px 3px #f9fcffca, 0 0 8px #f5fbffb5;
 }
-[data-theme="light"] .is-sky .tag-words i::before {
-  pointer-events: none;
-  width: calc(4.5px + var(--weight) * 6px);
-  background: white;
-  box-shadow: 0 0 3px 1px white, 0 0 6px 2px var(--star),
-    0 0 13px 4px color-mix(in srgb, var(--accent) 59%, transparent);
+[data-theme="light"] .is-sky .tag-words i {
+  --pigment: color-mix(in srgb, var(--accent) 77%, #3a495d);
 }
+[data-theme="light"] .is-sky .tag-words i::before,
 [data-theme="light"] .is-sky .tag-words i::after {
   pointer-events: none;
-  width: calc(16px + var(--weight) * 38px);
-  background:
-    radial-gradient(ellipse 50% 3.5%, white 20%, #fff8 54%, transparent),
-    radial-gradient(ellipse 3% 34%, white 28%, #fffa 47%, transparent),
-    radial-gradient(ellipse closest-side, white 7%, #ffffff4d 29%, transparent 66%);
-  clip-path: none;
-  rotate: -19deg;
+  background: var(--pigment);
+}
+[data-theme="light"] .is-sky .tag-words i::before {
+  width: calc(11px + var(--weight) * 12px);
+  border-radius: 0;
+  box-shadow: none;
+  rotate: 9deg;
+  clip-path: polygon(50% 0, 54% 21%, 58% 33%, 64% 40%, 74% 45%,
+    100% 50%, 74% 55%, 64% 60%, 58% 67%, 54% 79%,
+    50% 100%, 46% 79%, 42% 67%, 36% 60%, 26% 55%,
+    0 50%, 26% 45%, 36% 40%, 42% 33%, 46% 21%);
+}
+[data-theme="light"] .is-sky .tag-words i::after {
+  width: calc(5px + var(--weight) * 9px);
+  rotate: 54deg;
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  opacity: clamp(0, var(--weight) * 1.4 - .24, .72);
+}
+[data-theme="light"] .is-sky .tag-words .minor:not(.marked) i {
+  --pigment: color-mix(in srgb, var(--accent) 52%, #a3b5c4);
 }
 [data-theme="light"] .is-sky .tag-words .minor:not(.marked) i::before {
-  width: 4.2px;
-  box-shadow: 0 0 3px 1px color-mix(in srgb, var(--accent) 68%, transparent), 0 0 9px var(--star);
+  width: 7.8px;
+  clip-path: polygon(50% 0, 67% 33%, 100% 50%, 67% 67%, 50% 100%, 33% 67%, 0 50%, 33% 33%);
 }
 [data-theme="light"] .is-sky .tag-words a.marked i::after { display: block; }
 [data-theme="light"] .is-sky .tag-lines { opacity: .9; }
@@ -363,12 +380,13 @@
   stroke-width: .98;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-theme="light"] .is-sky .tag-words i { animation-name: tag-daylight; }
+  [data-theme="light"] .is-sky .tag-words i {
+    animation-name: tag-daylight;
+    animation-duration: calc(var(--period) * 1.55);
+  }
   @keyframes tag-daylight {
-    0%, 100% { opacity: .9; transform: scale(.98); }
-    26% { opacity: 1; transform: scale(1.07); }
-    59% { opacity: .8; transform: scale(.9); }
-    76% { opacity: .98; transform: scale(1.03); }
+    0%, 100% { opacity: .89; transform: scale(.96); }
+    54% { opacity: 1; transform: scale(1.03); }
   }
 }
 [data-theme="light"] .is-sky .tag-words .minor span { color: #254360; }
@@ -380,9 +398,10 @@
 }
 [data-theme="light"] .main .is-sky .tag-words a:is(:hover, :focus-visible, .marked) {
   color: color-mix(in srgb, var(--accent) 64%, #071933);
-  text-shadow: 0 0 3px white, 0 0 7px white, 0 0 12px var(--star);
+  text-shadow: 0 1px 3px #f1f5f8d6, 0 0 7px #f7f8fa;
 }
 [data-theme="light"] .is-sky .tag-words a.marked i {
+  --pigment: var(--accent);
   opacity: 1 !important; /* Override the paused twinkle even at its dimmest. */
   outline-color: transparent;
 }
@@ -396,7 +415,7 @@
 [data-theme="light"] .tag-caption svg, [data-theme="light"] .tag-caption .tag-more { color: #296491; }
 [data-theme="light"] .is-sky .tag-field::after {
   background: linear-gradient(90deg, #fff, #fffa 23%, transparent);
-  filter: drop-shadow(0 0 4px #fff);
+  filter: drop-shadow(0 0 2px #62798c80);
 }
 @container (max-width: 805px) {
   .tag-group { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 1.1em; }
