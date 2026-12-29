@@ -11,7 +11,7 @@ comments: false
 
 本站由刘宇杭维护。以下说明适用于 Cloudflare 主站和 GitHub Pages 镜像，更新于 2026 年 12 月 29 日。
 
-## 访问分析
+## 本站自建的访问分析
 
 我希望了解读者从哪里找到文章、哪些内容值得继续写，以及哪些资料链接有人使用。两个站点的浏览器脚本会向主站发送少量计数，在独立的 Cloudflare D1 数据库中按北京时间的日期、站点、公开内容编号和来源类别汇总。只有站主可以查看和导出汇总。
 
@@ -21,13 +21,19 @@ comments: false
 
 访问分析不设置跟踪 Cookie，不生成访客标识或设备指纹，不统计独立访客。统计库不保存 IP 地址、完整来源网址、查询参数、原始搜索词、邮箱、留言或 AI 对话。数据按天汇总，默认保留 90 天，站主可缩短至 30 天或 7 天。查询按保留期截断，过期记录在下次写入或站主清理时删除。托管商的网络日志和备份按各自政策处理。
 
+## 主站的 Cloudflare Web Analytics
+
+Cloudflare Pages 还会在主站页面中自动加载独立的 [Web Analytics 脚本](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)，收集页面浏览与加载性能指标。GitHub 镜像未使用这段脚本。主站的这项服务早于本站自建统计启用，部分数值基于抽样估算。
+
+为了查看历史趋势，我在本地单独保留了 2026 年 12 月 29 日以前的主站日汇总，只含日期、浏览量、访问次数和抽样标记。历史汇总不与新系统的计数相加，也不用于推算阅读深度或点击行为。
+
 ## 你的选择
 
-浏览器开启“请勿跟踪”（DNT）或全局隐私控制（GPC）时，本站的访问分析会停用。你也可以在下方关掉当前浏览器对本域名的统计。停用偏好只保存在浏览器本地，清除站点数据后需重新设置。分析脚本被拦截或停用时，仍可正常阅读。
+浏览器开启“请勿跟踪”（DNT）或全局隐私控制（GPC）时，本站自建统计会停用。下面的开关也只控制当前域名的自建统计，无法关闭 Cloudflare 独立加载的脚本。若要一并停用，可在浏览器中拦截 `static.cloudflareinsights.com` 的脚本。停用偏好只保存在浏览器本地，清除站点数据后需重新设置。分析脚本被拦截或停用时，仍可正常阅读。
 
 <div class="privacy-choice">
   <p id="privacy-status" role="status">关闭 JavaScript 时不发送访问统计。</p>
-  <button id="privacy-switch" type="button" hidden>停用访问分析</button>
+  <button id="privacy-switch" type="button" hidden>停用本站自建统计</button>
 </div>
 
 主站和镜像的浏览器设置各自独立。要在两边都停用，请分别打开[主站停用入口](https://lyhhub.pages.dev/privacy/#analytics-off)和[镜像停用入口](https://liorenyuhang.github.io/privacy/#analytics-off)。
