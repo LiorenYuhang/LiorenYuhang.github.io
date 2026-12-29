@@ -2,7 +2,7 @@
 
 在网站根目录执行，Windows 与 macOS 使用相同命令。
 
-Windows 可用 `Set-Location E:\CODE\web`，Mac 可用 `cd ~/Code/web`（以实际克隆位置为准）。先用 `git status -sb` 检查本地改动，确认可快进后用 `git pull --ff-only origin main` 同步主分支。首次安装或锁文件变动时，在本机用 Node.js 20 或更高版本运行 `npm ci`。网站仓库不负责同步尚未公开的草稿。
+Windows 可用 `Set-Location E:\CODE\Website\web`，Mac 可用 `cd ~/Code/Website/web`（以实际克隆位置为准）。先用 `git status -sb` 检查本地改动，确认可快进后用 `git pull --ff-only origin main` 同步主分支。首次安装或锁文件变动时，在本机用 Node.js 20 或更高版本运行 `npm ci`。网站仓库不负责同步尚未公开的草稿。
 
 ```sh
 npm run year:new -- 2027

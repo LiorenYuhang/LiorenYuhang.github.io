@@ -13,8 +13,8 @@
 
 - **线上入口**：`https://lyhhub.pages.dev`（Cloudflare Pages，主站）
 - **备用入口**：`https://liorenyuhang.github.io`（GitHub Pages，镜像）
-- **代码仓库**：`E:\CODE\web`
-- **工程文档**：`E:\CODE\webdocs`（独立于代码仓库）
+- **代码仓库**：`E:\CODE\Website\web`
+- **工程文档**：`E:\CODE\Website\docs`（独立于代码仓库）
 
 ### 1.2 项目发展历史
 
@@ -79,7 +79,7 @@ source/                           Cloudflare Pages
 ## 3. 目录结构
 
 ```
-E:\CODE\web/
+E:\CODE\Website\web/
 ├── _config.yml                 # Hexo 主配置
 ├── _config.next.yml            # NexT 主题配置
 ├── package.json                # 依赖与 npm scripts
@@ -477,29 +477,18 @@ Cloudflare Pages Function（functions/api/assistant.js）
 
 ## 8. 文档管理规范
 
-### 8.1 长期维护文档体系（“3+2”架构）
+### 8.1 代码与本机文档
 
-为避免工程文档过度膨胀并确保文档与代码事实高度一致，本项目采用精炼的“3+2”长期维护文档体系：
+Windows 上的 `E:\CODE\Website` 是工作目录。网站仓库位于 `E:\CODE\Website\web`，在这里运行网站的 Git、Hexo 和维护命令。macOS 新安装示例使用 `~/Code/Website/web`，已有克隆以 `git rev-parse --show-toplevel` 的结果为准。
 
-```
-代码仓库 (E:\CODE\web\)
-├── AGENTS.md                   # 本文件：项目总工程规范（Single Source of Truth）
-└── CLAUDE.md                   # AI 极简启动引导与常用命令（~50 行）
-
-工程文档 (E:\CODE\webdocs\)
-├── AI助手维护与排障.md           # AI 助手完整技术参考、数据流、排障手册与高风险踩坑点
-├── Cloudflare运维与安全.md       # Pages/D1 架构、凭据安全、Token 轮换 SOP 与生产部署排障
-└── AI助手用户反馈与迭代记录.md    # 真实用户反馈收集、复现、修复状态跟踪与待办迭代
-```
-
-**维护原则**：
-- 日常维护、Bug 修复、技术排查均以以上 5 份长期文档为准。
-- `webdocs` 是独立于代码仓库的外部工程文档，默认不进入 `E:\CODE\web` 的 Git 提交。
+- 网站维护先读 `AGENTS.md`，常用命令见 `CLAUDE.md`，写作规范见 `BLOG_WRITING_GUIDE.md`。
+- 同级的 `..\docs` 存放版本任务书和体验评审，独立于网站 Git。按本次任务选读相应文件。历史排障、运维和反馈文档如有本地副本，可作为补充参考。
+- 同级的 `..\studio` 和 `..\analytics` 是各自独立的私有仓库。分别按所在目录的 `AGENTS.md` 和 `README.md` 操作，不要把工具、草稿、私有数据或整个上级目录提交给网站仓库。
 
 ### 8.2 历史文档归档状态
 
-- `E:\CODE\web\docs/` 目录下的 20 份早期文档为阶段性开发草案与初版方案，已自然过时。其关键架构事实已完整沉淀至 `AGENTS.md` 与 `AI助手维护与排障.md`。
-- `E:\CODE\webdocs/` 中原有的 8 份过程文档（包括《项目总览》、《架构设计》、《开发日志》、《测试记录》、《项目待办》、《交接单》、《项目规范》、《Codex踩坑记录》等）的技术要点已全部抽取合并至 `AI助手维护与排障.md`、`Cloudflare运维与安全.md` 及 `AGENTS.md`。
+- 原网站仓库 `web/docs/` 下的 20 份早期文档为阶段性开发草案与初版方案，已自然过时。其关键架构事实已完整沉淀至 `AGENTS.md` 与 `AI助手维护与排障.md`。
+- 外部工程文档目录中原有的 8 份过程文档（包括《项目总览》、《架构设计》、《开发日志》、《测试记录》、《项目待办》、《交接单》、《项目规范》、《Codex踩坑记录》等）的技术要点已全部抽取合并至 `AI助手维护与排障.md`、`Cloudflare运维与安全.md` 及 `AGENTS.md`。
 - 历史开发过程与草稿不再维护，禁止再依赖已废弃的旧文档做决策。
 
 ---

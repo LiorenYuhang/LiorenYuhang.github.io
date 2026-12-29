@@ -6,17 +6,15 @@
 ## 1. 唯一总工程规范 (Single Source of Truth)
 
 开始任何代码修改、博客维护或部署前，必须阅读：
-- [`AGENTS.md`](file:///E:/CODE/web/AGENTS.md) — 项目总工程规范，包含架构、目录树、代码与 Git 规范、安全约束与测试要求。
+- [`AGENTS.md`](AGENTS.md) — 项目总工程规范，包含架构、目录树、代码与 Git 规范、安全约束与测试要求。
 
-## 2. 核心长期工程文档体系 (3 份外部文档)
+## 2. 本地目录
 
-外部工程文档位于 `E:\CODE\webdocs`（独立于代码仓库，不执行 git 操作）：
-- **AI 助手架构、数据流与排障**：[`webdocs/AI助手维护与排障.md`](file:///E:/CODE/webdocs/AI助手维护与排障.md)
-  涵盖端到端请求链路、BM25 双评分、D1 预算状态机、11 类踩坑点与 10 步标准排障自检清单。
-- **Cloudflare 运维与凭据安全**：[`webdocs/Cloudflare运维与安全.md`](file:///E:/CODE/webdocs/Cloudflare运维与安全.md)
-  涵盖 Pages Git 部署、D1 绑定、环境变量/Secrets、API Token 安全轮换 SOP。
-- **线上用户反馈与 Bug 迭代**：[`webdocs/AI助手用户反馈与迭代记录.md`](file:///E:/CODE/webdocs/AI助手用户反馈与迭代记录.md)
-  涵盖真实线上反馈追踪、复现分析与修复状态闭环清单。
+Windows 上从 `E:\CODE\Website\web` 运行网站命令。macOS 示例使用 `~/Code/Website/web`，已有项目沿用实际的仓库根目录。
+
+- `../docs/` 存放本机任务书和体验评审。根据本次需求选读，文档目录独立于网站仓库。
+- `../studio/` 和 `../analytics/` 分别是私有写作工作台和访问统计仓库，操作前读取各自的 `AGENTS.md`。
+- 查阅 AI 助手排障、Cloudflare 运维或历史反馈资料时，先确认本地文件是否存在，结合网站源码和实际配置判断。
 
 ## 3. 常用开发与测试命令
 
