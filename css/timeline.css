@@ -64,6 +64,13 @@
 }
 .tl-routes button:hover { border-color: var(--etch); background: var(--paper); }
 .tl-routes button[aria-pressed="true"] { background: var(--etch); color: var(--sheet); }
+.timebook .tl-routes.segment-on button { background: transparent; }
+.timebook .tl-routes.segment-on button[aria-pressed="true"] { border-color: var(--etch); color: var(--etch); }
+.tl-routes.segment-on::after {
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--etch) 17%, var(--sheet));
+  box-shadow: none;
+}
 .tl-routes .home-icon { width: 1.3em; height: 1.3em; }
 .tl-plate {
   position: absolute;
@@ -126,6 +133,7 @@
   transform: scaleX(0);
 }
 .tl-tabs button[aria-pressed="true"]::after { transform: scaleX(1); }
+.tl-tabs.segment-on button::after { content: none; }
 .timebook .tl-tabs button:is(:hover,[aria-pressed="true"]) { color: var(--tone, var(--etch)); }
 .timebook .tl-tabs button[aria-pressed="true"] { font-weight: bold; }
 .timebook :is(.tl-tabs,.tl-pins) i { flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--tone); }
@@ -229,7 +237,6 @@
 .timebook .tl-source { font-size: clamp(13px, 1.32cqw, 19px); margin-left: 1.5em; color: var(--muted); }
 .timebook .tl-node:is(:hover,:focus-visible), .timebook .tl-node:hover .tl-source { color: var(--tone); }
 .timebook :target > .tl-node::before, .tl-node:is(:hover,:focus-visible)::before { background: color-mix(in srgb, var(--tone) 6%, transparent); }
-.tl-node:hover .tl-wire i { transform: scale(1.18); }
 .timebook .tl-end { padding-block: clamp(30px, 4cqw, 60px); }
 .tl-end a { min-height: 42px; }
 .tl-end a:last-child .home-icon { transform: rotate(-90deg); }
@@ -290,6 +297,12 @@
   .timebook .tl-routes button { font-size: 13px; padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tl-node, .tl-wire i, .tl-tabs button::after, .tl-routes button, .tl-sketch use { transition: transform .2s, color .18s, opacity .24s, background-color .18s; }
-  .tl-gauge { transition: transform .5s ease-out; }
+  .tl-node, .tl-wire i, .tl-tabs button, .tl-routes button, .tl-sketch use { transition: transform .2s, color .18s, opacity .24s, border-color .18s; }
+  .tl-gauge { transition: transform .32s cubic-bezier(.2,.75,.23,1); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .tl-node:hover .tl-wire i { transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-gauge, .tl-sketch use, .tl-wire i { transition: none; }
 }

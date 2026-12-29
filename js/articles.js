@@ -18,7 +18,9 @@ export default function init(page) {
     }
     if (combined) combined.hidden = filter !== combined;
     for (const { link, categories, initiallyHidden } of entries) {
-      link.hidden = filter === combined ? initiallyHidden : !!selected && !categories.includes(selected);
+      const hidden = filter === combined ? initiallyHidden : !!selected && !categories.includes(selected);
+      link.classList.toggle('filter-arrival', link.hidden && !hidden);
+      link.hidden = hidden;
     }
     for (const group of groups) {
       group.hidden = !group.querySelector('.article-entry:not([hidden])');

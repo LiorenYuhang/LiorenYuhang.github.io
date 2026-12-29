@@ -78,8 +78,10 @@
   text-shadow: 0 0 4px #002250, 0 1px 6px #06295c;
   opacity: 0;
 }
-#home-star:is(.lit, :hover, :focus-visible) span { opacity: 1; transform: translate(-50%, 0); }
-#home-star:is(.lit, :hover, :focus-visible) svg { transform: scale(1.26); }
+#home-star:is(.lit, :focus-visible) span { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) and (pointer: fine) {
+  #home-star:hover span { opacity: 1; transform: translate(-50%, 0); }
+}
 
 /* Topics and the latest posts. */
 .home-body { padding: 0 var(--pad) 30px; }
@@ -135,17 +137,22 @@
   top: 50%;
   margin-top: -19.5%;
   width: 39%;
+  aspect-ratio: 1;
   height: auto;
   z-index: -1;
   color: var(--draft);
   pointer-events: none;
 }
-.home-drafting { opacity: .48; }
+.home-drafting { display: block; width: 100%; opacity: .48; }
+.home-figure { position: absolute; inset: 9.23077% 0; width: 100%; height: auto; overflow: visible; }
+.home-ink { opacity: 0; }
+.home-figure.drawing .home-ink { opacity: 1; }
+.home-figure.drawing [data-code] { opacity: .13; }
 [data-theme="dark"] .home-sketch { color: var(--draft); filter: none; mix-blend-mode: screen; }
-[data-theme="dark"] .home-sketch use { filter: invert(1) hue-rotate(180deg); }
-[data-theme="dark"] .home-sketch use[href$="active-stabilization"] { color: #28567b; }
-[data-theme="dark"] .home-sketch use[href$="robotics-systems"] { color: #185951; }
-[data-theme="dark"] .home-sketch use[href$="web-ai"] { color: #8a4920; }
+[data-theme="dark"] .home-figure { filter: invert(1) hue-rotate(180deg); }
+[data-theme="dark"] [data-topic="active-stabilization"] .home-figure { color: #10416a; }
+[data-theme="dark"] [data-topic="robotics-systems"] .home-figure { color: #185951; }
+[data-theme="dark"] [data-topic="web-ai"] .home-figure { color: #8a4920; }
 .home-chapter .home-icon { position: absolute; left: calc(var(--inset) + 4.9em); top: calc(1.2 * var(--inset) - .28em); color: var(--draft); font-size: var(--meta-size); width: 1.4em; height: 1.45em; }
 .home-chapters .home-chapter:is(:hover, :focus-visible) { border-color: color-mix(in srgb, var(--draft) 56%, var(--paper)); color: var(--draft); }
 .home-heading { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 10px; }
@@ -276,15 +283,49 @@
   .home-heading h2 { gap: 6px; font-size: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #home-star span { transition: opacity .85s, transform .8s; }
-  #home-star svg { transition: transform .5s; }
-  #home-star:is(:hover, :focus-visible) span { transition: none; }
-  .home-chapter, .home-row .home-icon, .home-sketch, .home-chapter .home-icon { transition: transform .25s, color .18s, border-color .22s; }
-  .home-drafting { transform-origin: center; transition: transform .5s; }
-  .home-chapter:hover .home-drafting { transform: rotate(24deg); }
-  .home-row:hover .home-icon { transform: translateX(3px); }
-  .home-chapter:hover .home-sketch { transform: translateY(-3px); }
-  .home-chapter:hover .home-icon { transform: translateX(4px); }
+  #home-star span { transition: opacity .46s, transform .44s; }
+  #home-star svg { transition: transform .2s; }
+  #home-star.hint svg { animation: star-hint 950ms ease-in-out; }
+  #home-star:focus-visible span { transition-duration: .12s; }
+  #home-star:focus-visible svg { transform: scale(1.16); }
+  .home-sky:has(+ #stargazer[open]) #home-star::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, white, #d8f4ff8c 27%, #8ddcff00 70%);
+    animation: star-light 470ms ease-out both;
+  }
+  @keyframes star-hint {
+    48% { filter: drop-shadow(0 0 5px white) drop-shadow(0 0 10px #c5f4ff); }
+  }
+  @keyframes star-light {
+    from { transform: scale(.25); opacity: .9; }
+    to { transform: scale(3.2); opacity: 0; }
+  }
+  #stargazer[open] { animation: book-open .3s cubic-bezier(.2,.75,.25,1); }
+  #stargazer[open]::backdrop { animation: sky-dim .28s ease-out; }
+  #stargazer[open] .home-story { animation: book-open .29s .05s ease-out backwards; }
+  @keyframes book-open { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes sky-dim { from { opacity: 0; } }
+  .home-chapter, .home-row .home-icon, .home-chapter .home-icon {
+    transition: transform .18s, color .18s, border-color .18s;
+  }
+  .home-chapter:focus-visible .home-icon { transform: translateX(2px); }
+  .home-chapter:active { border-color: var(--draft); }
+  .home-figure [data-code], .home-ink { transition: opacity .13s; }
+  @media (hover: hover) and (pointer: fine) {
+    #home-star:hover span { transition-duration: .12s; }
+    #home-star:hover svg { transform: scale(1.16); }
+    .home-row:hover .home-icon { transform: translateX(3px); }
+    .home-chapter:hover .home-icon { transform: translateX(2px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-star span, #home-star svg, .home-chapter, .home-chapter .home-icon,
+  .home-figure [data-code], .home-ink { transition: none; }
 }
 
 /* Size the composition against the actual space beside the menu. */

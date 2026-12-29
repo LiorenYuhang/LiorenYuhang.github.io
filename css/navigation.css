@@ -35,7 +35,7 @@
   outline-offset: -3px;
 }
 .main .main-menu .menu-item-active::after { display: none; }
-.main .sidebar-menu a[aria-current] { font-weight: 600; }
+.main .sidebar-menu a:not(.profile-en) { font-weight: var(--label-weight, 400); }
 .main .sidebar-menu a .home-icon {
   width: 1.27em;
   height: 1.27em;
@@ -72,13 +72,6 @@
 .main .bottom-menu:lang(en) .menu-item { min-width: 0; }
 @media (hover: hover) {
   .main .sidebar-menu a:not([aria-current]):hover { color: var(--blue); }
-  .main .sidebar-menu a:not([aria-current]):hover::before {
-    content: "";
-    position: absolute;
-    inset: 3px var(--track) 3px var(--track);
-    border-radius: 0 8px 8px 0;
-    background: color-mix(in srgb, var(--blue) 6%, transparent);
-  }
 }
 /* The point and the light source share one center throughout the transition. */
 .nav-motion {
@@ -189,7 +182,51 @@
   .main .home-bar { gap: 3px; }
   .main .home-bar strong:lang(en) { font-size: 13px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .main .sidebar-menu .menu-item a :is(span, .home-icon) { transform: none; }
+  .segment-on::after, .main .filter-arrival { transition: none; }
+}
+
+/* Keep the native selected state if a group wraps or script is unavailable. */
+.segment-strip { position: relative; isolation: isolate; }
+.segment-on::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--segment-y);
+  z-index: -1;
+  pointer-events: none;
+  width: var(--segment-width);
+  height: var(--segment-height);
+  transform: translateX(var(--segment-x));
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 1px 4px #101d3817;
+}
+.main :is(.guide-switch,.tag-views).segment-on button[aria-pressed="true"] {
+  background: none;
+  box-shadow: none;
+  transition-property: color;
+}
+.main .pf-jumps.segment-on a::after { content: none; }
+.segment-on:is(.article-filters,.pf-jumps,.tl-tabs)::after {
+  top: auto;
+  bottom: -1px;
+  color: var(--segment-color,var(--blue));
+  border-radius: 0;
+  background: linear-gradient(transparent 35%,color-mix(in srgb,currentColor 6%,transparent));
+  box-shadow: inset 0 -2px currentColor;
+}
+.pf-jumps.segment-on::after { bottom: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .theme-switch svg { transition: transform .15s; }
-  .theme-switch:active svg { transform: scale(.88); }
+  .segment-on::after {
+    transition: transform .24s cubic-bezier(.22,.78,.23,1), width .24s cubic-bezier(.22,.78,.23,1), color .2s;
+  }
+  .main .filter-arrival { transition: opacity .2s, transform .21s cubic-bezier(.2,.75,.23,1); }
+  @starting-style {
+    .main .filter-arrival { opacity: .55; transform: translateY(4px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segment-on::after, .main .filter-arrival { transition: none; }
 }

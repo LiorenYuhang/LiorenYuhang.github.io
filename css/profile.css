@@ -146,9 +146,10 @@
 [data-theme="dark"] .pf-drawing { color: #21435a; filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 .pf-photo { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; aspect-ratio: .53; max-width: 100%; border-radius: 8px; overflow: hidden; background: var(--tint); }
 .pf-photo img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 9.6% 50%; }
-.pf-plate:has(.pf-photo:not([hidden])) .pf-drawing { visibility: hidden; }
+.pf-plate [aria-hidden="true"] { opacity: 0; visibility: hidden; }
 .pf-caption { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 38px; margin-top: 6px; font: 13px/1.45 var(--label); color: var(--muted); }
-.folio .pf-caption .pf-swap { color: var(--blue); padding: 7px 12px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); font: 13px/1.4 Arial, "Microsoft YaHei", sans-serif; }
+.folio .pf-caption .pf-swap { min-width: 5.8em; color: var(--blue); padding: 7px 12px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); font: 13px/1.4 Arial, "Microsoft YaHei", sans-serif; }
+.pf-swap[aria-busy] { cursor: progress; }
 .folio .pf-caption .pf-swap:hover { border-color: var(--blue); }
 
 .folio .pf-jumps {
@@ -222,10 +223,29 @@
 .pf-citation a { overflow-wrap: anywhere; min-width: 0; min-height: 30px; }
 .pf-citation summary { cursor: pointer; width: max-content; }
 .pf-citation details { min-width: 0; }
-.pf-citation details[open] { width: 100%; }
-.pf-citation pre { background: var(--tint); padding: 1.2em; border-radius: 6px; margin-top: .64em; }
+.pf-citation details[open] { display: contents; }
+.pf-citation pre {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  text-align: left;
+  scroll-margin-top: 125px;
+  background: var(--tint);
+  padding: 1.2em;
+  border-radius: 6px;
+  margin-top: .64em;
+}
 .pf-citation pre code { display: block; color: var(--ink); background: none; white-space: pre-wrap; overflow-wrap: anywhere; font: .97em/1.65 var(--label); padding: 0; user-select: all; }
-.folio .pf-copy { border: 1px solid var(--line); min-height: 34px; border-radius: 4px; margin-top: 7px; padding: .2em .8em; }
+.folio .pf-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  border: 1px solid var(--line);
+  min-height: 34px;
+  border-radius: 4px;
+  margin-top: 7px;
+  padding: .2em .8em;
+}
 .pf-patent p:last-child { display: flex; flex-wrap: wrap; column-gap: 1.2em; }
 .pf-patent p a { color: var(--blue); }
 .pf-award { grid-template-columns: 4.8em calc(var(--entry-start) - 4.8em) 1fr; }
@@ -320,7 +340,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .pf-jumps a::after { transition: transform .16s ease-out; }
   .pf-swap { transition: background-color .14s, border-color .14s; }
-  .pf-photo:not([hidden]) { animation: pf-in .32s ease-out; }
+  .pf-plate :is(.pf-photo,.pf-drawing) { transition: opacity .26s ease-out, visibility .26s; }
   .pf-jumps { scroll-behavior: smooth; }
-  @keyframes pf-in { from { opacity: 0; transform: translateY(5px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-plate :is(.pf-photo,.pf-drawing), .folio .pf-language::before { transition: none; }
 }

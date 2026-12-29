@@ -28,6 +28,7 @@
 }
 .article-filters small { margin-left: .5em; font: .86em/1.2 var(--mono); }
 .main .article-filters a[aria-current] { font-weight: 700; color: var(--blue); border-color: var(--blue); }
+.main .article-filters.segment-on a[aria-current] { border-color: transparent; }
 .article-legacy { margin: 1em 0 0; color: var(--muted); font-size: .9em; }
 .article-year h2 {
   display: flex;
@@ -65,7 +66,10 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .article-filters a { transition: color .17s; }
   .article-entry .home-icon { transition: transform .2s, color .2s; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .article-entry:hover .home-icon { transform: translateX(3px); }
 }
 

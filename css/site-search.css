@@ -140,6 +140,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .site-search .lookup { transition: border-color .16s, box-shadow .16s, background-color .16s; }
   .site-search .lookup-copy { transition: color .16s; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .site-search .lookup-entry svg { transition: transform .18s ease-out; }
   .site-search .lookup-entry:hover .home-icon { transform: translateX(2px); }
   .site-search .lookup-entry:hover .lookup-mini svg { transform: scale(1.065); }

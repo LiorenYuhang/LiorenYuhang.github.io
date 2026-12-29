@@ -393,14 +393,20 @@ export default function init(page) {
     }
   }
 
+  let viewChange;
+  reduced.addEventListener('change', () => viewChange?.cancel());
   function switchTo(asSky, selected = '') {
+    if (sky === asSky && group === selected) return;
+    const changingView = sky !== asSky;
+    const opacity = viewChange?.playState === 'running' ? getComputedStyle(field).opacity : .67;
+    viewChange?.cancel();
     show(asSky, selected);
     const url = new URL(location.href);
     if (sky) url.searchParams.delete('view');
     else url.searchParams.set('view', 'index');
     history.replaceState(history.state, '', url);
-    if (!reduced.matches) {
-      field.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+    if (!reduced.matches && changingView) {
+      viewChange = field.animate([{ opacity }, { opacity: 1 }], { duration: 225, easing: 'ease-out' });
     }
   }
   for (const btn of views.children) {

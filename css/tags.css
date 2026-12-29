@@ -167,7 +167,11 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.tag-filter button:is([aria-pressed="true"], :hover) { color: #fff; background: #93b4e329; }
+.tag-filter button:is([aria-pressed="true"], :hover) { color: #fff; }
+.tag-filter:not(.segment-on) button[aria-pressed="true"], .tag-filter.segment-on::after {
+  background: #93b4e329;
+  box-shadow: none;
+}
 .tag-filter i { border-radius: 50%; width: 7px; height: 7px; background: var(--star); box-shadow: 0 0 8px color-mix(in srgb, var(--star) 55%, transparent); }
 .is-sky .tag-field {
   position: relative;
@@ -342,7 +346,8 @@
   mask-composite: intersect;
 }
 [data-theme="light"] .is-sky .tag-filter button { color: #213f60; }
-[data-theme="light"] .tag-filter button:is([aria-pressed="true"], :hover) {
+[data-theme="light"] .tag-filter:not(.segment-on) button[aria-pressed="true"],
+[data-theme="light"] .tag-filter.segment-on::after {
   background: #ffffffbf;
   box-shadow: 0 1px 4px #2853801a, inset 0 0 0 1px #5386b626;
 }

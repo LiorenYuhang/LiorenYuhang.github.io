@@ -37,6 +37,13 @@
   });
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Don't replay earlier chapters when motion is re-enabled.
+  reduced.addEventListener('change', () => {
+    root.querySelectorAll('.annual-enter').forEach(scene => scene.classList.remove('annual-enter'));
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) root.querySelectorAll('video').forEach(video => video.pause());
+  });
   if (!('IntersectionObserver' in window)) return;
   // Normal flow stays visible without JS and on direct jumps to a chapter.
   const observer = new IntersectionObserver(entries => {

@@ -11,17 +11,19 @@ export default function init(page) {
   let bar, jumps, sections, current;
   const chinese = () => body.lang === 'zh-CN';
   const find = selector => body.querySelector(selector);
+  const photo = find('.pf-photo');
+  const swap = find('.pf-swap');
+  let requestedPhoto = false;
 
   function setPhoto(visible) {
-    const button = find('.pf-swap');
-    button.hidden = false;
-    find('.pf-photo').hidden = !visible;
-    button.setAttribute('aria-pressed', String(visible));
-    button.textContent = visible ? (chinese() ? '看线稿' : 'Drawing') : (chinese() ? '看实机' : 'Photo');
+    find('.pf-drawing').setAttribute('aria-hidden', String(visible));
+    photo.setAttribute('aria-hidden', String(!visible));
+    swap.setAttribute('aria-pressed', String(visible));
+    swap.textContent = visible ? (chinese() ? '看线稿' : 'Drawing') : (chinese() ? '看实机' : 'Photo');
   }
   function bindContents() {
-    setPhoto(!find('.pf-photo').hidden);
-    if (navigator.clipboard) body.querySelectorAll('.pf-copy').forEach(button => button.hidden = false);
+    setPhoto(swap.getAttribute('aria-pressed') === 'true');
+    body.querySelectorAll('.pf-copy').forEach(button => button.hidden = false);
     bar = find('.pf-jumps');
     jumps = [...bar.querySelectorAll('a')];
     sections = [...body.querySelectorAll('.pf-records > section')];
@@ -53,10 +55,17 @@ export default function init(page) {
     }
   }
 
+  const languageMotions = [];
+  function settleLanguage() {
+    for (const animation of languageMotions) animation.cancel();
+    languageMotions.length = 0;
+  }
+  reduce.addEventListener('change', settleLanguage);
   function translate(lang, motion) {
     const animate = motion && !reduce.matches && body.animate;
     const details = [...body.querySelectorAll('.pf-citation details')].map(el => el.open);
     const before = animate && [find('.pf-instrument'), bar].map(el => el.getBoundingClientRect().top);
+    settleLanguage();
     // Keep the selector, its focus, and the live illustration on screen.
     const instrument = find('.pf-instrument');
     for (const [selector, attr] of [['.pf-identity','data-title'], ['.pf-drawing','aria-label'], ['.pf-photo img','alt']]) {
@@ -85,11 +94,12 @@ export default function init(page) {
     const offsets = [instrument,bar].map((el,i) => before[i]-el.getBoundingClientRect().top);
     const timing = {duration:175, easing:'cubic-bezier(.2,.78,.22,1)'};
     const shift = y => ({transform:'translateY('+y+'px)'});
-    if (offsets[0]) instrument.animate([shift(offsets[0]),shift(0)],timing);
+    const move = (element, frames) => languageMotions.push(element.animate(frames, timing));
+    if (offsets[0]) move(instrument,[shift(offsets[0]),shift(0)]);
     for (const el of [bar,find('.pf-records')]) {
-      el.animate([{...shift(offsets[1]),opacity:.74},{...shift(0),opacity:1}],timing);
+      move(el,[{...shift(offsets[1]),opacity:.74},{...shift(0),opacity:1}]);
     }
-    find('.pf-bio').animate([{opacity:.56,transform:'translateX('+(chinese()?-4:4)+'px)'},{opacity:1,transform:'none'}],timing);
+    move(find('.pf-bio'),[{opacity:.56,transform:'translateX('+(chinese()?-4:4)+'px)'},{opacity:1,transform:'none'}]);
   }
   function sync() {
     if (!body.isConnected || page.inert) return;
@@ -113,22 +123,26 @@ export default function init(page) {
     translate(link.lang,true);
     page.dispatchEvent(new Event('section:activate'));
   });
-  body.addEventListener('click', async e => {
-    if (e.target.closest('.pf-swap')) setPhoto(find('.pf-photo').hidden);
-    const button = e.target.closest('.pf-copy');
-    if (!button) return;
-    const code = button.parentElement.querySelector('code');
-    const zh = chinese();
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = zh ? '已复制' : 'Copied';
-    } catch {
-      window.getSelection().selectAllChildren(code);
-      button.textContent = zh ? '已选中，请手动复制' : 'Selected. Copy manually';
+  swap.hidden = false;
+  swap.addEventListener('click', async () => {
+    requestedPhoto = !requestedPhoto;
+    const image = photo.querySelector('img');
+    if (requestedPhoto && (!image.complete || !image.naturalWidth)) {
+      // Keep the schematic visible during the first network request and decode.
+      image.loading = 'eager';
+      swap.setAttribute('aria-busy','true');
+      try {
+        await image.decode();
+      } catch {
+        requestedPhoto = false;
+        swap.title = chinese() ? '暂时无法载入实机图' : 'Photo unavailable';
+      }
     }
-    setTimeout(() => { button.textContent = zh ? '复制引用' : 'Copy citation'; },2300);
+    swap.removeAttribute('aria-busy');
+    setPhoto(requestedPhoto);
   });
   bindContents();
+  photo.hidden = false;
   sync();
   page.addEventListener('section:activate',sync);
   window.addEventListener('popstate',sync);
