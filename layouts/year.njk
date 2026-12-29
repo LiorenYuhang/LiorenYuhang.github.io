@@ -1,0 +1,106 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}{{ page.title | escape }} | {{ config.author | escape }}{% endblock %}
+{% block class %}index posts-expand annual{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% macro icon(name) %}
+  <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
+{% endmacro %}
+
+{% macro star() %}
+  <svg class="annual-star" aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C17.8 13.5 18.6 14 30 16C18.6 18 17.8 18.5 16 32C14.2 18.5 13.4 18 2 16C13.4 14 14.2 13.5 16 0Z"/></svg>
+{% endmacro %}
+
+{% block content %}
+  {% set review = page.review %}
+  <link rel="stylesheet" href="{{ url_for('/css/year.css') }}">
+  <header class="annual-cover" id="cover">
+    {% if review.cover %}
+      <img class="annual-sky" src="{{ url_for(review.cover) }}" alt="" fetchpriority="high">
+      <img class="annual-painting" src="{{ url_for(review.cover) }}" alt="{{ review.cover_alt | escape }}" fetchpriority="high">
+    {% endif %}
+    <a class="annual-back" href="{{ url_for('/year/') }}">{{ icon('next') }}历年回顾</a>
+    <div class="annual-intro">
+      <div class="annual-eyebrow">{{ star() }} Year in Review</div>
+      <h1><span class="annual-number">{{ review.year }}</span>{{ review.title | escape }}</h1>
+      {% if review.lead %}<p>{{ review.lead | escape }}</p>{% endif %}
+      {% if review.chapters.length or review.articles.length %}
+        <a class="annual-start" href="{{ '#scene-1' if review.chapters.length else '#journal' }}">{{ icon('next') }}往下读</a>
+      {% endif %}
+    </div>
+  </header>
+  {% if review.chapters.length %}
+    <nav class="annual-map" aria-label="年度章节">
+      {% for chapter in review.chapters %}
+        <a href="#scene-{{ loop.index }}" title="{{ chapter.heading | escape }}">{{ star() }}<span>{{ (chapter.label or chapter.heading) | escape }}</span></a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  {% for chapter in review.chapters %}
+    <section class="annual-scene{% if chapter.video %} annual-screening{% endif %}" id="scene-{{ loop.index }}" aria-labelledby="scene-title-{{ loop.index }}">
+      <div class="annual-copy">
+        <div class="annual-dateline">
+          <span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+          <time datetime="{{ chapter.date }}">{{ chapter.date.slice(5, 7) }} 月 {{ chapter.date.slice(8) }} 日</time>
+        </div>
+        <h2 id="scene-title-{{ loop.index }}">{{ chapter.heading | escape }}</h2>
+        <p>{{ chapter.text | escape }}</p>
+        <div class="annual-links">
+          {% for post in chapter.sources %}
+            <a href="{{ url_for(post.path) }}" title="{{ post.title | escape }}">{{ post.label | escape }}{{ icon('next') }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% if chapter.quote %}
+        <div class="annual-quote">
+          <span>{{ chapter.quote | escape }}</span>{{ star() }}
+        </div>
+      {% elif chapter.video or chapter.image %}
+        <figure>
+          {% if chapter.video %}
+            <video controls playsinline preload="none" poster="{{ url_for(chapter.poster) }}" src="{{ url_for(chapter.video) }}" aria-label="{{ chapter.alt | escape }}"{% if chapter.width and chapter.height %} width="{{ chapter.width }}" height="{{ chapter.height }}"{% endif %}></video>
+            <button class="annual-play" type="button" hidden>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 2.5v15L17 10Z"/></svg>
+              播放演示
+            </button>
+          {% else %}
+            <a class="annual-enlarge" href="{{ url_for(chapter.image) }}" title="放大查看">
+              <img src="{{ url_for(chapter.image) }}" alt="{{ chapter.alt | escape }}" loading="lazy" decoding="async"{% if chapter.width and chapter.height %} width="{{ chapter.width }}" height="{{ chapter.height }}"{% endif %}>
+            </a>
+          {% endif %}
+          {% if chapter.credit %}<figcaption>{{ chapter.credit | escape }}</figcaption>{% endif %}
+        </figure>
+      {% endif %}
+    </section>
+  {% endfor %}
+  {% if review.articles.length %}
+    <section id="journal" class="annual-journal" aria-labelledby="journal-heading">
+      <h2 id="journal-heading">这一年写下的文章<small>{{ review.articles.length }} 篇</small></h2>
+      <ol>
+        {% for post in review.articles %}
+          <li><a href="{{ url_for(post.path) }}">
+            <time datetime="{{ post.date }}">{{ post.date.slice(5, 7) }}.{{ post.date.slice(8) }}</time>
+            <span>{{ post.title | escape }}</span>{{ icon('go') }}
+          </a></li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+  {% if review.essay or review.film %}
+    <div class="annual-finale annual-links">
+      {% if review.essay %}<a href="{{ url_for(review.essay) }}">读年终总结{{ icon('next') }}</a>{% endif %}
+      {% if review.film %}<a href="{{ review.film | escape }}" target="_blank" rel="noopener">看年度视频{{ icon('go') }}</a>{% endif %}
+    </div>
+  {% endif %}
+  <nav class="annual-end" aria-label="回顾导航">
+    <a class="annual-back" href="{{ url_for('/year/') }}">{{ icon('next') }}历年回顾</a>
+    {{ star() }}
+    <a href="#cover">回到开头{{ icon('next') }}</a>
+  </nav>
+  <dialog id="annual-viewer" aria-label="图片预览">
+    <button type="button" class="home-close" aria-label="关闭预览">{{ icon('close') }}</button>
+    <img alt="">
+  </dialog>
+  <script defer src="{{ url_for('/js/year.js') }}"></script>
+{% endblock %}

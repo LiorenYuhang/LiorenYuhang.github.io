@@ -1,0 +1,61 @@
+year: 2026
+status: published
+title: 从一篇博客开始
+lead: |-
+  六月，我搭起了这个网站。
+  实验台上的故障、QQ 里的一条鱼，
+  还有读博的第一年，都记在了这里。
+cover: /images/avatar.png
+cover_alt: 《望星人》，一个人坐在篝火旁，看流星划过夜空
+essay: null
+film: null
+
+chapters:
+  - label: 建站
+    heading: 六月，网站上线了
+    text: 第一篇博客写的是怎么搭起这个网站。六天后，我又写了一篇，讲怎么让一根电缸动起来。
+    quote: Hello World!
+    posts:
+      - 从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程
+      - 因时微型伺服电缸-ROS2控制-从UART到Modbus总线
+    links: [第一篇博客, 电缸控制]
+
+  - label: 助手
+    heading: 给网站装了个 AI 助手
+    text: “这篇文章讲了什么？”助手得先知道你在看哪一篇。好不容易找对了文章，有一回，它又把致谢当成了摘要。
+    posts:
+      - 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘
+    links: [读开发复盘]
+
+  - label: 停机
+    heading: 串口还在收发，机器人怎么停了？
+    text: 把三个进程的日志排在同一条时间轴上，我才看清停机前发生了什么。串口还在忙，主进程的发送记录里却空了一秒多。
+    posts:
+      - ros2-runtime-reliability-diagnostics
+    links: [追查那一秒]
+
+  - label: 麻将
+    heading: 实验台上，立着一块麻将
+    text: 我把麻将立在动平台上，用手慢慢倾斜底座。麻将没倒。至于上盘的姿态到底偏了多少，还得回去看传感器的记录。
+    posts:
+      - 6-pus-stewart-4-attitude-stabilization
+    poster: ./attitude.jpg
+    links: [读姿态稳定实验]
+
+  - label: 鱼生
+    heading: 给一条鱼安了家
+    text: 出差回来，我在 QQ 里养了条鱼。不用换水，倒是得给她挑声音、搬记忆，再腾出一台电脑。至于头像，大肥鱼自己提了要求，瘫在沙发上，越懒越好。
+    posts:
+      - 我想给她完整的鱼生
+    image: /images/yusheng/04-yusheng-avatar-final.webp
+    width: 1254
+    height: 1254
+    alt: 大肥鱼最后选定的头像，戴着耳机，穿着蓝鲸睡衣，躺在一堆零食和靠垫中间
+    links: [去读她的“鱼生”]
+
+  - label: 论文
+    heading: 和 AI 看着同一块屏幕查论文
+    text: 以前跟 AI 说“你看这里”，我还得截张图。十二月，在 Mac 上试了试 Skydive，我一边看检索结果，一边就能开口改筛选条件。
+    posts:
+      - skydive-mac-research-workflow
+    links: [读 Skydive 初体验]

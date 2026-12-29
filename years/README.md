@@ -1,0 +1,37 @@
+# 年度回顾维护
+
+在网站根目录执行，Windows 与 macOS 使用相同命令。
+
+Windows 可用 `Set-Location E:\CODE\web`，Mac 可用 `cd ~/Code/web`（以实际克隆位置为准）。先用 `git status -sb` 检查本地改动，确认可快进后用 `git pull --ff-only origin main` 同步主分支。首次安装或锁文件变动时，在本机用 Node.js 20 或更高版本运行 `npm ci`。网站仓库不负责同步尚未公开的草稿。
+
+```sh
+npm run year:new -- 2027
+npm run year:preview -- 2027
+```
+
+第一条创建 `years/2027.yml`，已有同名文件时退出。第二条在系统临时目录构建站点，仅在本机 `http://127.0.0.1:4116/year/2027/` 预览。按 Ctrl+C 结束，改完配置后重新启动。端口占用时可设置环境变量 `PORT`。预览包含已公开年份和指定的一个草稿，不启动云端 API。查看已有年份直接运行 `npm run year:preview -- 2026`。
+
+## 编辑
+
+参照 [2026.yml](2026.yml) 填写短标题、开场和章节。年份单独填写，封面默认沿用《望星人》。`chapters` 可按阅读顺序增减，每幕只放一种主素材。
+
+```yaml
+chapters:
+  - label: 麻将
+    heading: 实验台上，立着一块麻将
+    text: 我把麻将立在动平台上，用手慢慢倾斜底座。
+    posts: [6-pus-stewart-4-attitude-stabilization]
+    links: [读姿态稳定实验]
+    poster: ./attitude.jpg
+```
+
+- `posts` 写当年公开文章在 `source/_posts/` 下的文件名，省略 `.md`。链接按 Hexo 实际地址生成，日期取第一篇的发表日。`links` 是对应的短链接文字，省略则用原题。`label` 用两三个字方便手机跳转。
+- 默认取 `source/_data/topics.yml` 的专题主图或演示。可用 `image` 或 `video` 指定替换素材，并提供 `alt`、原始 `width` 和 `height`。视频需配静态 `poster`，点击才加载。图片出处用 `credit`，短引文用 `quote`。
+- `/images/…` 只引用站内已有公开素材。年度专用素材放在 `years/年份/`，以 `./文件名` 引用。只有当该年生成时才会输出引用的文件。未公开的年终文章和视频请留在仓库外。
+- 年终文章公开后，`essay` 填文章文件名（省略 `.md`），可跨年。年度视频公开后，`film` 填 HTTPS 观看链接。各项为 `null` 时隐藏，两项均空则不留空位。
+
+## 发布开关
+
+默认 `status: draft`。确认内容可公开后改为 `status: published`，运行 `npm run build` 生成本地静态文件。没有公开年份时不生成 `/year/` 和页脚入口。按年份倒序生成索引。构建命令本身不发布网站。
+
+时间线由 `tools/public-posts.js` 按站点时区筛选公开文章并按路径去重。新增文章到达发表时间后，下次构建自动计入，无需手填篇数。

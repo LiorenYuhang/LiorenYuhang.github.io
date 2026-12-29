@@ -225,6 +225,13 @@ npx hexo clean    # 清理 public/
 
 ---
 
+### 4.5 年度回顾与跨设备协作
+
+- 公共页脚由 `_config.next.yml` 注入 `layouts/footer.njk`。年份、文章索引和模板分别见 `years/`、`tools/public-posts.js`、`layouts/year*.njk`。生成入口是 `scripts/year.js`，不手工拼文章地址。
+- 维护前读 [年度回顾说明](years/README.md)。年度回顾、年终博客、年度视频分别控制公开时间。只引用已经公开的文章和素材。
+- Windows 与 macOS 都从 Git 根目录运行命令。换机后先检查分支、本地改动和远端差异，保留各自未提交内容。不要同步 `node_modules`、`db.json`、`public/`、密钥或本地工具配置。
+- Website Studio 是独立本地工具。管理界面、恢复副本、暂存素材、私人草稿和导出物均不进公开 Git。站点配置和已获准发布的源文件才随网站仓库同步。
+
 ## 5. 博客管理规范
 
 撰写、修改、审稿或发布博客时，先读 [博客写作规范](BLOG_WRITING_GUIDE.md)。按第 10 节主动检查本次稿件的标签，只向作者集中询问需要确认的新增项。

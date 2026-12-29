@@ -15,6 +15,7 @@ custom_file_path:
   head: source/_data/head.njk
   style: source/_data/styles.styl
   bodyEnd: source/_data/body-end.njk
+  footer: layouts/footer.njk
   comment: source/_data/discussion.njk
 
 favicon:
@@ -67,9 +68,9 @@ toc:
 # 页脚
 footer:
   since: 2026
-  powered:
-    enable: true
-  copyright: LiorenYuhang
+  powered: false
+  copyright: false
+  author_en: Yuhang Liu
 
 # 文章元信息
 post_meta:

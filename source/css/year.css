@@ -1,0 +1,414 @@
+/* The same ink, paper and type as the reading column. */
+.annual {
+  --edge: clamp(32px, 7cqw, 112px);
+  --accent: #99602d;
+  --starlight: #f7dba0;
+  --numerals: Georgia, "Times New Roman", serif;
+}
+[data-theme="dark"] .annual { --accent: #e5bc83; }
+.annual :is(h1,h2,p,figure,ol,li) { margin: 0; padding: 0; }
+.annual :is(h1,h2) {
+  color: inherit;
+  font: 600 clamp(26px, 3cqw, 43px)/1.45 var(--serif);
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+.annual p { text-align: left; text-wrap: pretty; }
+.annual ol { list-style: none; }
+.annual a { touch-action: manipulation; }
+.annual :is(.annual-back, .annual-start, .annual-open, .annual-links a, .annual-end a) {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 40px;
+  font-size: clamp(14px, 1.28cqw, 18px);
+  letter-spacing: .055em;
+}
+.annual-back .home-icon { transform: rotate(180deg); }
+.annual-star { width: 20px; height: 20px; flex: none; }
+.annual .annual-back, .annual-links a, .annual-end a { color: var(--blue); }
+.annual :is(.annual-back, .annual-start, .annual-links a, .annual-end a):hover {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+/* The index reads like the spines of successive volumes. */
+.annual-heading { padding: 2.4cqw var(--edge) 4cqw; }
+.annual-heading h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 2.2cqw;
+  font-size: clamp(32px, 4cqw, 58px);
+}
+.annual-heading small {
+  font: italic 400 clamp(17px, 2.1cqw, 30px)/1 var(--numerals);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.annual-shelf li + li { border-top: 1px solid var(--line); }
+.annual-volume {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 47cqw;
+  overflow: hidden;
+  background: var(--card);
+}
+.annual-volume img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 94%;
+  mask-image: linear-gradient(90deg, transparent, #0003 14%, black 48%);
+}
+.annual-volume > div { padding: 5cqw 49% 4.5cqw var(--edge); }
+.annual-number {
+  display: block;
+  font: 400 10.5cqw/.98 var(--numerals);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.045em;
+  margin-left: -.035em;
+}
+.annual-volume h2 { margin: 1.5cqw 0; }
+.annual-volume p { color: var(--muted); font-size: clamp(15px, 1.56cqw, 20px); line-height: 1.9; text-wrap: balance; }
+.annual-open { margin-top: 2.3cqw; color: var(--blue); }
+.annual-volume:focus-visible { outline-offset: -4px; }
+
+/* A full-height crop on the right keeps the fire and the figure together.
+   The sky at the top of the same painting continues behind the type. */
+.annual-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: clamp(580px, 66cqw, 86svh);
+  padding: 9cqw var(--edge) 7cqw;
+  color: #fff;
+  background: #07172f;
+}
+.annual-cover img {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.annual-sky { width: 100%; object-position: 50% 0; opacity: .24; }
+.annual-painting {
+  width: 62%;
+  object-position: 50% 93%;
+  mask-image: linear-gradient(90deg, transparent, #0003 14%, #000e 40%, black 60%);
+}
+.annual-cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #030e1e55, transparent 14%),
+    linear-gradient(100deg, #06142d35, #07172f73 37%, transparent 69%);
+}
+.annual-cover .annual-back { position: absolute; top: 3.5cqw; left: var(--edge); color: #e0ebf6; }
+.annual-cover a:hover { color: var(--starlight); }
+.annual-cover :focus-visible { outline-color: var(--starlight); }
+.annual-intro { width: 48%; }
+.annual-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 clamp(11px, 1.1cqw, 16px)/1.5 Arial, sans-serif;
+  color: var(--starlight);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.annual-eyebrow::before { content: ""; width: 3.8cqw; border-top: 1px solid; }
+.annual-eyebrow .annual-star { margin-left: -20px; width: 16px; }
+.annual-intro h1 { font-size: 4.1cqw; letter-spacing: .065em; }
+.annual-intro .annual-number { margin-block: 1.2cqw 1.6cqw; font-size: 17cqw; }
+.annual-intro p {
+  max-width: 23em;
+  margin-top: 2cqw;
+  font-size: clamp(16px, 1.64cqw, 24px);
+  line-height: 2;
+  letter-spacing: .035em;
+  color: #e2edf8;
+  white-space: pre-line;
+}
+.annual-start { margin-top: 4.4cqw; }
+.annual-start .home-icon {
+  transform: rotate(90deg);
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border: 1px solid #e0edf590;
+  border-radius: 50%;
+}
+.annual-map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-around;
+  padding: 3.7cqw var(--edge) 0;
+}
+.annual-map a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55em;
+  flex: 1 0 44px;
+  overflow-wrap: anywhere;
+  padding-block: 5px;
+  font-size: clamp(14px, 1.43cqw, 19px);
+  letter-spacing: .1em;
+  text-align: center;
+}
+.annual-map a::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.annual-map a:first-child::before { width: 50%; right: 0; }
+.annual-map a:last-child::before { width: 50%; left: 0; }
+.annual-map a:only-child::before { display: none; }
+.annual-map .annual-star { position: relative; width: 32px; color: var(--accent); background: var(--paper); }
+
+/* Alternate source images with the text. One spread for the portrait film. */
+.annual-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.16fr;
+  align-items: center;
+  gap: 7cqw;
+  padding: 7cqw var(--edge);
+  scroll-margin-top: 5vh;
+}
+.annual-scene:nth-of-type(even) { grid-template-columns: 1.16fr 1fr; }
+.annual-scene:nth-of-type(even) figure { grid-area: 1 / 1; }
+.annual-scene + .annual-scene:not(.annual-screening)::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--edge) auto;
+  border-top: 1px solid var(--line);
+}
+.annual-scene .annual-copy:only-child { grid-column: 1/-1; max-width: 38em; }
+.annual-dateline { display: flex; align-items: center; gap: 15px; margin-bottom: 1.8cqw; color: var(--accent); }
+.annual-dateline span { font: italic 400 clamp(28px, 3.3cqw, 46px)/1 var(--numerals); }
+.annual-dateline::before { content: ""; width: 32px; border-top: 1px solid; opacity: .6; order: 1; }
+.annual-dateline time { order: 2; font-size: clamp(13px, 1.25cqw, 17px); letter-spacing: .08em; }
+.annual-copy p {
+  margin-top: 1.7cqw;
+  font-size: clamp(16px, 1.6cqw, 22px);
+  line-height: 2;
+  color: var(--muted);
+}
+.annual-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 2em; margin-top: 2cqw; }
+.annual-links a { gap: .5em; }
+.annual-quote {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 24cqw;
+  font: italic 400 5.65cqw/1.2 var(--numerals);
+  color: var(--blue);
+  letter-spacing: -.045em;
+}
+.annual-quote::before, .annual-quote::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 98%;
+  height: 64%;
+  transform: rotate(-19deg);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--blue) 26%, transparent);
+  mask-image: linear-gradient(110deg, #000, #0002 46%, #000);
+}
+.annual-quote::after { height: 73%; transform: rotate(-11deg); opacity: .6; }
+.annual-quote .annual-star { position: absolute; top: 10%; right: 24%; color: var(--accent); width: 2.5cqw; height: 2.5cqw; }
+.annual-scene :is(figure, img, video, .annual-enlarge) { display: block; margin: 0 auto; max-width: 100%; }
+.annual-scene :is(img, video) { height: auto; border-radius: 6px; box-shadow: 0 8px 32px #09244514, 0 0 0 1px #839bb429; }
+.annual-enlarge { cursor: zoom-in; }
+.annual-scene figcaption {
+  position: static;
+  margin: 14px 0 0;
+  font-size: clamp(12px, 1.2cqw, 16px);
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
+}
+.annual-screening {
+  --blue: var(--starlight);
+  --accent: var(--starlight);
+  --muted: #d1deec;
+  background: radial-gradient(ellipse at 32% 48%, #224565, transparent 57%), #0d2239;
+  color: #f9f9f5;
+  padding-block: 5cqw;
+}
+.annual-scene video { max-height: min(68svh, 640px); width: auto; background: #071529; }
+.annual-screening figure { position: relative; }
+.annual-screening .annual-play:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 0 0 11%;
+  text-shadow: 0 2px 10px #0009;
+  font-size: 15px;
+  line-height: 18px;
+  color: #fff;
+  letter-spacing: .08em;
+  border-radius: 6px;
+  background: linear-gradient(transparent 70%, #06132cd6);
+}
+.annual-play svg { color: var(--starlight); }
+.annual-play:hover svg { transform: scale(1.2); }
+.annual-screening + .annual-scene::before { display: none; }
+#annual-viewer { overflow: hidden; background: none; max-width: 94vw; max-height: 90dvh; }
+#annual-viewer img { display: block; max-width: 94vw; max-height: 90dvh; cursor: zoom-out; }
+#annual-viewer .home-close { background: #0d2239d9; }
+
+/* A compact, linked publication timeline. */
+.annual-journal { padding: 6cqw var(--edge); background: var(--card); }
+.annual-journal h2 { display: flex; align-items: baseline; gap: 1em; margin-bottom: 2.5cqw; }
+.annual-journal small { color: var(--muted); font: 400 clamp(14px, 1.4cqw, 20px)/1.4 Arial, sans-serif; }
+.annual-journal li a {
+  display: grid;
+  grid-template-columns: 5.4em 1fr auto;
+  gap: 1.2em;
+  align-items: baseline;
+  padding: .75em 0;
+  font-size: clamp(15px, 1.52cqw, 21px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.annual-journal time { letter-spacing: .03em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.annual-journal li { position: relative; }
+.annual-journal li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 4.45em;
+  font-size: clamp(15px, 1.52cqw, 21px);
+  border-left: 1px solid #829bb55e;
+  pointer-events: none;
+}
+.annual-journal li:first-child::before { top: 1.55em; }
+.annual-journal li:last-child::before { height: 1.55em; }
+.annual-journal time::after {
+  content: "";
+  position: absolute;
+  top: 1.55em;
+  left: 4.45em;
+  width: 6px;
+  height: 6px;
+  transform: translate(-44%, -50%);
+  background: var(--muted);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.annual-journal a:is(:hover,:focus-visible) time::after { background: var(--accent); box-shadow: 0 0 0 4px var(--tint); }
+.annual-journal .home-icon { color: var(--muted); align-self: center; }
+.annual-finale { margin: 0; justify-content: center; padding: 4cqw; border-bottom: 1px solid var(--line); }
+.annual-end { display: flex; align-items: center; justify-content: space-between; padding: 2.4cqw var(--edge); }
+.annual-end .annual-star { color: var(--accent); }
+.annual-end a:last-child svg { transform: rotate(-90deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .annual-map .annual-star, .annual-links svg, .annual-volume img, .annual-open svg {
+    transition: transform .35s ease;
+  }
+  .annual-map a:is(:hover,:focus-visible) svg { transform: scale(1.34); }
+  .annual-links a:hover svg, .annual-volume:hover .annual-open svg { transform: translateX(5px); }
+  .annual-volume:hover img { transform: scale(1.025); }
+  .annual-enter > * { animation: annual-rise .65s cubic-bezier(.18,.74,.26,1) both; }
+  @keyframes annual-rise {
+    from { opacity: .32; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@container (max-width: 740px) {
+  .annual-cover { min-height: 510px; }
+  .annual-intro { width: 54%; }
+  .annual-intro p { font-size: 15px; }
+  .annual-map { padding-top: 28px; }
+  .annual-heading { padding-block: 18px 32px; }
+  .annual-heading h1 { margin-top: 18px; }
+  .annual-volume > div { padding-block: 45px; }
+  .annual-scene, .annual-scene:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 44px;
+    gap: 26px;
+    scroll-margin-top: 0;
+  }
+  .annual-scene.annual-screening, .annual-scene.annual-screening:nth-of-type(even) {
+    padding-block: 32px;
+    gap: 16px;
+  }
+  .annual-scene:nth-of-type(even) figure { grid-area: auto; }
+  .annual-scene figure { max-width: min(100%, 440px); }
+  .annual-quote { font-size: 10.8cqw; min-height: 43cqw; }
+  .annual-quote .annual-star { width: 5cqw; height: 5cqw; }
+  .annual-dateline { margin-bottom: 16px; }
+  .annual-copy p { margin-top: 14px; }
+  .annual-links { margin-top: 13px; }
+  .annual-finale { margin-top: 0; }
+  .annual-journal { padding-block: 38px; }
+  .annual-journal h2 { font-size: 24px; margin-bottom: 18px; }
+  .annual-journal li a { gap: .6em; grid-template-columns: 4.1em 1fr; }
+  .annual-journal li::before, .annual-journal time::after { left: 3.5em; }
+  .annual-journal .home-icon { display: none; }
+  .annual-end { padding-block: 18px; }
+}
+@container (max-width: 580px) {
+  .annual-volume { min-height: 116cqw; align-items: start; color: white; background: #081b36; }
+  .annual-volume img {
+    width: 100%;
+    object-position: 50% 86%;
+    mask-image: linear-gradient(164deg, #0001, #0006 43%, black 78%);
+  }
+  .annual-volume > div { padding: 9cqw var(--edge) 49cqw; }
+  .annual-volume .annual-number { font-size: 19cqw; }
+  .annual-volume h2 { margin: 3cqw 0; font-size: 7cqw; }
+  .annual-volume p { display: none; }
+  .annual-volume:hover, .annual-open { color: white; }
+  .annual-cover {
+    justify-content: flex-start;
+    min-height: clamp(580px, 156cqw, 82svh);
+    padding: 20cqw var(--edge) 65cqw;
+  }
+  .annual-cover .annual-back { top: 4cqw; }
+  .annual-sky { opacity: .45; }
+  .annual-painting {
+    width: 100%;
+    object-position: 50% 100%;
+    mask-image: linear-gradient(0deg, black 33%, #0009 55%, transparent 81%);
+  }
+  .annual-cover::after {
+    background: linear-gradient(174deg, #040e2026, #07183799 50%, #0718378f 58%, transparent 72%);
+  }
+  .annual-intro { width: 100%; }
+  .annual-eyebrow::before { width: 32px; }
+  .annual-intro .annual-number { font-size: 26cqw; margin-block: 2cqw 3cqw; }
+  .annual-intro h1 { font-size: 8cqw; }
+  .annual-intro p { max-width: 21em; margin-top: 4cqw; font-size: clamp(15px, 3.9cqw, 18px); line-height: 1.85; color: white; }
+  .annual-start { position: absolute; bottom: 4cqw; left: var(--edge); }
+  .annual-start .home-icon { width: 32px; height: 32px; padding: 7px; }
+  .annual-map { padding-inline: 4cqw; }
+  .annual-map a { font-size: 13px; }
+  .annual-screening video { max-height: min(53svh, 480px); }
+}

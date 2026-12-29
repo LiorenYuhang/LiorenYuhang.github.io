@@ -1,0 +1,34 @@
+{% extends '_layout.njk' %}
+{% import '_macro/sidebar.njk' as sidebar_template with context %}
+{% block title %}{{ page.title | escape }} | {{ config.author | escape }}{% endblock %}
+{% block class %}index posts-expand annual{% endblock %}
+{% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
+
+{% macro icon(name) %}
+  <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
+{% endmacro %}
+
+{% block content %}
+  <link rel="stylesheet" href="{{ url_for('/css/year.css') }}">
+  <header class="annual-heading">
+    <a class="annual-back" href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+    <h1>年度回顾<small>Year in Review</small></h1>
+  </header>
+  <ol class="annual-shelf">
+    {% for review in page.editions %}
+      <li>
+        <a href="{{ url_for(review.url) }}" class="annual-volume">
+          {% if review.cover %}
+            <img src="{{ url_for(review.cover) }}" alt=""{% if not loop.first %} loading="lazy"{% endif %}>
+          {% endif %}
+          <div>
+            <span class="annual-number">{{ review.year }}</span>
+            <h2>{{ review.title | escape }}</h2>
+            {% if review.lead %}<p>{{ review.lead | escape }}</p>{% endif %}
+            <span class="annual-open">翻开这一年 {{ icon('next') }}</span>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+{% endblock %}
