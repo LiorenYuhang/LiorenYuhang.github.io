@@ -5,9 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { publicPosts } = require('../tools/public-posts');
 const folder = path.join(hexo.base_dir, 'years');
-let available = false;
+let available = new Set();
 
-hexo.extend.helper.register('year_available', () => available);
+hexo.extend.helper.register('year_available', year => year ? available.has(year) : available.size > 0);
 hexo.extend.filter.register('before_generate', () => {
   for (const name of ['year', 'year-index']) {
     hexo.theme.setView(name + '.njk', fs.readFileSync(
@@ -86,8 +86,8 @@ hexo.extend.generator.register('year_reviews', function(locals) {
       editions.push(edition(data, catalog, files));
     }
   }
-  available = editions.length > 0;
-  if (!available) return [];
+  available = new Set(editions.map(edition=>edition.year));
+  if (!available.size) return [];
   return [
     {
       path: 'year/index.html', layout: 'year-index',

@@ -28,7 +28,7 @@ hexo.extend.filter.register('after_render:html', html => {
   const trail = html.includes('<nav class="page-trail"')
     ? take(/(<nav class="page-trail"[^>]*>[\s\S]*?<\/nav>)/) : '';
   // Discover the page stylesheet before displaying either column.
-  const style = /(<link rel="stylesheet" href="[^"]*\/css\/(?:home|articles|topic|tags|site-search|year|profile)\.css">)/;
+  const style = /(<link rel="stylesheet" href="[^"]*\/css\/(?:home|articles|topic|tags|site-search|year|timeline|profile)\.css">)/;
   if (style.test(html)) {
     const css = take(style);
     html = html.replace('</head>', () => css + '</head>');

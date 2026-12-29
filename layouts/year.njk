@@ -76,7 +76,12 @@
   {% endfor %}
   {% if review.articles.length %}
     <section id="journal" class="annual-journal" aria-labelledby="journal-heading">
-      <h2 id="journal-heading">这一年写下的文章<small>{{ review.articles.length }} 篇</small></h2>
+      <div class="annual-journal-head">
+        <h2 id="journal-heading">这一年写下的文章<small>{{ review.articles.length }} 篇</small></h2>
+        {% if timeline_available(review.year) %}
+          <a href="{{ url_for('/timeline/') }}?year={{ review.year }}#y{{ review.year }}">技术年轮 {{ icon('next') }}</a>
+        {% endif %}
+      </div>
       <ol>
         {% for post in review.articles %}
           <li><a href="{{ url_for(post.path) }}">

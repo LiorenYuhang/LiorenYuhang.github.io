@@ -11,7 +11,10 @@
 {% block content %}
   <link rel="stylesheet" href="{{ url_for('/css/year.css') }}">
   <header class="annual-heading">
-    <a class="annual-back" href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+    <div class="annual-journal-head">
+      <a class="annual-back" href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+      {% if timeline_available() %}<a href="{{ url_for('/timeline/') }}">技术年轮 {{ icon('next') }}</a>{% endif %}
+    </div>
     <h1>年度回顾<small>Year in Review</small></h1>
   </header>
   <ol class="annual-shelf">

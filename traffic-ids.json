@@ -10,6 +10,7 @@
   "$search",
   "$tag-list",
   "$tags",
+  "$timeline",
   "$topic:active-stabilization",
   "$topic:robotics-systems",
   "$topic:web-ai",

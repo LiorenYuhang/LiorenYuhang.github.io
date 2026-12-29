@@ -1,0 +1,59 @@
+# 键为公开文章的源文件名（省略 .md）。未配置的文章自动采用原题和原分类。
+# route 只编排两条精选阅读路径。pin 是置顶快捷入口文字，hidden: true 隐藏节点。
+posts:
+  从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程:
+    label: 用 Hexo 在 GitHub Pages 上搭起博客
+    route: web
+  因时微型伺服电缸-ROS2控制-从UART到Modbus总线:
+    label: 先让一根电缸动起来，再用 Modbus 控制多轴
+    route: robot
+  QQ邮箱Agently-Mail-AI-Agent数字身份证:
+    label: 让两个 AI 助手用 QQ 邮箱互发邮件
+  6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析:
+    label: 六根滑杆的行程，怎样限制平台的工作空间？
+    route: robot
+  从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘:
+    label: 让站内 AI 助手知道我正在读哪篇文章
+    route: web
+    pin: 站内问答
+  6-pus-stewart-2-simscape-pid-adrc:
+    label: 在 Simscape 里比较 PID 和 MIMO-LADRC 的控制表现
+    route: robot
+  6-pus-stewart-3-ros2-real-hardware:
+    label: 从仿真走到实机，用 ROS 2 驱动六轴平台
+    route: robot
+  ros-docker-cross-ubuntu-development:
+    label: 用 Docker 在一台电脑上跑三套 ROS 环境
+  新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流:
+    label: 用 Git 在 Windows 和 Mac 之间接着写博客
+    route: web
+  ros2-rmw-zenoh-0-13-0-benchmark:
+    label: 换一种通信中间件，ROS 2 的延迟会变多少？
+  ros2-runtime-reliability-diagnostics:
+    label: 串口还在收发，机器人为什么停了？
+    pin: 实机停机排查
+  6-pus-stewart-4-attitude-stabilization:
+    label: 基座在晃，怎样让动平台保持原来的姿态？
+    route: robot
+    pin: 姿态稳定
+  我想给她完整的鱼生:
+    label: 让 QQ 里的大肥鱼有自己的声音，也有记忆
+  6-pus-stewart-5-position-to-native-force-control:
+    label: 从位置伺服到力控，给六根电缸下发力指令
+    route: robot
+  skydive-mac-research-workflow:
+    label: 边看检索结果，边和 ChatGPT 一起筛论文
+
+# 作者选定的公开代码提交，event_date 为北京时间提交日。同日按提交先后列出。
+milestones:
+  - label: 给网站加上留言板，开放文章评论
+    event_date: '2026-12-27'
+    commit: 79cd386f90743b8f69ab532508e1182fbf1a9a2c
+    direction: dev
+    route: web
+  - label: 把博客标签画成一张可以探索的星图
+    event_date: '2026-12-27'
+    commit: 875dae3e2d1ec3f43f64c7f041640db83566a639
+    direction: dev
+    route: web
+    pin: 标签星图

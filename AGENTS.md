@@ -225,10 +225,11 @@ npx hexo clean    # 清理 public/
 
 ---
 
-### 4.5 年度回顾与跨设备协作
+### 4.5 年度回顾、技术年轮与跨设备协作
 
 - 公共页脚由 `_config.next.yml` 注入 `layouts/footer.njk`。年份、文章索引和模板分别见 `years/`、`tools/public-posts.js`、`layouts/year*.njk`。生成入口是 `scripts/year.js`，不手工拼文章地址。
-- 维护前读 [年度回顾说明](years/README.md)。年度回顾、年终博客、年度视频分别控制公开时间。只引用已经公开的文章和素材。
+- 维护前读 [年度回顾与技术年轮说明](years/README.md)。年度回顾、年终博客、年度视频分别控制公开时间。只引用已经公开的文章和素材。
+- `/timeline/` 复用同一份公开文章索引，发布新文章后自动按发表日归档。短标题、阅读路径、精选和隐藏在 `source/_data/timeline.yml` 维护。无原文的里程碑只收录作者选定的公开提交，单独填写提交日。生成逻辑见 `scripts/timeline.js` 和 `tools/timeline.js`，模板见 `layouts/timeline.njk`。
 - Windows 与 macOS 都从 Git 根目录运行命令。换机后先检查分支、本地改动和远端差异，保留各自未提交内容。不要同步 `node_modules`、`db.json`、`public/`、密钥或本地工具配置。
 - Website Studio 是独立本地工具。管理界面、恢复副本、暂存素材、私人草稿和导出物均不进公开 Git。站点配置和已获准发布的源文件才随网站仓库同步。
 
@@ -295,9 +296,8 @@ categories: [分类]
                                                     ↓
                                               GitHub（源码）
                                                     ↓
-                                          Cloudflare Pages（自动部署）
-                                          ├── 静态站点（public/）
-                                          └── Functions（functions/）
+                                          ├── Cloudflare Pages（静态站点与 Functions）
+                                          └── GitHub Actions → gh-pages → GitHub Pages（静态镜像）
 ```
 
 ### 6.2 部署方式
@@ -305,7 +305,9 @@ categories: [分类]
 | 方式 | 说明 | 状态 |
 |------|------|------|
 | Cloudflare Pages | 主站，自动从 main 分支部署 | **当前使用** |
-| GitHub Pages | 旧方式，通过 `hexo-deployer-git` 部署到 gh-pages | 历史保留 |
+| GitHub Pages | [deploy.yml](.github/workflows/deploy.yml) 在 `main` 更新后自动构建并将 `public/` 发布到 `gh-pages` 分支 | **当前镜像** |
+
+一次推送到 `main` 会触发两条独立的发布流程。无需手动执行 `hexo deploy`。主站构建和镜像工作流完成后，分别检查两个正式域名的页面和链接。
 
 ### 6.3 Cloudflare Pages 配置
 
@@ -339,7 +341,7 @@ categories: [分类]
 
 - 主站与 GitHub 镜像使用 `source/js/traffic.js`，仅主站 `functions/api/traffic.js` 接收计数。`TRAFFIC_DB` 对应独立的 `lyhhub-traffic`，只使用 `traffic-migrations/`。不要对 AI 数据库运行统计迁移。
 - `npm run build` 同步生成公开内容白名单 `traffic-ids.json`。增删文章、专题或年度回顾时，检查并一并提交白名单变化。用 `node --test tests/traffic.test.js` 验证本地采集与清理。
-- 站主查看、导出与保留期设置在私有 Website Studio 的 `analytics/`。公开仓库和构建产物不放后台、读接口、凭据或访问数据。统计口径变化时同步 `source/privacy/index.md`。在线自测先在两个域名分别打开 `/privacy/#analytics-off`。
+- 站主查看、导出与保留期设置在独立的私有统计后台。新增页面标识时同步后台 `analytics/report.js` 中的显示名称。公开仓库和构建产物不放后台、读接口、凭据或访问数据。统计口径变化时同步 `source/privacy/index.md`。在线自测先在两个域名分别打开 `/privacy/#analytics-off`。
 
 ## 7. AI 助手系统规范
 

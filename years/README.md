@@ -1,4 +1,4 @@
-# 年度回顾维护
+# 年度回顾与技术年轮维护
 
 在网站根目录执行，Windows 与 macOS 使用相同命令。
 
@@ -35,3 +35,30 @@ chapters:
 默认 `status: draft`。确认内容可公开后改为 `status: published`，运行 `npm run build` 生成本地静态文件。没有公开年份时不生成 `/year/` 和页脚入口。按年份倒序生成索引。构建命令本身不发布网站。
 
 时间线由 `tools/public-posts.js` 按站点时区筛选公开文章并按路径去重。新增文章到达发表时间后，下次构建自动计入，无需手填篇数。
+
+## 技术年轮
+
+`/timeline/` 与年度回顾共用公开文章索引，按发表时间从早到晚排列。新文章不需要配置，新的年份会自动出现。年度回顾发布后，两页自动互相链接。
+
+要编辑某个节点，在 [timeline.yml](../source/_data/timeline.yml) 的 `posts` 下按文章源文件名（省略 `.md`）配置。`label` 写一个具体动作或问题，`direction` 可指定 `research`（机器人研究）、`engineering`（机器人工程）、`dev`（开发实践）或 `ai`（AI 应用）。省略时优先匹配文章分类，无法匹配时归入开发实践。
+
+`route` 填 `robot` 或 `web`，将文章编入并联机器人或网站演进路径。`pin` 填短标题，置顶在“精选”菜单中，原节点仍按时间排列。`hidden: true` 只从年轮隐藏该节点。没有原文的节点须经作者选定，按 `milestones` 现有格式填写本站公开仓库的完整提交编号和实际提交日 `event_date`（北京时间，带引号）。不会从文章发表日推断实验时间。
+
+例如，编辑已有文章时可在 `posts` 下保留一份配置，按需填写以下字段。
+
+```yaml
+posts:
+  6-pus-stewart-4-attitude-stabilization:
+    label: 基座在晃，怎样让动平台保持原来的姿态？
+    direction: research
+    route: robot
+    pin: 姿态稳定
+```
+
+### 本地预览与发布
+
+Windows 和 macOS 都可以在网站根目录运行 `npm run year:preview -- 2026`，然后打开 [技术年轮](http://127.0.0.1:4116/timeline/)、[并联机器人](http://127.0.0.1:4116/timeline/?route=robot) 或 [网站演进](http://127.0.0.1:4116/timeline/?route=web)。修改配置后重新启动预览。用 `node --test tests/timeline.test.js` 检查跨年归档、去重和可见性。
+
+发布前运行 `npm run build`。年轮和年度回顾分别生成，年轮不要求先配置年度回顾。页脚只在有可见节点时显示年轮入口。两个域名共用统计标识 `$timeline`，自建统计不记录年份、方向或阅读路径参数。
+
+经授权推送 `main` 后，Cloudflare Pages 和 GitHub Actions 分别构建。检查 [主站年轮](https://lyhhub.pages.dev/timeline/) 与 [镜像年轮](https://liorenyuhang.github.io/timeline/)，从本年度的文章列表进入年轮，再返回同一域名的年度回顾。

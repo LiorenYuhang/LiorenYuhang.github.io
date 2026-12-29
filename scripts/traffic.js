@@ -12,6 +12,7 @@ let pages = {};
 // Only public IDs, never requests or counter values, go into the Functions bundle.
 hexo.extend.generator.register('traffic_catalog', function(locals) {
   pages = { ...routes };
+  pages['/timeline/'] = '$timeline';
   for (const p of publicPosts(locals, this.config.timezone)) {
     if (!p.id.startsWith('$')) pages[decodeURI(p.path)] = p.id;
   }
