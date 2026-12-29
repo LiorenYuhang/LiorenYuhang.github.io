@@ -4,6 +4,10 @@
 const fs = require('fs');
 const path = require('path');
 
+// The article header follows the exact same reading order as the topic page.
+let stewartGuide;
+hexo.extend.helper.register('stewart_guide', () => stewartGuide);
+
 // Register topic layout view before generation
 hexo.extend.filter.register('before_generate', () => {
   hexo.theme.setView('topic.njk', fs.readFileSync(
@@ -12,6 +16,7 @@ hexo.extend.filter.register('before_generate', () => {
 
 // Generator for curated topic pages
 hexo.extend.generator.register('curated_topics', function(locals) {
+  stewartGuide = null;
   const topicsData = locals.data && locals.data.topics;
   if (!topicsData) {
     console.warn('[topic-generator] No topics data found in source/_data/topics.yml');
@@ -35,6 +40,7 @@ hexo.extend.generator.register('curated_topics', function(locals) {
     const curatedPosts = [];
     const missingPosts = [];
     const seenPosts = new Set();
+    const cases = new Set();
 
     for (const entry of (topic.posts || [])) {
       // A bare identifier still works. Optional guide text and media stay with their post.
@@ -67,7 +73,23 @@ hexo.extend.generator.register('curated_topics', function(locals) {
       }
 
       seenPosts.add(postKey);
-      curatedPosts.push({ ...item, post });
+      if (item.feature) {
+        const key = item.feature.key;
+        if (!key || cases.has(key)) throw new Error(`[topic-generator] Invalid or repeated case in ${topicId}: ${key}`);
+        cases.add(key);
+      }
+
+      // Hexo has already rendered the headings. Never guess the slug from the title.
+      let fragment = '';
+      if (item.anchor) {
+        const headings = post.content.matchAll(/<h[1-6]\b[^>]*?\sid=["']([^"']+)["']/gi);
+        if (Array.from(headings).some(match => match[1] === item.anchor)) {
+          fragment = '#' + encodeURIComponent(item.anchor);
+        } else {
+          hexo.log.warn('[topic] %s 在 %s 中找不到章节 %s，已改为篇首。', topicId, post.path, item.anchor);
+        }
+      }
+      curatedPosts.push({ ...item, post, fragment });
     }
 
     if (missingPosts.length > 0) {
@@ -87,10 +109,12 @@ hexo.extend.generator.register('curated_topics', function(locals) {
         series: topic.series,
         features: curatedPosts.filter(item => item.feature),
         repositories: topic.repositories,
+        code_note: topic.code_note,
         curated_posts: curatedPosts
       }
     });
   }
 
+  stewartGuide = pages.find(page => page.data.series === 'Stewart')?.data;
   return pages;
 });

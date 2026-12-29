@@ -106,7 +106,8 @@ E:\CODE\web/
 │   ├── js/
 │   │   ├── ai-assistant.js     # AI 助手前端面板
 │   │   ├── ai-markdown.js      # 前端安全 Markdown 渲染器
-│   │   └── click-effect.js     # 点击波纹特效
+│   │   ├── site-search.js      # 公开文章的正文检索与章节直达
+│   │   └── topic.js            # 案例切换、分享链接与媒体控制
 │   ├── images/                 # 文章图片资源
 │   ├── about/index.md          # 关于页面
 │   ├── categories/index.md     # 分类页面
@@ -209,10 +210,10 @@ npx hexo clean    # 清理 public/
 | 桌面侧栏、手机底栏和日月切换 | 菜单顺序在 `_config.next.yml`。导航样式和交互分别在 `source/css/navigation.css`、`source/js/navigation.js`，站内切页由 `source/js/sections.js` 处理。 |
 | 首页与专题、文章列表、标签、双语履历 | `source/css/` 下的 `home.css`、`topic.css`、`articles.css`、`tags.css`、`profile.css` |
 | 搜索、留言与评论、回顾、技术年轮 | `source/css/` 下的 `site-search.css`、`discussion.css`、`year.css`、`timeline.css` |
-| AI 助手面板 | `source/_data/styles.styl` 统一两种主题的输入、焦点和气泡样式。`source/js/ai-assistant.js` 负责面板结构和对话。右上角的书签是启动入口。 |
+| AI 助手面板 | `source/_data/styles.styl` 统一两种主题的输入、焦点和气泡样式。`source/js/ai-assistant.js` 负责面板结构和对话。右上角的星光对话图标由 `scripts/site-shell.js` 生成，大小与配色见 `source/css/site-shell.css` 的 `button.book-mark-link`。保留 NexT 的自动书签配置，用于恢复阅读位置。 |
 
 **自定义 JS**：
-- `source/js/click-effect.js` — 点击波纹特效，纯装饰
+- `source/js/click-effect.js` 保留旧源码，全站已停用空白点击波纹。
 - `source/js/ai-assistant.js` — AI 助手前端面板，核心功能
 - `source/js/site-shell.js` — 文章目录、返回来源和搜索快捷键
 
@@ -223,10 +224,14 @@ npx hexo clean    # 清理 public/
 
 ### 4.4 页面修改注意事项
 
-- **关于页** (`/about/`、`/about/en/`) — 只在 `profile/public.yml` 维护公开履历。双语页面、BibTeX、知识库和四份本地简历共用数据。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
+- **关于页** (`/about/`、`/about/en/`) — 正式履历、BibTeX、知识库和四份本地简历共用 `profile/public.yml`。网页贡献说明、论文顺序、英文短释和演示链接在 `profile/web.yml` 维护。桌面“关于”旁和手机页眉的 EN 链接直达英文档案。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
 - **归档与分类**由 `scripts/articles.js` 和 `layouts/articles.njk` 生成。文章页标题在全角冒号后可分行，排版由 `scripts/site-shell.js` 和 `.title-clause` 处理，文章原始标题保持纯文本。
-- **标签星图与索引**共用 `layouts/tag-atlas.njk` 和 `source/_data/tag-topics.json`。调整分组前先读博客写作规范。
-- **首页**的封面与望星人引文在 `source/_data/home.yml`。`layouts/home.njk` 按 `source/_data/topics.yml` 的顺序给专题编号，按 `posts` 统计篇数，按发表时间列出最近五篇文章。专题 `id` 对应 `source/images/home/linework.svg` 中的同名图形。调整专题顺序时同步检查 `home.css` 中的配色和深色线稿。
+- **标签星图与索引**共用 `layouts/tag-atlas.njk` 和 `source/_data/tag-topics.json`。只有公开文章集合完全相同的重复大节点会弱化，标签、索引和原有地址全部保留。调整分组前先读博客写作规范。
+- **首页**的封面与望星人引文在 `source/_data/home.yml`。`layouts/home.njk` 按 `source/_data/topics.yml` 的顺序给专题编号，保留名称、编号、线稿和整卡链接。首页不写具体案例问题或文章数，最新文章按发表时间列出五篇。专题 `id` 对应 `source/images/home/linework.svg` 中的同名图形。调整专题顺序时同步检查 `home.css` 中的配色和深色线稿。
+- **专题与系列**在 [topics.yml](source/_data/topics.yml) 的 `posts` 中维护阅读顺序。`series: Stewart` 对应文章标题上方的系列导航。`anchor` 可选，填写已生成的正文标题 ID，省略 `#`。找不到时构建会告警，链接回到篇首。`code` 对应 `repositories[].id`，未锁定实验版本的仓库标为“当前实现”。
+- **案例分享**使用 `?case=` 加 `feature.key`，例如 `/start-here/active-stabilization/?case=force#guide-show`。首个案例为默认项，调序时保留原有键名。GIF 可配 `preview` 视频以支持暂停，原始素材链接保留。发布后检查直接打开、切换、刷新和返回。
+- **正文搜索**由 `_config.yml` 的 `search` 生成 `search.xml`，须包含文章正文和标题 ID。`source/js/site-search.js` 在首次输入时加载索引，显示安全的高亮片段。用 `/search/?q=P99` 核对章节落点，无可靠锚点时打开篇首。AI 助手的 BM25 检索独立维护。
+- **页面标题与分享**由 `scripts/site-shell.js` 统一处理。普通站内链接留在当前域名，文章“本文链接”和公开分享地址指向主站。专题的案例参数和文章章节可随分享保留。
 
 ---
 
@@ -462,7 +467,8 @@ Cloudflare Pages Function（functions/api/assistant.js）
 
 ### 7.10 前端规则
 
-- 前端默认应真实调用 `POST /api/assistant`
+- 主站由读者提交问题后调用 `POST /api/assistant`。GitHub 镜像只显示前往主站的链接，保留路径、选项与锚点，禁止向镜像提交问答。
+- 文章专属提问只在文章页出现。入口支持 Enter 和空格，Esc 关闭后焦点返回按钮。
 - Demo/mock 模式必须显式开启
 - 不要随意修改已稳定的 AI 助手 UI（面板、气泡、来源卡片、输入框）
 - 后端修改不应顺带改前端，反之亦然

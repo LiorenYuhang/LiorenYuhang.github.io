@@ -11,12 +11,38 @@
   <div class="home-bar">
     <img src="{{ url_for(theme.avatar.url) }}" width="32" height="32" alt="">
     <strong>{{ config.author | escape }}</strong>
+    <a class="profile-en" href="{{ url_for('/about/en/') }}" lang="en" hreflang="en" aria-label="English profile">EN</a>
     <button type="button" aria-haspopup="dialog" aria-controls="home-menu" aria-expanded="false">菜单 {{ icon('menu') }}</button>
   </div>
   <dialog id="home-menu" aria-label="站点导航">
     <button type="button" class="home-close" aria-label="关闭菜单">{{ icon('close') }}</button>
   </dialog>
   <!--site:mobile-end-->
+
+  {% if is_post() %}
+    {% set guide = stewart_guide() %}
+    {% for item in guide.curated_posts %}
+      {% if item.post.path == page.path %}
+        <!--site:series-->
+        <nav class="series-nav" aria-label="{{ guide.series }} 系列">
+          <span>{{ guide.series }}<span class="series-label"> 系列 ·</span> {{ loop.index }}/{{ loop.length }}</span>
+          <a href="{{ url_for('/start-here/' ~ guide.topic_id ~ '/') }}#guide-heading">系列目录</a>
+          {% if not loop.first %}
+            <a rel="prev" href="{{ url_for(guide.curated_posts[loop.index0 - 1].post.path) }}" title="{{ guide.curated_posts[loop.index0 - 1].post.title | escape }}">上一篇</a>
+          {% endif %}
+          {% if not loop.last %}
+            <a rel="next" href="{{ url_for(guide.curated_posts[loop.index].post.path) }}" title="{{ guide.curated_posts[loop.index].post.title | escape }}">下一篇</a>
+          {% endif %}
+          {% for repo in guide.repositories %}
+            {% if item.code and item.code == repo.id %}
+              <a href="{{ repo.url | escape }}" target="_blank" rel="noopener" title="{{ repo.title | escape }}（当前实现） {{ repo.summary | escape }}">代码仓库{{ icon('go') }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+        <!--site:series-end-->
+      {% endif %}
+    {% endfor %}
+  {% endif %}
 
   <button type="button" id="outline-toggle" aria-haspopup="dialog" aria-controls="reader-outline" hidden>目录</button>
   <dialog id="reader-outline" class="sidebar-toc-active" aria-labelledby="outline-title">
@@ -68,33 +94,11 @@
   <script>{{ navigation_script() | safe }}</script>
   <!--site:navigation-end-->
 <script src="{{ url_for('/js/site-shell.js') }}"></script>
-<script src="/js/click-effect.js"></script>
 <script src="/js/ai-markdown.js"></script>
 <script src="/js/ai-assistant.js"></script>
 <script>
-// 邮箱点击复制到剪贴板
-(function() {
-  // 归档页标语
-  (function() {
-    if (!window.location.pathname.includes('/archives')) return;
-    var header = document.querySelector('.collection-header');
-    if (header) header.textContent = '记录思考，对抗遗忘。';
-  })();
-
-  document.addEventListener('click', function(e) {
-    var emailLink = e.target.closest('.links-of-author-item a[href^="mailto:"], .email-copy-link[href^="mailto:"]');
-    if (!emailLink) return;
-    e.preventDefault();
-    var email = emailLink.getAttribute('href').replace('mailto:', '');
-    var item = emailLink.closest('.links-of-author-item') || emailLink.parentElement;
-    navigator.clipboard.writeText(email).then(function() {
-      var toast = document.createElement('span');
-      toast.className = 'email-copied-toast';
-      toast.textContent = emailLink.closest('.pf[lang="en"]') ? 'Copied' : '已复制';
-      item.style.position = 'relative';
-      item.appendChild(toast);
-      setTimeout(function() { toast.remove(); }, 1500);
-    });
-  });
-})();
+if (location.pathname.startsWith('/archives/')) {
+  const header = document.querySelector('.collection-header');
+  if (header) header.textContent = '记录思考，对抗遗忘。';
+}
 </script>

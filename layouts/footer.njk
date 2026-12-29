@@ -6,13 +6,13 @@
   </span>
   <span class="site-foot-links">
     <a href="{{ url_for('/privacy/') }}">
-      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6Z M9 11.5l2 2 4-4"/></svg>隐私说明
+      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5q0 6 8 10 8-4 8-10V6Z M9 11.5l2 2 4-4"/></svg><span lang="zh-CN">隐私说明</span><span lang="en">Privacy</span>
     </a>
     {% if year_available() %}<a href="{{ url_for('/year/') }}">
-      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h3"/></svg>年度回顾
+      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h3"/></svg><span lang="zh-CN">年度回顾</span><span lang="en">Year in review</span>
     </a>{% endif %}
     {% if timeline_available() %}<a href="{{ url_for('/timeline/') }}">
-      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 12l6.4-6.4"/></svg>技术年轮
+      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 12l6.4-6.4"/></svg><span lang="zh-CN">技术年轮</span><span lang="en">Timeline</span>
     </a>{% endif %}
   </span>
 </div>

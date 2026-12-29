@@ -7,6 +7,50 @@
   const menu = document.getElementById('home-menu');
   const search = nav.querySelector('a[href="/search/"]');
 
+  // NexT calls these optional CDN plugins during boot, before wiring the TOC.
+  // A blocked animation request must not disable scrolling or reading links.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.CONFIG && !window.mediumZoom) window.CONFIG.mediumzoom = false;
+    if (!window.anime) {
+      window.anime = ({ targets, scrollTop, complete }) => {
+        if (Number.isFinite(scrollTop)) targets.scrollTop = scrollTop;
+        complete?.();
+      };
+      window.anime.remove = () => {};
+    }
+  });
+
+  // Mail links stay native. Offer a selectable address when copying is denied.
+  let notice, dismiss;
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-copy-email]');
+    if (notice && !notice.contains(event.target)) {
+      clearTimeout(dismiss);
+      notice.replaceChildren();
+    }
+    if (!button) return;
+    const status = button.parentElement.querySelector('[data-copy-status]');
+    const email = button.dataset.copyEmail;
+    const en = document.documentElement.lang === 'en';
+    notice = status;
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = en ? 'Copied' : '已复制';
+      dismiss = setTimeout(() => status.replaceChildren(), 1800);
+    } catch {
+      const link = button.parentElement.querySelector('a[href^="mailto:"]');
+      let address = link;
+      status.textContent = en ? 'Select and copy the address manually.' : '请选择邮箱地址手动复制。';
+      if (!link?.textContent.includes(email)) {
+        address = document.createElement('span');
+        address.dataset.address = '';
+        address.textContent = email;
+        status.append(address);
+      }
+      window.getSelection()?.selectAllChildren(address);
+    }
+  });
+
   // The list may have been mounted by sections.js after the initial load.
   // Keep posts as real documents so their outline, media and scripts load normally.
   function readerPair(url) {
@@ -41,8 +85,12 @@
     wide.addEventListener('change', placeOutline);
     outlineToggle.addEventListener('click', () => outline.showModal());
     panels.addEventListener('click', event => {
-      if (event.target.closest('.nav-link') && outline.matches(':modal')) outline.close();
-    });
+      const link = event.target.closest('.nav-link');
+      if (!link || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      // Let native fragment navigation honour scroll-margin, even with the drawer open.
+      if (outline.matches(':modal')) outline.close();
+      event.stopPropagation();
+    }, true);
   } else {
     outline.remove();
     outlineToggle.remove();
@@ -77,21 +125,67 @@
     }
   }
 
+  const article = main.querySelector('.main-inner.post');
+  // A menu transition can change the title and canonical URL without a reload.
+  const publicURL = document.querySelector('meta[property="og:url"]');
+  const publicTitle = document.querySelector('meta[property="og:title"]');
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && publicTitle && publicURL) {
+    new MutationObserver(() => {
+      publicTitle.content = document.title;
+      publicURL.content = canonical.href;
+    }).observe(document.querySelector('title'), { childList: true });
+  }
+  const attribution = article?.querySelector('.post-copyright-link a');
+  function shareLink() {
+    if (!attribution) return;
+    const url = new URL(attribution.href);
+    url.hash = location.hash;
+    attribution.href = attribution.textContent = url.href;
+    if (publicURL) publicURL.content = url.href;
+  }
+  shareLink();
+  window.addEventListener('hashchange', shareLink);
+
   window.addEventListener('DOMContentLoaded', () => {
+    const from = window.navigation?.activation?.from?.url || document.referrer;
+    const fresh = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    if (article && location.hash) {
+      let target;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+      if (target && article.contains(target) && fresh) {
+        // Tables, math and late images above a heading can move it after the
+        // initial fragment jump. Never pull a reader back after they interact.
+        const signal = new AbortController();
+        const fragment = location.hash;
+        const align = () => {
+          if (!signal.signal.aborted && location.hash === fragment) {
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        };
+        for (const event of ['wheel','pointerdown','keydown','touchstart']) {
+          window.addEventListener(event, () => signal.abort(), { once: true, passive: true, signal: signal.signal });
+        }
+        align();
+        window.addEventListener('load', async () => {
+          await document.fonts.ready;
+          align();
+          signal.abort();
+        }, { once: true });
+      }
+    } else if (article && fresh && from && /^\/(start-here|search|about)\//.test(new URL(from).pathname)) {
+      window.anime?.remove(document.scrollingElement);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     // NexT starts a 200ms scroll on document load. Restore before the first
     // frame instead of scrolling underneath the transition. Cached history
     // restores its own position without firing DOMContentLoaded again.
-    if (!location.hash && readerPair(window.navigation?.activation?.from?.url || document.referrer)) {
+    if (!location.hash && readerPair(from)) {
       window.anime?.remove(document.scrollingElement);
       try {
         const top = localStorage.getItem('bookmark' + location.pathname);
         if (top !== null) window.scrollTo({ top: Number(top), behavior: 'instant' });
       } catch {}
-    }
-    const assistant = document.querySelector('.book-mark-link');
-    if (assistant) {
-      assistant.setAttribute('aria-label', 'AI 助手');
-      assistant.title = 'AI 助手';
     }
   });
 

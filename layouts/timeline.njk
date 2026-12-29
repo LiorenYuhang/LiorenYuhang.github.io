@@ -90,7 +90,7 @@
   </header>
   <div class="tl-strip">
     <div class="tl-filters" hidden>
-      <label class="tl-select">
+      <label class="tl-select"{% if book.years.length < 2 %} hidden{% endif %}>
         <select id="tl-year" aria-label="选择年份">
           <option value="">全部年份</option>
           {% for group in book.years %}<option value="{{ group.year }}">{{ group.year }} 年</option>{% endfor %}

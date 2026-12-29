@@ -44,6 +44,7 @@ export default function init(page) {
     const zh = chinese();
     document.documentElement.lang = body.lang;
     document.title = find('.pf-identity').dataset.title;
+    document.dispatchEvent(new Event('profile:language'));
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = new URL(nav.querySelector('[aria-current]').pathname, canonical.href);
     if (trail) {

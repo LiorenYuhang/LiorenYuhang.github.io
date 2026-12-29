@@ -40,7 +40,7 @@
       group.querySelector('.tl-heading span').textContent = counts(posts, commits);
       total += posts + commits;
     }
-    const label = [year.value && year.value + ' 年', selected?.textContent.trim() ||
+    const label = [years.length > 1 && year.value && year.value + ' 年', selected?.textContent.trim() ||
       (direction.value && direction.selectedOptions[0].textContent)].filter(Boolean).join(' · ');
     context.hidden = !label;
     context.querySelector('span').textContent = label;
@@ -95,7 +95,7 @@
   tabs.forEach(button => button.addEventListener('click', () => change('', button.dataset.dir)));
   context.querySelector('button').addEventListener('click', () => {
     reset();
-    year.focus({preventScroll:true});
+    (year.offsetWidth ? year : direction.offsetWidth ? direction : tabs[0]).focus({preventScroll:true});
   });
 
   if (pins) {

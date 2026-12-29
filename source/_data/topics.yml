@@ -1,6 +1,7 @@
-# 首页按这里的顺序编号并统计篇数。id 同时用于专题路径和 images/home/linework.svg 中的图形。
+# 首页按这里的顺序编号，展示专题名和线稿。id 同时用于专题路径和 images/home/linework.svg 中的图形。
 # 调整顺序时检查 source/css/home.css 的专题配色及两种主题下的线稿。
-# posts 按阅读顺序排列。仍可只写文件名（不带 .md），导读和展示素材均可选。
+# posts 按阅读顺序排列。可选 anchor 填生成的章节 id，不含 #，仅对本专题有效。
+# 首个 feature 是专题默认展示的案例。key 用于 ?case= 分享链接，调换顺序时保持不变。
 active-stabilization:
   id: active-stabilization
   title: 主动稳定与扰动抑制
@@ -20,12 +21,15 @@ active-stabilization:
       heading: Simscape 动力学仿真
       summary: 用推力驱动六条仿真支链，比较独立 PID 与集中式 MIMO-LADRC。
     - id: 6-pus-stewart-3-ros2-real-hardware
+      code: position
       heading: ROS 2 实机运动控制
       summary: 把目标位姿换算成六轴指令，接入双 IMU，在样机上逐轴测量运动范围。
     - id: 6-pus-stewart-4-attitude-stabilization
+      code: position
       heading: 基座扰动下的主动姿态稳定
       summary: 用基座姿态做前馈，分别加入 PID 和 LADRC 反馈，比较上盘姿态误差。
       feature:
+        key: attitude
         image: /images/12-stewart-4/11-pid-toy-demonstration.gif
         preview: /images/topics/active-stabilization/attitude-preview.mp4
         width: 360
@@ -36,9 +40,11 @@ active-stabilization:
         caption: 手动倾斜基座，上盘反向补偿，麻将仍保持直立。
         link: 阅读第四篇
     - id: 6-pus-stewart-5-position-to-native-force-control
+      code: force
       heading: 从位置伺服到原生力控
       summary: 比较三种驱动方式，用编码器反馈重建升降和六自由度组合轨迹。
       feature:
+        key: force
         video: /images/14-stewart-5/native-force-control-demo-original.mp4
         preview: /images/topics/active-stabilization/force-preview.mp4
         width: 720
@@ -48,15 +54,19 @@ active-stabilization:
         title: 原生轴向力控
         caption: 上位机按位置误差下发轴向力目标，六根电缸驱动上盘跟踪轨迹。
         link: 阅读第五篇
+  code_note: 当前实现 · Ubuntu 与 ROS 2 Jazzy。实机演示需 6-PUS 样机、六根电缸、双 IMU 和串口总线。未锁定实验时的代码版本。
   repositories:
-    - title: 位置伺服
-      summary: 用逆运动学计算六轴位置目标，支持双 IMU 姿态补偿。
+    - id: position
+      title: 位置伺服
+      summary: 用六轴位置指令验证工作空间，接入双 IMU 做姿态补偿。
       url: https://github.com/LiorenYuhang/6pus-bone-drill-position-control
-    - title: 受力反馈辅助位置控制
-      summary: 根据轴向受力变化修正位置目标，驱动器仍执行位置伺服。
+    - id: assisted
+      title: 受力反馈辅助位置控制
+      summary: 需电缸回传轴向力，用受力变化修正位置目标，驱动器保持位置模式。
       url: https://github.com/LiorenYuhang/6pus-bone-drill-force-assisted-position-control
-    - title: 原生轴向力控
-      summary: 上位机下发轴向力目标，电缸用内置传感器做力反馈。
+    - id: force
+      title: 原生轴向力控
+      summary: 用于升降和组合轨迹实验，需带测力传感器且支持 Mode 3 力指令的电缸。
       url: https://github.com/LiorenYuhang/6pus-bone-drill-force-control
 
 robotics-systems:
@@ -87,6 +97,7 @@ robotics-systems:
       heading: 从 UART 超时追到 ROS 2 回调调度
       summary: 对齐三个进程的日志，区分串口写入阻塞、反馈延迟和主进程的命令处理停顿。
       feature:
+        key: diagnostics
         image: /images/10-ros2-runtime-reliability/04-three-process-runtime.png
         width: 1520
         height: 1450
@@ -100,6 +111,7 @@ robotics-systems:
       heading: Fast DDS、Cyclone DDS 与 Zenoh 实测
       summary: 固定应用程序和 QoS，改变消息大小与发送节奏，比较往返延迟分布和多次运行的波动。
       feature:
+        key: p99
         image: /images/9-ros2-rmw-zenoh-0-13-0-benchmark/05-rtt-p99-back-to-back.png
         width: 1863
         height: 1176
@@ -110,6 +122,7 @@ robotics-systems:
         link: 查看通信实测
     - id: 6-pus-stewart-4-attitude-stabilization
       label: 运行保护
+      anchor: 3-失败案例与工程可靠性
       heading: 姿态补偿中的过流与输入过期
       summary: 对照电缸电流、IMU 回调时间和故障记录，区分驱动保护、测量中断与目标衔接失败。
     - id: 6-pus-stewart-5-position-to-native-force-control
@@ -137,6 +150,7 @@ web-ai:
       heading: 给 Hexo 接入基于 RAG 的 AI 助手
       summary: 将文章按章节切分，用 BM25 检索相关段落，按引用编号回查原文，修复旧缓存引起的追问失败。
       feature:
+        key: assistant
         tab: 站内问答
         image: /images/topics/web-ai/assistant-panel.png
         width: 760
@@ -154,6 +168,7 @@ web-ai:
       heading: 用 Skydive 和 ChatGPT 一起操作 Mac
       summary: 从检索论文、讨论控制方案到搭建仿真框架，记录语音协作的用法和需要人工复核的环节。
       feature:
+        key: research
         image: /images/15-skydive/03-screen-and-voice.png
         width: 1650
         height: 993
@@ -168,6 +183,7 @@ web-ai:
       heading: 给 Claude Code 和 Hermes 各开一个邮箱
       summary: 用 Agently Mail 实测收发邮件、摘要与跨 Agent 回复，记录单机切换账号的限制。
       feature:
+        key: mail
         image: /images/3-QQagent/agent-mail-com2.png
         width: 541
         height: 290

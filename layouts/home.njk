@@ -42,13 +42,12 @@
 
   <div class="home-body">
     <section id="start-here" aria-labelledby="home-start-title">
-      <h2 id="home-start-title">必看 <small>Start Here</small></h2>
+      <h2 id="home-start-title">专题 <small>Topics</small></h2>
       <div class="home-chapters">
         {% for key, topic in site.data.topics %}
-          <a class="home-chapter" href="{{ url_for('/start-here/' ~ topic.id ~ '/') }}">
+          <a class="home-chapter" data-topic="{{ topic.id | escape }}" href="{{ url_for('/start-here/' ~ topic.id ~ '/') }}">
             <span class="home-number" aria-hidden="true">{{ '0' if loop.index < 10 else '' }}{{ loop.index }}</span>
             <strong>{{ topic.title | escape }}</strong>
-            <small>{{ topic.posts | length }} 篇文章</small>
             {{ icon('next') }}
             <svg aria-hidden="true" class="home-sketch" viewBox="0 0 130 130">
               <g class="home-drafting" stroke="currentColor" fill="none" stroke-width=".75">

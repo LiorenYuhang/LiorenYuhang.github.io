@@ -38,7 +38,7 @@ hexo.extend.generator.register('tag_aliases', () => index.redirects.map(({ from,
   const target = escapeHTML(encodeURI(hexo.config.root + to));
   return {
     path: from + 'index.html',
-    data: '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>标签已更名</title>' +
+    data: '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>标签已更名 · ' + escapeHTML(hexo.config.author) + '</title>' +
       '<link rel="canonical" href="' + target + '"><meta http-equiv="refresh" content="0;url=' + target +
       '"><a href="' + target + '">查看标签文章</a></html>'
   };

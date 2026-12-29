@@ -24,6 +24,7 @@ favicon:
   medium: /images/LYH.png
 
 # 桌面侧栏和手机底栏共用这组菜单，图标由 source/js/navigation.js 映射。
+# /about/en/ 由 scripts/site-shell.js 和移动页眉单独提供，不占用底栏菜单项。
 menu:
   home: / || fa fa-home
   about: /about/ || fa fa-user
@@ -109,13 +110,14 @@ reading_progress:
   color: "#555"
   height: 3px
 
-# 书签同时用作 AI 助手入口。关闭后会移除 .book-mark-link。
+# 保留自动阅读位置。scripts/site-shell.js 将 .book-mark-link 渲染为星光对话按钮。
+# 助手图标和触控尺寸由 source/css/site-shell.css 管理。
 bookmark:
   enable: true
   color: "#222"
   save: auto
 
-# /search/ 复用本地全文索引，不再加载弹窗。
+# /search/ 使用 _config.yml 中的搜索索引。保持 NexT 自带的搜索弹窗关闭。
 local_search:
   enable: false
 

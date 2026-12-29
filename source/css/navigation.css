@@ -43,6 +43,33 @@
   transform: translateX(var(--shift, 0)) scale(var(--size, 1));
 }
 .main .sidebar-menu a span { transform: translateX(var(--shift, 0)); }
+.main .menu-item-about { position: relative; }
+.main .sidebar-menu .menu-item .profile-en, .main .home-bar .profile-en {
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font: 600 13px/1 Arial, sans-serif;
+  letter-spacing: .03em;
+  color: var(--blue);
+  min-width: 36px;
+  min-height: 36px;
+}
+.main .sidebar-menu .menu-item .profile-en {
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.main .home-bar .profile-en { display: flex; }
+.main .sidebar-menu .menu-item .profile-en:hover::before { display: none; }
+.main .sidebar-menu .menu-item .profile-en:hover, .main .home-bar .profile-en:hover { text-decoration: underline; text-underline-offset: .3em; }
+.main .bottom-menu .menu-item .profile-en { display: none; }
+.main .sidebar-menu:not(.bottom-menu) .menu-item-about > a:first-child { padding-right: 0; }
+.main .sidebar-menu:not(.bottom-menu) .menu-item-about > a:first-child span { margin-right: 34px; }
+.main .bottom-menu:lang(en) .menu-item a { font-size: clamp(10px, 2.9vw, 12px); letter-spacing: 0; }
+.main .bottom-menu:lang(en) .menu-item { min-width: 0; }
 @media (hover: hover) {
   .main .sidebar-menu a:not([aria-current]):hover { color: var(--blue); }
   .main .sidebar-menu a:not([aria-current]):hover::before {
@@ -151,9 +178,16 @@
   .main.with-outline #outline-toggle { bottom: calc(var(--dock-space) + 48px); }
   .back-to-top.back-to-top-on { bottom: calc(var(--dock-space) + 7px); }
 }
-@media (max-width: 360px) {
-  .main .home-bar { gap: 6px; }
-  .main .home-bar .theme-switch { margin-right: 46px; }
+@media (max-width: 480px) {
+  .main .home-bar { gap: 5px; }
+  .main .home-bar .theme-switch { margin-right: 42px; }
+  .main .home-bar [aria-controls="home-menu"] { font-size: 0; gap: 0; width: 34px; min-height: 38px; justify-content: center; }
+  .main .home-bar strong:lang(en) { font-size: 15px; letter-spacing: 0; white-space: nowrap; }
+  .main .home-bar .profile-en { min-width: 32px; }
+}
+@media (max-width: 350px) {
+  .main .home-bar { gap: 3px; }
+  .main .home-bar strong:lang(en) { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .theme-switch svg { transition: transform .15s; }

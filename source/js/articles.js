@@ -9,6 +9,9 @@ export default function init(page) {
 
   function select(filter) {
     const selected = filter.dataset.category;
+    document.title = (selected ? selected + ' · ' : '') + '文章 · 刘宇杭';
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(location.pathname, canonical.href);
     for (const tab of filters) {
       if (tab === filter) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');

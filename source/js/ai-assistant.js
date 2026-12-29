@@ -13,6 +13,8 @@
   var DEMO_MODE = config.environment === 'development' && config.demoMode === true;
   var API_URL = '/api/assistant';
   var CLOSE_ANIMATION_MS = 220;
+  var trigger = document.querySelector('button.book-mark-link');
+  function english() { return document.documentElement.lang === 'en'; }
 
   var conversation = [];
   var panelOpen = false;
@@ -243,9 +245,12 @@
   }
   function welcomeBlock() {
     var w = el('div', 'ai-welcome');
-    w.appendChild(el('p', null, '我可以帮助你查找和理解本站已经公开的内容。'));
+    w.appendChild(el('p', null, english() ? 'Ask about the research and articles on this site.' : '我可以帮助你查找和理解本站已经公开的内容。'));
     var row = el('div');
-    ['这个网站主要有哪些内容？', '最近发布了哪些文章？', '这篇文章的主要内容是什么？'].forEach(function (t) { row.appendChild(promptTag(t)); });
+    var questions = english() ? ['What topics does this site cover?', 'What are the latest posts?'] :
+      ['这个网站主要有哪些内容？', '最近发布了哪些文章？'];
+    if (document.querySelector('.main-inner.post')) questions.push('这篇文章的主要内容是什么？');
+    questions.forEach(function (t) { row.appendChild(promptTag(t)); });
     w.appendChild(row);
     return w;
   }
@@ -283,6 +288,7 @@
      Unified DOM visibility sync
      ================================================================ */
   function syncPanelVisibility() {
+    trigger.setAttribute('aria-expanded', String(panelOpen));
     if (panelOpen) {
       // Fix #1: clear any pending close timer to prevent race
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
@@ -326,25 +332,10 @@
     inputEl.focus();
   }
 
-  function closePanel() {
-    // Clear pending timer to prevent race
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  function closePanel(returnFocus = true) {
     panelOpen = false;
-    // Fix #2: do NOT write inline pointer-events:none — CSS handles desktop;
-    // mobile overlay interaction is controlled by removing mobile-visible class
-    panelEl.classList.remove('open');
-    panelEl.setAttribute('aria-hidden', 'true');
-    overlayEl.classList.remove('mobile-visible');
-    overlayEl.setAttribute('aria-hidden', 'true');
-    closeTimer = setTimeout(function () {
-      // Fix #1: re-check state before hiding
-      if (!panelOpen) {
-        panelEl.style.display = 'none';
-        overlayEl.style.display = 'none';
-      }
-      closeTimer = null;
-    }, CLOSE_ANIMATION_MS);
-    saveSession();
+    syncPanelVisibility();
+    if (returnFocus) trigger.focus({ preventScroll: true });
   }
 
   function togglePanel() { if (panelOpen) closePanel(); else openPanel(); }
@@ -356,7 +347,7 @@
     if (!panelOpen) return;
     var inPanel = panelEl.contains(e.target);
     var onBookmark = e.target.closest('.book-mark-link');
-    if (!inPanel && !onBookmark) closePanel();
+    if (!inPanel && !onBookmark) closePanel(false);
   }
 
   /* ================================================================
@@ -375,26 +366,53 @@
     clearBtn.addEventListener('click', clearSession);
   }
 
-  /* ================================================================
-     Bookmark blocking — two layers
-     ================================================================ */
-  function setupBookmarkBlockers() {
-    // Layer 1: pointerdown capture → toggle panel (fires first)
-    document.addEventListener('pointerdown', function (e) {
-      if (!e.target.closest('.book-mark-link')) return;
-      e.preventDefault();
-      e.stopPropagation();
-      togglePanel();
-    }, true);
-
-    // Layer 2: click capture → block NexT handler WITHOUT toggling again
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.book-mark-link')) return;
-      e.preventDefault();
-      e.stopPropagation();
+  // Keep NexT's automatic reading position, but give the button just one action.
+  function bindTrigger(toggle) {
+    trigger.addEventListener('click', function (e) {
       e.stopImmediatePropagation();
-      // Do NOT toggle — pointerdown already handled it
+      toggle();
     }, true);
+    function label() {
+      trigger.title = english() ? 'AI assistant' : 'AI 助手';
+      trigger.setAttribute('aria-label', trigger.title);
+      if (!panelEl) return;
+      panelEl.setAttribute('aria-label', trigger.title);
+      panelEl.querySelector('.ai-title').textContent = trigger.title;
+      panelEl.querySelector('.ai-subtitle').textContent = english() ? 'Based on published content' : '基于本站公开内容回答';
+      closeBtn.setAttribute('aria-label', english() ? 'Close' : '关闭');
+      clearBtn.textContent = english() ? 'Clear chat' : '清空对话';
+      inputEl.placeholder = english() ? 'Ask a question…' : '输入问题…';
+      inputEl.setAttribute('aria-label', inputEl.placeholder);
+      sendBtn.textContent = english() ? 'Send' : '发送';
+      stopBtn.textContent = english() ? 'Stop' : '停止';
+      if (!DEMO_MODE) statusBarEl.firstChild.textContent = english() ? 'Use responsibly' : '请合理使用本站 AI 助手';
+      if (!conversation.length && !loading) renderConversation();
+    }
+    document.addEventListener('profile:language', label);
+    document.addEventListener('section:activate', label, true);
+    label();
+  }
+
+  function mirrorGuide() {
+    const dialog = el('dialog', 'ai-guide');
+    const link = el('a');
+    const close = el('button', 'home-close', '×');
+    close.type = 'button';
+    dialog.append(link, close);
+    document.body.appendChild(dialog);
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus({ preventScroll: true });
+    });
+    bindTrigger(() => {
+      dialog.setAttribute('aria-label', trigger.title);
+      link.textContent = english() ? 'Ask on the main site' : '前往主站提问';
+      close.setAttribute('aria-label', english() ? 'Close' : '关闭');
+      link.href = 'https://lyhhub.pages.dev' + location.pathname + location.search + location.hash;
+      trigger.setAttribute('aria-expanded', 'true');
+      dialog.showModal();
+    });
   }
 
   /* ================================================================
@@ -510,10 +528,12 @@
      Init — single entry, guarded by window.__AI_ASSISTANT_INITIALIZED__
      ================================================================ */
   function init() {
+    if (!trigger) return;
+    if (location.hostname === 'liorenyuhang.github.io') return mirrorGuide();
     injectStyles();
     buildDOM();
     bindEvents();
-    setupBookmarkBlockers();
+    bindTrigger(togglePanel);
     document.addEventListener('pointerdown', handlePointerDown, true);
 
     loadSession();

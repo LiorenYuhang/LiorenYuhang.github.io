@@ -78,6 +78,7 @@
       </a>
     {% endfor %}
   </div>
+  <p class="lookup-status" role="status" hidden></p>
   <div class="lookup-matches" hidden>
     {% for item in page.articles %}
       <a class="lookup-entry" href="{{ url_for(item.post.path) }}" data-tags="{{ item.tags | escape }}" data-description="{{ item.post.description | default('') | escape }}">
@@ -88,7 +89,6 @@
       </a>
     {% endfor %}
   </div>
-  <p class="lookup-status" role="status" hidden></p>
   <script type="module">
     import init from "{{ url_for('/js/site-search.js') }}";
     init(document.querySelector('.main-inner.site-search'));

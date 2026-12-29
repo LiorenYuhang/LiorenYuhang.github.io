@@ -3,7 +3,8 @@
 {% set lang = page.profile_language %}
 {% set zh = lang == 'zh' %}
 {% set p = research_profile(lang) %}
-{% block title %}{{ p.name | escape }} · {{ '学术档案' if zh else 'Research profile' }}{% endblock %}
+{% macro profileTitle(p, zh) %}{% if zh %}关于 · {{ p.name | escape }}{% else %}{{ p.name | escape }} · Research profile{% endif %}{% endmacro %}
+{% block title %}{{ profileTitle(p, zh) }}{% endblock %}
 {% block class %}index posts-expand folio{% endblock %}
 {% block sidebar %}{{ sidebar_template.render(false) }}{% endblock %}
 {% macro icon(name) %}
@@ -25,15 +26,29 @@
   </p>
 {% endmacro %}
 {% macro contentFor(p, zh) %}
-  <header class="pf-identity" id="education" data-title="{{ p.name | escape }} · {{ '学术档案' if zh else 'Research profile' }}">
+  <header class="pf-identity" id="education" data-title="{{ profileTitle(p, zh) }}">
     <div class="pf-bio">
       <h1>{{ p.name | escape }}<span>{{ p.otherName | escape }}</span></h1>
       <p class="pf-school"><strong>{{ p.role | escape }}</strong><i></i><span>{{ p.school | escape }} <abbr title="{{ p.schoolEn | escape }}">ZSTU</abbr></span></p>
       <p class="pf-intro">{{ p.intro | escape }}</p>
       <address id="contact">
-        <span id="联系方式-Contact"><a class="email-copy-link" href="mailto:{{ p.email | escape }}" title="{{ '复制学校邮箱' if zh else 'Copy university email' }}">{{ icon('mail') }}{{ p.email | escape }}</a></span>
+        <span id="联系方式-Contact" class="pf-mail">
+          <a href="mailto:{{ p.email | escape }}">{{ icon('mail') }}{{ p.email | escape }}</a>
+          {% set copyLabel = '复制邮箱' if zh else 'Copy email address' %}
+          <button type="button" data-copy-email="{{ p.email | escape }}" aria-label="{{ copyLabel }}" title="{{ copyLabel }}">
+            <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <span data-copy-status role="status"></span>
+        </span>
         <a href="{{ p.github | escape }}">{{ icon('github') }}GitHub {{ icon('go') }}</a>
       </address>
+      {% if not zh %}
+        <nav class="pf-resources" aria-label="6-PUS platform stabilization">
+          <a href="{{ url_for(p.stewart.demo) }}">Hardware demo</a>
+          {% if p.stewart.readme %}<a href="{{ p.stewart.readme | escape }}" aria-label="Code for 6-PUS position control, English README">Code {{ icon('go') }}</a>{% endif %}
+          {% if p.stewart.notes %}<a href="{{ url_for(p.stewart.notes) }}" hreflang="zh-CN">Technical notes (Chinese)</a>{% endif %}
+        </nav>
+      {% endif %}
     </div>
     <div class="pf-instrument">
       <div class="pf-plate">
@@ -73,7 +88,7 @@
           {{ icon(r.icon) }}
           <h3>{{ r.title | escape }}</h3>
           <p>{{ r.text | escape }}</p>
-          <small>{{ r.keywords | escape }}</small>
+          {% if r.href %}<a class="pf-focus-link" href="{{ url_for(r.href) }}">{{ r.link | escape }}</a>{% endif %}
         </article>
       {% endfor %}
       </div>
@@ -97,19 +112,17 @@
       </a>
       {% for paper in p.papers %}
         <article class="pf-paper" id="{{ paper.key }}">
-          <time>{{ paper.year }}</time>
-          <div>
-            <h3>{% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
-            {{ authors(paper.authors) }}
-            <p class="pf-imprint"><em>{{ paper.venue | escape }}</em>{% if paper.citation %} · {{ paper.citation | escape }}{% endif %}</p>
-            <div class="pf-citation">
-              {% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }} {{ icon('go') }}</a>{% endif %}
-              <details>
-                <summary>BibTeX</summary>
-                <pre><code>{{ paper.bib | escape }}</code></pre>
-                <button hidden class="pf-copy" type="button">{{ '复制引用' if zh else 'Copy citation' }}</button>
-              </details>
-            </div>
+          <h3{% if paper.gloss %} lang="zh-CN"{% endif %}>{% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+          {% if paper.gloss %}<p class="pf-gloss"><span>English summary</span> {{ paper.gloss | escape }}</p>{% endif %}
+          {{ authors(paper.authors) }}
+          <p class="pf-imprint"><em>{{ paper.venue | escape }}</em>{% if paper.venue.indexOf(paper.year ~ ' ') != 0 %} · <time>{{ paper.year }}</time>{% endif %}{% if paper.citation %} · {{ paper.citation | escape }}{% endif %}</p>
+          <div class="pf-citation">
+            {% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }} {{ icon('go') }}</a>{% endif %}
+            <details>
+              <summary>BibTeX</summary>
+              <pre><code>{{ paper.bib | escape }}</code></pre>
+              <button hidden class="pf-copy" type="button">{{ '复制引用' if zh else 'Copy citation' }}</button>
+            </details>
           </div>
         </article>
       {% endfor %}
@@ -118,7 +131,8 @@
       {{ heading('patents','04','专利','Patents','专利-Patents', zh) }}
       {% for entry in p.patents %}
         <article class="pf-patent">
-          <h3>{{ entry.title | escape }}</h3>
+          <h3{% if entry.gloss %} lang="zh-CN"{% endif %}>{{ entry.title | escape }}</h3>
+          {% if entry.gloss %}<p class="pf-gloss"><span>English summary</span> {{ entry.gloss | escape }}</p>{% endif %}
           {{ authors(entry.authors) }}
           <p><a href="{{ entry.source | escape }}">{{ entry.number | escape }} {{ icon('go') }}</a><span>{{ entry.status | escape }}</span></p>
         </article>
