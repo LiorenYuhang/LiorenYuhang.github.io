@@ -224,8 +224,6 @@
       
         <tags>
             
-            <tag> Ubuntu </tag>
-            
             <tag> macOS </tag>
             
             <tag> Git </tag>
@@ -233,6 +231,8 @@
             <tag> GitHub </tag>
             
             <tag> Windows </tag>
+            
+            <tag> Ubuntu </tag>
             
             <tag> SSH </tag>
             
@@ -263,9 +263,11 @@
             
             <tag> ROS 2 </tag>
             
-            <tag> Docker </tag>
+            <tag> 机器人 </tag>
             
             <tag> Ubuntu </tag>
+            
+            <tag> Docker </tag>
             
             <tag> Jazzy </tag>
             
@@ -274,8 +276,6 @@
             <tag> ROS 1 </tag>
             
             <tag> Noetic </tag>
-            
-            <tag> 机器人 </tag>
             
         </tags>
       
@@ -530,9 +530,9 @@
       
         <tags>
             
-            <tag> Hexo </tag>
-            
             <tag> 教程 </tag>
+            
+            <tag> Hexo </tag>
             
             <tag> GitHub Pages </tag>
             

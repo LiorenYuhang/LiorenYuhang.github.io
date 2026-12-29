@@ -865,8 +865,8 @@ mjx-container[display="true"] + br {
 </div>
 
           <div class="post-tags">
-              <a href="/tags/Hexo/" rel="tag"># Hexo</a>
               <a href="/tags/%E6%95%99%E7%A8%8B/" rel="tag"># 教程</a>
+              <a href="/tags/Hexo/" rel="tag"># Hexo</a>
               <a href="/tags/GitHub-Pages/" rel="tag"># GitHub Pages</a>
           </div>
 
@@ -1010,7 +1010,7 @@ mjx-container[display="true"] + br {
     navigator.clipboard.writeText(email).then(function() {
       var toast = document.createElement('span');
       toast.className = 'email-copied-toast';
-      toast.textContent = '已复制';
+      toast.textContent = emailLink.closest('.pf[lang="en"]') ? 'Copied' : '已复制';
       item.style.position = 'relative';
       item.appendChild(toast);
       setTimeout(function() { toast.remove(); }, 1500);

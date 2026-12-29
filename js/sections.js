@@ -5,6 +5,7 @@ const assets = {
   '/archives/': 'articles',
   '/tags/': 'tags',
   '/guestbook/': 'discussion',
+  '/about/': 'profile',
   '/search/': 'site-search'
 };
 

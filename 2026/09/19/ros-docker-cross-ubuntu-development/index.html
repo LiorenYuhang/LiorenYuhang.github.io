@@ -1286,13 +1286,13 @@ mjx-container[display="true"] + br {
 
           <div class="post-tags">
               <a href="/tags/ROS-2/" rel="tag"># ROS 2</a>
-              <a href="/tags/Docker/" rel="tag"># Docker</a>
+              <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="tag"># 机器人</a>
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
+              <a href="/tags/Docker/" rel="tag"># Docker</a>
               <a href="/tags/Jazzy/" rel="tag"># Jazzy</a>
               <a href="/tags/Lyrical/" rel="tag"># Lyrical</a>
               <a href="/tags/ROS-1/" rel="tag"># ROS 1</a>
               <a href="/tags/Noetic/" rel="tag"># Noetic</a>
-              <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="tag"># 机器人</a>
           </div>
 
         
@@ -1438,7 +1438,7 @@ mjx-container[display="true"] + br {
     navigator.clipboard.writeText(email).then(function() {
       var toast = document.createElement('span');
       toast.className = 'email-copied-toast';
-      toast.textContent = '已复制';
+      toast.textContent = emailLink.closest('.pf[lang="en"]') ? 'Copied' : '已复制';
       item.style.position = 'relative';
       item.appendChild(toast);
       setTimeout(function() { toast.remove(); }, 1500);

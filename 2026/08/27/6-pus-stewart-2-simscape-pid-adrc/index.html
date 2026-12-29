@@ -1376,7 +1376,7 @@ T_{BP}^{cmd}(t) = T_{WB}^{-1}(t) \cdot T_{WP}^{des}
     navigator.clipboard.writeText(email).then(function() {
       var toast = document.createElement('span');
       toast.className = 'email-copied-toast';
-      toast.textContent = '已复制';
+      toast.textContent = emailLink.closest('.pf[lang="en"]') ? 'Copied' : '已复制';
       item.style.position = 'relative';
       item.appendChild(toast);
       setTimeout(function() { toast.remove(); }, 1500);
