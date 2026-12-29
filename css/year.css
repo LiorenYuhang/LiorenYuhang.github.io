@@ -284,7 +284,11 @@
 
 /* A compact, linked publication timeline. */
 .annual-journal { padding: 6cqw var(--edge); background: var(--card); }
-.annual-journal h2 { display: flex; align-items: baseline; gap: 1em; margin-bottom: 2.5cqw; }
+.annual-journal-head { display: flex; align-items: center; justify-content: space-between; gap: .5em; flex-wrap: wrap; }
+.annual-journal .annual-journal-head { margin-bottom: max(16px, 2.5cqw); }
+.annual .annual-journal-head a { display: inline-flex; align-items: center; gap: .5em; color: var(--blue); min-height: 40px; font-size: clamp(14px, 1.3cqw, 18px); }
+.annual .annual-journal-head a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.annual-journal h2 { display: flex; align-items: baseline; gap: 1em; }
 .annual-journal small { color: var(--muted); font: 400 clamp(14px, 1.4cqw, 20px)/1.4 Arial, sans-serif; }
 .annual-journal li a {
   display: grid;
@@ -368,10 +372,10 @@
   .annual-links { margin-top: 13px; }
   .annual-finale { margin-top: 0; }
   .annual-journal { padding-block: 38px; }
-  .annual-journal h2 { font-size: 24px; margin-bottom: 18px; }
+  .annual-journal h2 { font-size: clamp(20px, 5.5cqw, 24px); gap: .55em; }
   .annual-journal li a { gap: .6em; grid-template-columns: 4.1em 1fr; }
   .annual-journal li::before, .annual-journal time::after { left: 3.5em; }
-  .annual-journal .home-icon { display: none; }
+  .annual-journal li .home-icon { display: none; }
   .annual-end { padding-block: 18px; }
 }
 @container (max-width: 580px) {

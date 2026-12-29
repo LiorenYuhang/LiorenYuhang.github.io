@@ -55,6 +55,7 @@
       const previous = new URL(document.referrer);
       const path = previous.pathname;
       const label = /^\/year\/\d{4}\/$/.test(path) ? '返回年度回顾' :
+        path === '/timeline/' ? '返回技术年轮' :
         path.startsWith('/start-here/') ? '返回专题' :
         path.startsWith('/search/') ? '返回搜索' :
         path.startsWith('/tags/') ? '返回标签' :
