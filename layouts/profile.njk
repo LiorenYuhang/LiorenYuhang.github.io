@@ -9,7 +9,7 @@
 {% macro icon(name) %}
   <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
 {% endmacro %}
-{% macro heading(id, index, cn, en, old) %}
+{% macro heading(id, index, cn, en, old, zh) %}
   <header class="pf-heading" id="{{ old }}">
     <span aria-hidden="true">{{ index }}</span>
     <h2 id="{{ id }}"><a href="#{{ id }}">{{ cn if zh else en }}</a></h2>
@@ -24,14 +24,8 @@
     {% endfor -%}
   </p>
 {% endmacro %}
-{% block content %}
-<link rel="stylesheet" href="{{ url_for('/css/profile.css') }}">
-<div class="pf" lang="{{ 'zh-CN' if zh else 'en' }}" id="profile">
-  <nav class="pf-language" aria-label="{{ '网页语言' if zh else 'Profile language' }}">
-    <a href="{{ url_for('/about/') }}" hreflang="zh-CN" lang="zh-CN" {% if zh %}aria-current="page"{% endif %}>中文</a>
-    <a href="{{ url_for('/about/en/') }}" hreflang="en" lang="en" {% if not zh %}aria-current="page"{% endif %}>English</a>
-  </nav>
-  <header class="pf-identity" id="education">
+{% macro contentFor(p, zh) %}
+  <header class="pf-identity" id="education" data-title="{{ p.name | escape }} · {{ '学术档案' if zh else 'Research profile' }}">
     <div class="pf-bio">
       <h1>{{ p.name | escape }}<span>{{ p.otherName | escape }}</span></h1>
       <p class="pf-school"><strong>{{ p.role | escape }}</strong><i></i><span>{{ p.school | escape }} <abbr title="{{ p.schoolEn | escape }}">ZSTU</abbr></span></p>
@@ -72,7 +66,7 @@
   </nav>
   <div class="pf-records">
     <section>
-      {{ heading('research','01','研究方向','Research focus','研究方向-Research-Focus') }}
+      {{ heading('research','01','研究方向','Research focus','研究方向-Research-Focus', zh) }}
       <div class="pf-focus">
       {% for r in p.research %}
         <article>
@@ -85,7 +79,7 @@
       </div>
     </section>
     <section>
-      {{ heading('projects','02','科研项目','Research projects','科研项目-Research-Projects') }}
+      {{ heading('projects','02','科研项目','Research projects','科研项目-Research-Projects', zh) }}
       <div class="pf-programs">
         {% for project in p.projects %}
           <article class="pf-program">
@@ -97,7 +91,7 @@
       </div>
     </section>
     <section>
-      {{ heading('publications','03','论文','Publications','论文-Publications') }}
+      {{ heading('publications','03','论文','Publications','论文-Publications', zh) }}
       <a class="pf-library" href="{{ url_for('/about/publications.bib') }}" download="Yuhang-Liu.bib">
         <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{{ '全部 BibTeX' if zh else 'All BibTeX' }}
       </a>
@@ -121,7 +115,7 @@
       {% endfor %}
     </section>
     <section>
-      {{ heading('patents','04','专利','Patents','专利-Patents') }}
+      {{ heading('patents','04','专利','Patents','专利-Patents', zh) }}
       {% for entry in p.patents %}
         <article class="pf-patent">
           <h3>{{ entry.title | escape }}</h3>
@@ -131,7 +125,7 @@
       {% endfor %}
     </section>
     <section>
-      {{ heading('honors','05','竞赛荣誉','Honors & awards','荣誉-Honors') }}
+      {{ heading('honors','05','竞赛荣誉','Honors & awards','荣誉-Honors', zh) }}
       {% for award in p.awards %}
         <article class="pf-award">
           <time>{{ award.year }}</time>
@@ -145,6 +139,16 @@
       <p>{% if zh %}使用 <a href="https://hexo.io/">Hexo</a> 搭建，采用 <a href="https://theme-next.js.org/">NexT</a> 主题，由 Cloudflare Pages 托管。{% else %}Built with <a href="https://hexo.io/">Hexo</a> and <a href="https://theme-next.js.org/">NexT</a>, hosted on Cloudflare Pages.{% endif %}</p>
     </aside>
   </div>
+{% endmacro %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('/css/profile.css') }}">
+<div class="pf" lang="{{ 'zh-CN' if zh else 'en' }}" id="profile">
+  <nav class="pf-language" aria-label="{{ '网页语言' if zh else 'Profile language' }}">
+    <a href="{{ url_for('/about/') }}" hreflang="zh-CN" lang="zh-CN" {% if zh %}aria-current="page"{% endif %}>中文</a>
+    <a href="{{ url_for('/about/en/') }}" hreflang="en" lang="en" {% if not zh %}aria-current="page"{% endif %}>English</a>
+  </nav>
+  {{ contentFor(p, zh) }}
+  <template class="pf-alternate">{{ contentFor(research_profile('en' if zh else 'zh'), not zh) }}</template>
 </div>
 <script type="module">
   import init from '{{ url_for("/js/profile.js") }}';

@@ -27,7 +27,7 @@ function readPage(doc, index) {
   const node = doc.querySelector('.main > .main-inner');
   if (!node) throw new Error('Missing section');
   return {
-    node, index,
+    node, index, title: doc.title, lang: doc.documentElement.lang,
     canonical: doc.querySelector('link[rel="canonical"]')?.href,
     config: doc.querySelector(configSelector)?.textContent
   };
@@ -104,6 +104,8 @@ export function setupSections(links, index, reduced, activate) {
       } else {
         old.replaceWith(next);
       }
+      document.title = page.title;
+      document.documentElement.lang = page.lang;
       if (page.canonical) document.querySelector('link[rel="canonical"]').href = page.canonical;
       if (page.config) {
         document.querySelector(configSelector).textContent = page.config;
@@ -148,7 +150,7 @@ export function setupSections(links, index, reduced, activate) {
   window.addEventListener('popstate', () => {
     cancel();
     const path = location.pathname.replace(/index\.html$/, '');
-    let page = pages.get(path);
+    let page = pages.get(path === '/about/en/' ? '/about/' : path);
     const archive = pages.get('/archives/');
     if (!page && archive && [...archive.node.querySelectorAll('.article-filters a')]
       .some(link => link.pathname === path)) page = archive;
