@@ -107,7 +107,8 @@
   html { scrollbar-gutter: auto; }
   html, body { --dock-space: calc(69px + env(safe-area-inset-bottom, 0px)); }
   html { scroll-padding-bottom: var(--dock-space); }
-  body:has(.bottom-menu) { padding-bottom: var(--dock-space); }
+  /* NexT fixes body to one viewport. Let its bottom padding follow the footer. */
+  body:has(.bottom-menu) { height: auto; padding-bottom: var(--dock-space); }
   .main .home-bar .theme-switch { margin: -6px 50px -6px auto; width: 44px; height: 44px; }
   .main .home-bar [aria-controls="home-menu"] { margin-left: 0; }
   .main .bottom-menu {

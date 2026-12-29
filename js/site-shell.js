@@ -54,7 +54,8 @@
     if (back && document.referrer) {
       const previous = new URL(document.referrer);
       const path = previous.pathname;
-      const label = path.startsWith('/start-here/') ? '返回专题' :
+      const label = /^\/year\/\d{4}\/$/.test(path) ? '返回年度回顾' :
+        path.startsWith('/start-here/') ? '返回专题' :
         path.startsWith('/search/') ? '返回搜索' :
         path.startsWith('/tags/') ? '返回标签' :
         /^\/(archives|categories)\//.test(path) ? '返回文章列表' : '';
@@ -65,7 +66,8 @@
         back.addEventListener('click', event => {
           const navigation = window.navigation;
           if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          if (navigation?.entries()[navigation.currentEntry.index - 1]?.url === previous.href) {
+          const from = navigation?.entries()[navigation.currentEntry.index - 1]?.url;
+          if (from && from.split('#')[0] === previous.href) {
             event.preventDefault();
             history.back();
           }
