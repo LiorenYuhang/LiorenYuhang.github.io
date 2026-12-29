@@ -1,3 +1,5 @@
+# 首页按这里的顺序编号并统计篇数。id 同时用于专题路径和 images/home/linework.svg 中的图形。
+# 调整顺序时检查 source/css/home.css 的专题配色及两种主题下的线稿。
 # posts 按阅读顺序排列。仍可只写文件名（不带 .md），导读和展示素材均可选。
 active-stabilization:
   id: active-stabilization

@@ -73,7 +73,7 @@
           <strong>{{ item.title | escape }}</strong>
           <small>{{ item.lead | escape }}</small>
         </span>
-        <span class="lookup-kind">{{ item.category | escape }}</span>
+        <span class="lookup-kind category-mark" data-category="{{ item.category | escape }}">{{ item.category | escape }}</span>
         {{ icon('next') }}
       </a>
     {% endfor %}
@@ -83,7 +83,7 @@
       <a class="lookup-entry" href="{{ url_for(item.post.path) }}" data-tags="{{ item.tags | escape }}" data-description="{{ item.post.description | default('') | escape }}">
         <time datetime="{{ date(item.post.date, 'YYYY-MM-DD') }}">{{ date(item.post.date, 'YYYY.MM.DD') }}</time>
         <span class="lookup-copy">{{ item.post.title | escape }}</span>
-        <span class="lookup-kind">{{ item.category | escape }}</span>
+        <span class="lookup-kind category-mark" data-category="{{ item.category | escape }}">{{ item.category | escape }}</span>
         {{ icon('next') }}
       </a>
     {% endfor %}

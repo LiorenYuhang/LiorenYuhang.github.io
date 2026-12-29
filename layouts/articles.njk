@@ -29,7 +29,7 @@
         <a class="article-entry" href="{{ url_for(post.path) }}" data-categories="{{ row.names | dump | escape }}"{% if not row.visible %} hidden{% endif %}>
           <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'MM.DD') }}</time>
           <span class="article-name">{{ post.title | escape }}</span>
-          <span class="article-category">{{ row.names | join(' · ') | escape }}</span>
+          <span class="article-category category-mark" data-category="{{ row.names[0] | escape }}">{{ row.names | join(' · ') | escape }}</span>
           <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-next"/></svg>
         </a>
       {% endfor %}

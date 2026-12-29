@@ -176,13 +176,80 @@ code {
 }
 
 // ========================================
-// AI Assistant 面板 — 暗色模式
+// AI Assistant 面板与站点共用明暗配色
 // ========================================
 
-[data-theme="dark"]
+:root
   #ai-panel
     background: var(--paper)
     color: var(--ink)
+    box-shadow: 0 0 0 1px var(--line), 0 12px 46px rgba(10, 30, 51, .19)
+    font-family: inherit
+
+  #ai-panel-header
+    padding: 13px 18px
+    background: var(--card)
+    .ai-title
+      font-size: 17px
+      letter-spacing: .02em
+    .ai-subtitle
+      font-size: 12px
+
+  #ai-panel-close
+    display: grid
+    place-items: center
+    width: 36px
+    height: 36px
+    border-radius: 50%
+    background: var(--paper)
+
+  #ai-panel-status
+    justify-content: space-between
+    padding: 7px 18px
+    font-size: 12px
+
+  #ai-panel-input-wrap
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom))
+    border-top: 0
+
+  #ai-panel-input
+    min-width: 0
+    padding: 9px 12px
+    font-size: 14px
+    line-height: 1.5
+    &::placeholder
+      color: var(--muted)
+
+  #ai-panel .ai-btn
+    min-height: 41px
+    font-size: 14px
+    &.ai-btn-clear
+      font-size: 12px
+      min-height: 32px
+
+  .ai-welcome
+    text-align: left
+    padding: 7px 0
+    p
+      font-size: 14px
+    div
+      display: grid
+      gap: 7px
+
+  .ai-prompt-tag
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 9px 12px
+    margin: 0
+    font-size: 14px
+    &::after
+      content: '↗'
+      color: var(--blue)
+
+  #ai-panel :focus-visible:not(textarea)
+    outline: 2px solid var(--blue)
+    outline-offset: 2px
 
   #ai-panel-header
   #ai-panel-status
@@ -215,14 +282,19 @@ code {
 
   #ai-panel-input:focus
     border-color: var(--blue)
+    background: var(--paper)
+    box-shadow: 0 0 0 2px var(--tint)
 
   .ai-msg-user .ai-bubble
   .ai-source-card:hover
   .ai-prompt-tag:hover
   .ai-btn-stop:hover
   .ai-btn-clear:hover
-    background: #294564
+    background: var(--canvas)
     color: var(--ink)
+
+  .ai-prompt-tag:hover
+    border-color: var(--blue)
 
   .ai-btn-send
     background: var(--blue)
@@ -234,6 +306,21 @@ code {
 
   #ai-panel-messages::-webkit-scrollbar-thumb
     background: var(--line)
+
+@media (max-width: 767px)
+  :root #ai-panel
+    max-height: unquote('min(92dvh, 520px)')
+  :root #ai-panel-messages
+    max-height: 48dvh
+  :root #ai-panel-input
+    font-size: 16px
+  :root .ai-welcome p
+    text-wrap: balance
+
+@media (prefers-reduced-motion: reduce)
+  :root #ai-panel, :root #ai-panel .ai-msg
+    transition: none
+    animation: none
 
 
 /* Local Content Hub prototype: every rule stays inside the homepage. */

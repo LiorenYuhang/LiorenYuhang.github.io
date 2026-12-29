@@ -199,8 +199,7 @@
     messagesEl = document.createElement('div'); messagesEl.id = 'ai-panel-messages';
 
     statusBarEl = document.createElement('div'); statusBarEl.id = 'ai-panel-status';
-    statusBarEl.appendChild(el('span', null, DEMO_MODE ? '当前为前端演示模式' : '基于本站公开内容回答')).style.cssText = 'font-size:10px;color:#bbb;';
-    statusBarEl.appendChild(el('span', null, '请合理使用本站 AI 助手'));
+    statusBarEl.appendChild(el('span', null, DEMO_MODE ? '当前为前端演示模式' : '请合理使用本站 AI 助手'));
     clearBtn = el('button', 'ai-btn ai-btn-clear', '清空对话');
     statusBarEl.appendChild(clearBtn);
 

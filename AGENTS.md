@@ -1,7 +1,7 @@
 # AGENTS.md — 个人技术网站项目工程规范
 
 > 本文件是整个项目的总工程规范，适用于所有开发任务（网站、博客、AI 助手、部署）。
-> 最后更新：2026-09-17
+> 最后更新于 2026-12-29
 
 ---
 
@@ -89,8 +89,9 @@ E:\CODE\web/
 ├── .gitignore
 │
 ├── layouts/                    # 自定义布局覆盖
-│   ├── home.njk                # Content Hub 聚合大厅页面模板
-│   └── languages/              # 布局多语言包
+│   ├── home.njk                # 首页星空、专题入口与最新文章
+│   ├── articles.njk            # 文章归档与分类
+│   └── footer.njk              # 公共页脚
 │
 ├── source/                     # Hexo 源文件目录
 │   ├── _posts/                 # 已发布博客文章
@@ -98,8 +99,10 @@ E:\CODE\web/
 │   ├── _data/                  # 自定义数据与注入文件
 │   │   ├── head.njk            # <head> 注入
 │   │   ├── body-end.njk        # </body> 前注入
-│   │   ├── home.yml            # Content Hub 大厅展示配置
-│   │   └── styles.styl         # 自定义 CSS（Stylus）
+│   │   ├── home.yml            # 首页原画与望星人文案
+│   │   ├── topics.yml          # 专题顺序、导读与演示素材
+│   │   └── styles.styl         # NexT 覆盖样式与 AI 助手面板
+│   ├── css/                    # 全站布局、导航和各页样式
 │   ├── js/
 │   │   ├── ai-assistant.js     # AI 助手前端面板
 │   │   ├── ai-markdown.js      # 前端安全 Markdown 渲染器
@@ -134,8 +137,9 @@ E:\CODE\web/
 ├── scripts/                    # 构建与检索脚本
 │   ├── build-knowledge-base.js # Markdown → JSON 知识库构建
 │   ├── search.js               # BM25 站内检索核心
-│   ├── home.js                 # Content Hub 聚合大厅数据发生器
-│   ├── tagcloud-order.js       # 标签云排序插件
+│   ├── home.js                 # 注册首页模板
+│   ├── site-shell.js           # 生成时组装导航、阅读目录和标题
+│   ├── tagcloud-order.js       # 标签星图与索引
 │   └── copy-routes.js          # 路由配置复制到 public/
 │
 ├── tests/                      # 测试文件
@@ -192,36 +196,37 @@ npx hexo clean    # 清理 public/
 
 **规则**：
 - **不要直接修改 `node_modules/hexo-theme-next/` 中的文件** — npm install 会覆盖
-- **所有自定义通过 `source/_data/` 注入**：
-  - `head.njk` → 注入到 `<head>`
-  - `body-end.njk` → 注入到 `</body>` 前
-  - `styles.styl` → 自定义 CSS（Stylus 语法）
+- `_config.next.yml` 的 `custom_file_path` 指定主题注入位置。`source/_data/head.njk` 在首屏绘制前设置深浅色并加载公共样式，`body-end.njk` 提供移动导航、文章目录和返回链接。
+- 页面模板在 `layouts/`，由 `scripts/` 中对应的脚本注册。`scripts/site-shell.js` 在构建时把导航放入侧栏，并将页面样式提前放进 `<head>`。
 - NexT 主题升级前先在本地验证兼容性
 - 不要随意更换主题方案（当前 Gemini），除非有明确需求
 
 ### 4.3 CSS/JS 修改规则
 
-**自定义 CSS**（`source/_data/styles.styl`）：
-- 使用 Stylus 语法（与 NexT 一致）
-- 已定制内容：黑白极简风格、霞鹜文楷字体、Fira Code 等宽、头像圆形、卡片圆角阴影、暗色模式渐变、AI 面板暗色适配
-- 修改视觉样式前先确认不会破坏暗色模式
+| 要调整的内容 | 维护位置 |
+|---|---|
+| 全站用色、字号、间距、阅读宽度、页脚 | `source/css/site-shell.css`。浅色定义在 `:root`，深色覆盖在 `:root[data-theme="dark"]`。首页、归档、搜索和技术年轮共用 `--research`、`--engineering`、`--dev`、`--ai` 四种分类颜色。 |
+| 桌面侧栏、手机底栏和日月切换 | 菜单顺序在 `_config.next.yml`。导航样式和交互分别在 `source/css/navigation.css`、`source/js/navigation.js`，站内切页由 `source/js/sections.js` 处理。 |
+| 首页与专题、文章列表、标签、双语履历 | `source/css/` 下的 `home.css`、`topic.css`、`articles.css`、`tags.css`、`profile.css` |
+| 搜索、留言与评论、回顾、技术年轮 | `source/css/` 下的 `site-search.css`、`discussion.css`、`year.css`、`timeline.css` |
+| AI 助手面板 | `source/_data/styles.styl` 统一两种主题的输入、焦点和气泡样式。`source/js/ai-assistant.js` 负责面板结构和对话。右上角的书签是启动入口。 |
 
 **自定义 JS**：
 - `source/js/click-effect.js` — 点击波纹特效，纯装饰
 - `source/js/ai-assistant.js` — AI 助手前端面板，核心功能
-- `source/_data/body-end.njk` — 菜单重排、邮箱复制等 DOM 操作
+- `source/js/site-shell.js` — 文章目录、返回来源和搜索快捷键
 
 **规则**：
 - AI 助手 JS 的视觉样式已稳定，不要随意修改
-- CSS 修改后需验证亮色/暗色两种模式
+- 修改公共样式后，在桌面和手机宽度下分别查看深浅色。检查直接打开页面和通过导航切入的效果，注意长标题、目录按钮与底栏是否遮挡正文。
 - 新增 JS 文件应考虑放在 `source/js/` 并在 `body-end.njk` 中引用
 
 ### 4.4 页面修改注意事项
 
 - **关于页** (`/about/`、`/about/en/`) — 只在 `profile/public.yml` 维护公开履历。双语页面、BibTeX、知识库和四份本地简历共用数据。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
-- **归档页** — `body-end.njk` 中有定制化标题文案
-- **分类/标签页** — 由 Hexo 自动生成，内容来自文章 Front-matter
-- **首页** — Content Hub 聚合大厅（通过 `scripts/home.js`、`source/_data/home.yml` 与 `layouts/home.njk` 自定义生成，不再是纯文章列表分页）
+- **归档与分类**由 `scripts/articles.js` 和 `layouts/articles.njk` 生成。文章页标题在全角冒号后可分行，排版由 `scripts/site-shell.js` 和 `.title-clause` 处理，文章原始标题保持纯文本。
+- **标签星图与索引**共用 `layouts/tag-atlas.njk` 和 `source/_data/tag-topics.json`。调整分组前先读博客写作规范。
+- **首页**的封面与望星人引文在 `source/_data/home.yml`。`layouts/home.njk` 按 `source/_data/topics.yml` 的顺序给专题编号，按 `posts` 统计篇数，按发表时间列出最近五篇文章。专题 `id` 对应 `source/images/home/linework.svg` 中的同名图形。调整专题顺序时同步检查 `home.css` 中的配色和深色线稿。
 
 ---
 
@@ -276,8 +281,8 @@ categories: [分类]
 2. npx hexo server 本地预览
 3. 确认无误后移动到 source/_posts/
 4. npm run build 验证构建
-5. Git 提交
-6. Cloudflare Pages 自动部署
+5. 获得发布授权后提交并推送到 main
+6. 分别核对 Cloudflare 主站和 GitHub Pages 镜像
 ```
 
 **规则**：
@@ -307,7 +312,7 @@ categories: [分类]
 | Cloudflare Pages | 主站，自动从 main 分支部署 | **当前使用** |
 | GitHub Pages | [deploy.yml](.github/workflows/deploy.yml) 在 `main` 更新后自动构建并将 `public/` 发布到 `gh-pages` 分支 | **当前镜像** |
 
-一次推送到 `main` 会触发两条独立的发布流程。无需手动执行 `hexo deploy`。主站构建和镜像工作流完成后，分别检查两个正式域名的页面和链接。
+一次推送到 `main` 会触发两条独立的发布流程。无需手动执行 `hexo deploy`。镜像工作流先更新 `gh-pages`，GitHub Pages 随后发布。两站都上线后，按第 6.6 节关闭自测统计，再核对正式域名的页面和静态资源。留言与 AI 问答的服务端功能在主站验证。
 
 ### 6.3 Cloudflare Pages 配置
 

@@ -8,7 +8,7 @@
   color: #4c627d;
   touch-action: manipulation;
 }
-.main .site-author .theme-switch { position: absolute; top: 10px; right: 9px; }
+.main .site-author .theme-switch { position: absolute; top: 10px; right: 10px; background: color-mix(in srgb, var(--tint) 65%, transparent); width: 36px; height: 36px; }
 [data-theme="dark"] .main .theme-switch { color: #ffdc98; }
 .main .theme-switch svg { width: 21px; height: 21px; }
 .theme-switch .sun-rays { transform-origin: 12px 12px; }
@@ -18,7 +18,7 @@
 .main .sidebar-menu {
   --rest: #2d3d4e;
   --shine: #125f9b;
-  --track: 13px;
+  --track: 17px;
   touch-action: pan-x;
   user-select: none;
   -webkit-user-select: none;
@@ -37,6 +37,8 @@
 .main .main-menu .menu-item-active::after { display: none; }
 .main .sidebar-menu a[aria-current] { font-weight: 600; }
 .main .sidebar-menu a .home-icon {
+  width: 1.27em;
+  height: 1.27em;
   stroke-width: var(--weight, 1.7);
   transform: translateX(var(--shift, 0)) scale(var(--size, 1));
 }
@@ -46,8 +48,8 @@
   .main .sidebar-menu a:not([aria-current]):hover::before {
     content: "";
     position: absolute;
-    inset: 3px 10px 3px 26px;
-    border-radius: 6px;
+    inset: 3px var(--track) 3px var(--track);
+    border-radius: 0 8px 8px 0;
     background: color-mix(in srgb, var(--blue) 6%, transparent);
   }
 }
@@ -68,11 +70,11 @@
 }
 .nav-wash {
   left: var(--edge);
-  right: 10px;
-  margin-top: 2px;
-  height: calc(var(--step) - 4px);
-  background: linear-gradient(90deg, #d9ecfbad, #edf5fc);
-  border-radius: 0 7px 7px 0;
+  right: var(--edge);
+  margin-top: 3px;
+  height: calc(var(--step) - 6px);
+  background: linear-gradient(90deg, #e0effd, #eef6fc);
+  border-radius: 0 8px 8px 0;
 }
 .nav-light { left: 0; width: 92%; }
 .nav-emitter {
@@ -125,7 +127,8 @@
     height: var(--dock-space);
     overflow: hidden;
     touch-action: pan-y;
-    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(16px);
     box-shadow: 0 -1px var(--line), 0 -6px 24px #0d274409;
   }
   .main .bottom-menu .menu { grid-auto-columns: 1fr; grid-auto-flow: column; }
@@ -133,7 +136,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     padding: 0 0 7px;
     height: 69px;
     font-size: 12px;

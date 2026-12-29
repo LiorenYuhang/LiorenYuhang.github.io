@@ -10,7 +10,8 @@ darkmode: false
 mediumzoom: true
 fancybox: false
 
-# 自定义文件
+# head 注入全站配色、site-shell.css 和 navigation.css。
+# style 保留 NexT 覆盖和 AI 面板样式，footer 使用站点自己的三个功能入口。
 custom_file_path:
   head: source/_data/head.njk
   style: source/_data/styles.styl
@@ -22,7 +23,7 @@ favicon:
   small: /images/LYH.png
   medium: /images/LYH.png
 
-# 菜单
+# 桌面侧栏和手机底栏共用这组菜单，图标由 source/js/navigation.js 映射。
 menu:
   home: / || fa fa-home
   about: /about/ || fa fa-user
@@ -108,7 +109,7 @@ reading_progress:
   color: "#555"
   height: 3px
 
-# 书签
+# 书签同时用作 AI 助手入口。关闭后会移除 .book-mark-link。
 bookmark:
   enable: true
   color: "#222"
@@ -118,7 +119,7 @@ bookmark:
 local_search:
   enable: false
 
-# 标签云
+# NexT 原生标签云配置。/tags/ 的星图与索引使用 _data/tag-topics.json 和 css/tags.css。
 tagcloud:
   min: 12
   max: 30

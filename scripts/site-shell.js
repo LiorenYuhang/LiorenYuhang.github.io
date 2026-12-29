@@ -43,6 +43,9 @@ hexo.extend.filter.register('after_render:html', html => {
   const toc = 'class="sidebar-inner sidebar-nav-active sidebar-toc-active"';
   const shell = html.includes(toc) ? '<main class="main with-outline">' : main;
   return html.replace(main, () => shell + mobile)
+    // Let a series subtitle wrap as a unit when it fits on its own line.
+    .replace(/(<h1 class="post-title"[^>]*>\s*[^<\n：]+：)([^<\n]+?)(\s*<\/h1>)/,
+      '$1<span class="title-clause">$2</span>$3')
     .replace(toc, 'class="sidebar-inner sidebar-overview-active"')
     .replace(contacts, () => menu + contacts)
     .replace(content, tag => init + tag + trail);
