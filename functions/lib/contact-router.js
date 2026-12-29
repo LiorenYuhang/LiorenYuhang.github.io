@@ -11,7 +11,8 @@ const CONTACT_CHANNEL_RE = /(联系|邮箱|邮件|github|email)/i;
 
 const ABOUT_URL = "/about/";
 const EMAIL_RE = /[\w.-]+@[\w.-]+\.[a-z]{2,}/i;
-const GITHUB_RE = /github[：:]\s*([^\s]+)/i;
+// Public profile text uses "联系方式 · https://github.com/…" alongside the legacy GitHub label.
+const GITHUB_RE = /(?:github[：:]\s*|^联系方式 · (?=https:\/\/github\.com\/))([^\s]+)/im;
 
 export function classifyContactQuery(question) {
   if (!question || typeof question !== "string") return null;
