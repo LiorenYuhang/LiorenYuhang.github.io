@@ -1,6 +1,11 @@
 {% macro icon(name) %}
   <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-{{ name }}"/></svg>
 {% endmacro %}
+{% set traffic = traffic_pages() %}
+{% if traffic %}
+  <script type="application/json" id="traffic-pages">{{ traffic | safe }}</script>
+  <script defer src="{{ url_for('/js/traffic.js') }}"></script>
+{% endif %}
 
   <!--site:mobile-->
   <div class="home-bar">
@@ -20,7 +25,7 @@
       <button type="button" class="home-close" aria-label="关闭目录">{{ icon('close') }}</button>
     </div>
   </dialog>
-  {% if is_archive() or is_category() or is_post() or is_tag() or page.type in ['tags', 'about', 'guestbook', 'site-search'] %}
+  {% if is_archive() or is_category() or is_post() or is_tag() or page.type in ['tags', 'about', 'guestbook', 'site-search', 'privacy'] %}
     <nav class="page-trail" aria-label="{{ 'Back' if page.profile_language == 'en' else '返回导航' }}">
       <a href="{{ url_for('/') }}">{{ icon('next') }}{{ 'Home' if page.profile_language == 'en' else '返回首页' }}</a>
       {% if is_post() %}

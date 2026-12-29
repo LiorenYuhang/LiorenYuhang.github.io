@@ -4,5 +4,8 @@
   <span>© <span itemprop="copyrightYear">{% if since and since < current %}{{ since }}–{% endif %}{{ current }}</span>
     <a itemprop="copyrightHolder" href="{{ url_for('/about/') }}">{{ config.author | escape }} · {{ theme.footer.author_en | escape }}</a>
   </span>
-  {% if year_available() %}<a href="{{ url_for('/year/') }}">年度回顾</a>{% endif %}
+  <span class="site-foot-links">
+    <a href="{{ url_for('/privacy/') }}">隐私说明</a>
+    {% if year_available() %}<a href="{{ url_for('/year/') }}">年度回顾</a>{% endif %}
+  </span>
 </div>

@@ -24,6 +24,7 @@ export default function init(page) {
   // Only request the large Hexo index after typing. Keep links from the page
   // rather than navigating to the index's sometimes double-slash URLs.
   let indexState = 'idle';
+  let emptyTimer, userSearch = false;
   async function loadIndex() {
     indexState = 'loading';
     try {
@@ -59,6 +60,7 @@ export default function init(page) {
   }
 
   function render() {
+    clearTimeout(emptyTimer);
     const query = input.value.trim();
     clear.hidden = !input.value;
     picks.hidden = !!query;
@@ -89,12 +91,22 @@ export default function init(page) {
       results.length ? '' : '没有找到相关文章，试试其他关键词。';
     status.textContent = message;
     status.hidden = !message;
+    // Wait for a stable query and the full index. Dispatch no query or result text.
+    if (userSearch && indexState === 'ready' && !results.length) {
+      emptyTimer = setTimeout(() => {
+        userSearch = false;
+        if (!document.hidden && page.isConnected && !page.inert) {
+          page.dispatchEvent(new Event('search:empty', { bubbles: true }));
+        }
+      }, 900);
+    }
   }
 
   function search() {
     if (!page.isConnected || page.inert) return;
     const url = new URL(location.href);
     const query = input.value.trim();
+    if (query !== (url.searchParams.get('q') || '')) userSearch = !!query;
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
     if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -102,10 +114,15 @@ export default function init(page) {
   }
 
   function restore() {
+    userSearch = false;
     input.value = new URLSearchParams(location.search).get('q') || '';
     render();
   }
 
+  input.addEventListener('compositionstart', () => {
+    clearTimeout(emptyTimer);
+    userSearch = false;
+  });
   input.addEventListener('input', event => { if (!event.isComposing) search(); });
   input.addEventListener('compositionend', search);
   form.addEventListener('submit', event => { event.preventDefault(); search(); });

@@ -335,6 +335,12 @@ categories: [分类]
 
 ---
 
+### 6.6 访问分析
+
+- 主站与 GitHub 镜像使用 `source/js/traffic.js`，仅主站 `functions/api/traffic.js` 接收计数。`TRAFFIC_DB` 对应独立的 `lyhhub-traffic`，只使用 `traffic-migrations/`。不要对 AI 数据库运行统计迁移。
+- `npm run build` 同步生成公开内容白名单 `traffic-ids.json`。增删文章、专题或年度回顾时，检查并一并提交白名单变化。用 `node --test tests/traffic.test.js` 验证本地采集与清理。
+- 站主查看、导出与保留期设置在私有 Website Studio 的 `analytics/`。公开仓库和构建产物不放后台、读接口、凭据或访问数据。统计口径变化时同步 `source/privacy/index.md`。在线自测先在两个域名分别打开 `/privacy/#analytics-off`。
+
 ## 7. AI 助手系统规范
 
 ### 7.1 版本基线

@@ -8,6 +8,12 @@
       "binding": "AI_BUDGET_DB",
       "database_name": "ai-budget-staging",
       "database_id": "8ea861e0-9310-4bbe-80eb-b450c2a7053e"
+    },
+    {
+      "binding": "TRAFFIC_DB",
+      "database_name": "lyhhub-traffic",
+      "database_id": "f2876990-fb0d-430e-ac89-a06317d2c5a3",
+      "migrations_dir": "traffic-migrations"
     }
   ]
 }
