@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="{{ url_for('/css/discussion.css') }}">
 {% endif %}
 <link rel="preload" href="{{ url_for('/js/site-shell.js') }}" as="script">
-{% if is_post() or is_archive() or is_category() %}
-  {# Wait for the reading layout, not for article images or videos. #}
+{% if is_post() or is_archive() or is_category() or is_home() or page.topic_id %}
+  {# Capture both ends of a shared transition once the layout exists, without waiting for media. #}
   <link rel="expect" href="#reader-outline" blocking="render">
 {% endif %}
 {% if not is_post() %}
@@ -22,7 +22,7 @@
   {"prefetch":[{"source":"document","where":{"selector_matches":".article-index .article-entry:not([hidden])"},"eagerness":"moderate"}]}
 </script>
 {% endif %}
-{% if is_post() or is_tag() or is_category() or page.layout == 'topic' %}
+{% if is_post() or is_tag() or is_category() or page.topic_id %}
 <script type="speculationrules">
   {"prefetch":[{"source":"document","where":{"selector_matches":".sidebar-menu .menu-item a:not([aria-current])"},"eagerness":"immediate"}]}
 </script>

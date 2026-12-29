@@ -1,12 +1,23 @@
+import initDrawings from './home-drawings.js';
+
 export default function init(page) {
   const star = page.querySelector('#home-star');
+  if (!star || star.dataset.ready) return;
+  star.dataset.ready = 'true';
+  initDrawings(page);
   const story = page.querySelector('#stargazer');
   const menu = document.getElementById('home-menu');
   let visible = false;
   let timer;
-  function reveal() {
+  function reveal(hint = false) {
     clearTimeout(timer);
     if (!page.isConnected || page.inert) return;
+    if (hint && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      star.classList.add('hint');
+      const clearHint = () => star.classList.remove('hint');
+      star.addEventListener('animationend', clearHint, { once: true });
+      star.addEventListener('animationcancel', clearHint, { once: true });
+    }
     star.classList.add('lit');
     observer.disconnect();
     searchState.disconnect();
@@ -18,7 +29,7 @@ export default function init(page) {
     clearTimeout(timer);
     if (visible && page.isConnected && !page.inert && !document.hidden &&
         !menu.open && !document.body.classList.contains('search-active')) {
-      timer = setTimeout(reveal, 4000);
+      timer = setTimeout(() => reveal(true), 4000);
     }
   }
   const observer = new IntersectionObserver(entries => {

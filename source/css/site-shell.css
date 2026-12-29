@@ -274,6 +274,16 @@ button.book-mark-link:focus-visible { outline: 2px solid var(--blue); outline-of
   ::view-transition-group(reader-nav),
   ::view-transition-new(reader-nav) { animation: none; mix-blend-mode: normal; }
   ::view-transition-old(reader-nav) { display: none; }
+  ::view-transition-group(topic-figure) {
+    animation-duration: .33s;
+    animation-timing-function: cubic-bezier(.22,.72,.21,1);
+    z-index: 1;
+  }
+  ::view-transition-old(topic-figure), ::view-transition-new(topic-figure) {
+    height: 100%;
+    object-fit: contain;
+    animation-duration: .29s;
+  }
   :root:has(.main > .article-index:not([inert])) {
     --reader-from: -14px;
     --reader-to: 9px;
@@ -424,22 +434,68 @@ html .main .site-overview-wrap .site-description {
 }
 .main .links-of-author-item [data-copy-email]:hover { color: var(--blue); }
 .main .links-of-author-item [data-copy-email] svg { width: 16px; height: 16px; }
-.main .links-of-author { position: relative; }
-.main .links-of-author [data-copy-status]:not(:empty) {
+.main :is(.links-of-author,.pf-mail,.copy-control) { position: relative; }
+.copy-control { display: inline-flex; vertical-align: middle; }
+.main button:is(.copy-btn,.copy-link) {
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.main button.copy-link { color: var(--blue); font-size: 14px; }
+.main button.copy-btn { right: 4px; top: 1px; opacity: .76; }
+.main button.copy-btn:focus-visible { outline-offset: -3px; }
+.main button.copy-btn:is(:focus-visible, [data-copied]), .main .highlight:hover button.copy-btn { opacity: 1; }
+.main button[data-copied] .home-icon { color: var(--engineering); }
+.main [data-copy-status]:not(:empty) {
   position: absolute;
-  bottom: 100%;
-  inset-inline: 0;
-  padding: 8px;
+  right: 0;
+  bottom: calc(100% + 3px);
+  width: max-content;
+  max-width: min(210px, 75vw);
+  z-index: 2;
+  padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  font-size: 12px;
-  line-height: 1.6;
+  font: 13px/1.55 Arial, "Microsoft YaHei", sans-serif;
   overflow-wrap: anywhere;
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--card-shadow);
 }
+.main .links-of-author [data-copy-status]:not(:empty) { max-width: 100%; box-sizing: border-box; }
+.main .copy-btn + [data-copy-status]:not(:empty) {
+  top: 1px;
+  bottom: auto;
+  right: 36px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  line-height: 28px;
+  background: var(--highlight-background);
+  color: var(--highlight-foreground);
+}
+.main .pf-citation .copy-control { align-items: baseline; gap: 12px; }
+.main .pf-citation [data-copy-status]:not(:empty) {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+}
 [data-copy-status] [data-address] { display: block; user-select: all; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-copy-status]:not(:empty) { animation: copy-note .16s ease-out; }
+  [data-copied] .home-icon path { stroke-dasharray: 24; animation: copy-check .17s ease-out; }
+  @keyframes copy-note { from { opacity: 0; transform: translateY(2px); } }
+  @keyframes copy-check { from { stroke-dashoffset: 24; } }
+}
 
 /* Native modal dialogs keep keyboard focus inside the open surface. */
 html:has(.main dialog:modal) { overflow: hidden; }
@@ -474,6 +530,19 @@ html:has(.main dialog:modal) { overflow: hidden; }
 }
 #home-menu .column { border-radius: 0; box-shadow: none; }
 #home-menu .home-close { top: 4px; right: 4px; background: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(button.book-mark-link, #ai-panel-close, #outline-toggle, .main .home-close, .home-bar button,
+      .main button:has(> svg:only-child), .main button[data-copy-email]) {
+    transition: scale .12s ease, color .16s ease, background-color .16s ease;
+  }
+  :is(button.book-mark-link, #ai-panel-close, #outline-toggle, .main .home-close, .home-bar button,
+      .main button:has(> svg:only-child), .main button[data-copy-email]):enabled:active { scale: .97; }
+  #home-menu:modal { animation: drawer-enter .23s cubic-bezier(.2,.78,.22,1); }
+  #home-menu:modal::backdrop { animation: drawer-shade .2s ease-out; }
+  @keyframes drawer-enter { from { opacity: 0; translate: -9px 0; } }
+  @keyframes drawer-shade { from { opacity: 0; } }
+}
 
 @media (min-width: 992px) and (max-width: 1199px) {
   .main, .footer .footer-inner { --pad: 29px; --rail: 218px; gap: 16px; width: 96%; }
@@ -662,6 +731,49 @@ html:has(.main dialog:modal) { overflow: hidden; }
 .main .post-body .highlight pre { word-break: normal; }
 .main .post-body .highlight .code { max-width: none; }
 .main .post-body .highlight .code pre { white-space: pre; }
+.post-copyright ul::after { pointer-events: none; }
+.post-copyright-link a { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .post-copyright-link { position: relative; }
+  .post-copyright-link:has(.copy-control) strong { display: block; }
+  .post-copyright-link .copy-control { position: absolute; top: 0; right: 0; }
+  .main .copy-link + [data-copy-status]:not(:empty) {
+    right: 100%;
+    bottom: auto;
+    top: 0;
+    line-height: 28px;
+    font-size: 12px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* Native article disclosures and references keep the same header while open. */
+:is(.post-body,.pf-citation) details > summary { list-style: none; cursor: pointer; }
+:is(.post-body,.pf-citation) details > summary::-webkit-details-marker { display: none; }
+:is(.post-body,.pf-citation) details > summary::before, #reader-outline a:has(+ .nav-child)::after {
+  content: "";
+  display: inline-block;
+  width: .4em;
+  height: .4em;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  margin: 0 .72em .12em .12em;
+  transform: rotate(45deg);
+}
+:is(.post-body,.pf-citation) details[open]:not(.fold-closing) > summary::before,
+#reader-outline .active > a:has(+ .nav-child)::after { transform: rotate(135deg); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.post-body,.pf-citation) details > summary::before, #reader-outline a:has(+ .nav-child)::after,
+  .annual-journal summary svg, .tl-pins summary svg:last-child { transition: transform 220ms ease; }
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .tl-pins::details-content { transition: content-visibility .22s allow-discrete; }
+    .tl-pins nav { transition: translate .22s ease, opacity .18s; }
+    .tl-pins:not([open]) nav { opacity: 0; translate: 0 -4px; pointer-events: none; }
+  }
+}
 .main .sidebar-menu a { display: flex; align-items: center; }
 #reader-outline {
   background: var(--paper);
@@ -699,6 +811,34 @@ html:has(.main dialog:modal) { overflow: hidden; }
   color: var(--blue);
 }
 #reader-outline .post-toc .nav-child { margin-left: 5px; font-size: .96em; }
+#reader-outline .post-toc .nav-item > a:has(+ .nav-child) { position: relative; padding-right: 18px; }
+#reader-outline a:has(+ .nav-child)::after { position: absolute; right: 0; top: 1em; }
+@media (prefers-reduced-motion: no-preference) {
+  #reader-outline .post-toc .nav-child {
+    interpolate-size: allow-keywords;
+    transition: height .24s ease, opacity .17s ease, visibility .24s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reader-outline .post-toc :is(.nav-child, a), .main button.copy-btn { transition: none; }
+}
+@media (max-width: 1499px) and (prefers-reduced-motion: no-preference) {
+  #reader-outline {
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity .22s, translate .22s, display .22s allow-discrete, overlay .22s allow-discrete;
+  }
+  #reader-outline[open] { opacity: 1; translate: none; }
+  #reader-outline::backdrop {
+    opacity: 0;
+    transition: opacity .22s, display .22s allow-discrete, overlay .22s allow-discrete;
+  }
+  #reader-outline[open]::backdrop { opacity: 1; }
+  @starting-style {
+    #reader-outline[open] { opacity: 0; translate: 0 6px; }
+    #reader-outline[open]::backdrop { opacity: 0; }
+  }
+}
 #outline-toggle {
   position: fixed;
   z-index: 100;

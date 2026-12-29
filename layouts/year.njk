@@ -78,7 +78,7 @@
     <section id="journal" class="annual-journal" aria-label="全年文章">
       <details>
       <summary id="journal-heading">查看全年 {{ review.articles.length }} 篇文章 {{ icon('next') }}</summary>
-      <ol>
+      <ol id="journal-list">
         {% for post in review.articles %}
           <li><a href="{{ url_for(post.path) }}">
             <time datetime="{{ post.date }}">{{ post.date.slice(5, 7) }}.{{ post.date.slice(8) }}</time>

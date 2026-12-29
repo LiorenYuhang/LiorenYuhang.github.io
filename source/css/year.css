@@ -299,7 +299,10 @@
   background: linear-gradient(transparent 70%, #06132cd6);
 }
 .annual-play svg { color: var(--starlight); }
-.annual-play:hover svg { transform: scale(1.2); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .annual-play svg { transition: transform .17s ease-out; }
+  .annual-play:hover svg { transform: scale(1.1); }
+}
 .annual-screening + .annual-scene::before { display: none; }
 #annual-viewer { overflow: hidden; background: none; max-width: 94vw; max-height: 90dvh; }
 #annual-viewer img { display: block; max-width: 94vw; max-height: 90dvh; cursor: zoom-out; }
@@ -318,7 +321,9 @@
 .annual-journal summary { list-style: none; font-weight: 600; }
 .annual-journal summary::-webkit-details-marker { display: none; }
 .annual-journal summary svg { transform: rotate(90deg); }
-.annual-journal details[open] summary svg { transform: rotate(-90deg); }
+.annual-journal details[open]:not(.fold-closing) summary svg { transform: rotate(-90deg); }
+.annual-journal, #journal-heading { scroll-margin-top: 22px; }
+#journal-list { scroll-margin-top: 6em; }
 .annual-journal details[open] ol { margin-top: 1em; }
 .annual .annual-timeline { position: absolute; right: var(--edge); top: clamp(20px, 3.4cqw, 40px); color: var(--blue); }
 .annual .annual-timeline:hover, .annual-journal summary:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .3em; }
@@ -368,14 +373,18 @@
   .annual-map .annual-star, .annual-links svg, .annual-volume img, .annual-open svg, .annual-timeline svg, .annual-journal li svg {
     transition: transform .35s ease;
   }
-  .annual-map a:is(:hover,:focus-visible) svg { transform: scale(1.34); }
-  .annual-links a:hover svg, .annual-volume:hover .annual-open svg, .annual-timeline:hover svg { transform: translateX(4px); }
-  .annual-journal li a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
-  .annual-volume:hover img { transform: scale(1.025); }
-  .annual-enter > * { animation: annual-rise .65s cubic-bezier(.18,.74,.26,1) both; }
+  .annual-map a:focus-visible svg { transform: scale(1.25); }
+  .annual-journal li a:focus-visible svg { transform: translate(2px,-2px); }
+  @media (hover: hover) and (pointer: fine) {
+    .annual-map a:hover svg { transform: scale(1.25); }
+    .annual-links a:hover svg, .annual-volume:hover .annual-open svg, .annual-timeline:hover svg { transform: translateX(3px); }
+    .annual-journal li a:hover svg { transform: translate(2px,-2px); }
+    .annual-volume:hover img { transform: scale(1.02); }
+  }
+  #annual-viewer:modal { animation: annual-rise .25s ease-out; }
+  .annual-enter > * { animation: annual-rise .34s cubic-bezier(.18,.74,.26,1) backwards; }
   @keyframes annual-rise {
-    from { opacity: .32; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
+    from { opacity: .48; translate: 0 7px; }
   }
 }
 

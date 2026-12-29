@@ -106,6 +106,7 @@ E:\CODE\Website\web/
 │   ├── js/
 │   │   ├── ai-assistant.js     # AI 助手前端面板
 │   │   ├── ai-markdown.js      # 前端安全 Markdown 渲染器
+│   │   ├── home-drawings.js    # 首页三张专题线稿的运动与复位
 │   │   ├── site-search.js      # 公开文章的正文检索与章节直达
 │   │   └── topic.js            # 案例切换、分享链接与媒体控制
 │   ├── images/                 # 文章图片资源
@@ -221,6 +222,14 @@ npx hexo clean    # 清理 public/
 - AI 助手 JS 的视觉样式已稳定，不要随意修改
 - 修改公共样式后，在桌面和手机宽度下分别查看深浅色。检查直接打开页面和通过导航切入的效果，注意长标题、目录按钮与底栏是否遮挡正文。
 - 新增 JS 文件应考虑放在 `source/js/` 并在 `body-end.njk` 中引用
+
+#### V13 动效维护
+
+- 首页与专题沿用同一份 [线稿](source/images/home/linework.svg)。[构建脚本](scripts/home.js) 在首页内联专题图形，专题和个人档案继续引用静态图。`topics.yml` 的 `id`、SVG 的 `symbol` 和 [动效脚本](source/js/home-drawings.js) 的映射需对应。新增专题时可先使用静态图，保留整卡链接。
+- 6-PUS 是姿态补偿示意。按首篇机构建模文章的参数配对 `data-drive` 与 `data-chain`，保持 U 到 S 的三维杆长为 84 mm。改图时同时核对支链分组、投影与滑块行程。不要依赖 SVG 绘制顺序推断支链编号。
+- 选中背景由 `navigation.js` 读取当前菜单或分段控件的选中属性。菜单内切页用 `sections.js` 的 `section:activate`，首页与专题的跨文档转场由 `site-shell.js` 处理。保留原生链接、历史记录和减少动态效果时的静态状态。
+- 复制反馈和可反向折叠集中在 `site-shell.js`。改动后检查连续点击、拒绝剪贴板权限和直接访问折叠区锚点。切换专题媒体时检查旧图保留至新图就绪、视频暂停后放大再返回及键盘回焦。
+- 两站发布后检查首页三个 `.home-figure`、`/js/home-drawings.js` 的加载及 `/images/home/linework.svg` 的分组。桌面用悬停和 Tab 检查中途返回，手机单击应直接进入专题。
 
 ### 4.4 页面修改注意事项
 

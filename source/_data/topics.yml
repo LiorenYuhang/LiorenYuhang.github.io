@@ -1,5 +1,6 @@
 # 首页按这里的顺序编号，展示专题名和线稿。id 同时用于专题路径和 images/home/linework.svg 中的图形。
 # 调整顺序时检查 source/css/home.css 的专题配色及两种主题下的线稿。
+# 首页动效按 id 在 source/js/home-drawings.js 中配对，专题页保留静态图。改名时同步检查两处。
 # posts 按阅读顺序排列。可选 anchor 填生成的章节 id，不含 #，仅对本专题有效。
 # 首个 feature 是专题默认展示的案例。key 用于 ?case= 分享链接，调换顺序时保持不变。
 active-stabilization:

@@ -128,11 +128,11 @@ export function setupSections(links, index, reduced, activate) {
     const axis = matchMedia('(max-width: 991px)').matches ? 'X' : 'Y';
     const shift = px => 'translate' + axis + '(' + (px * direction) + 'px)';
     const out = old.animate([
-      { opacity, transform: shift(0) }, { opacity: 0, transform: shift(-9) }
-    ], { duration: 145, easing: 'cubic-bezier(.32,0,.24,1)', fill: 'both' });
+      { opacity, transform: shift(0) }, { opacity: 0, transform: shift(-6) }
+    ], { duration: 130, easing: 'cubic-bezier(.32,0,.24,1)', fill: 'both' });
     const enter = next.animate([
-      { transform: shift(14), opacity: .7 }, { transform: shift(0), opacity: 1 }
-    ], { duration: 215, easing: 'cubic-bezier(.2,.76,.23,1)' });
+      { transform: shift(10), opacity: .78 }, { transform: shift(0), opacity: 1 }
+    ], { duration: 225, easing: 'cubic-bezier(.2,.76,.23,1)' });
     finish = () => {
       enter.onfinish = null;
       out.cancel();
@@ -148,6 +148,7 @@ export function setupSections(links, index, reduced, activate) {
 
   function cancel() { requested = null; }
   window.addEventListener('popstate', () => {
+    const interrupted = !!requested;
     cancel();
     const path = location.pathname.replace(/index\.html$/, '');
     let page = pages.get(path === '/about/en/' ? '/about/' : path);
@@ -157,8 +158,10 @@ export function setupSections(links, index, reduced, activate) {
     // A restored history entry may predate this document's in-memory cache.
     if (!page) return location.reload();
     if (page !== current) show(page, false);
+    else if (interrupted) activate(page.index);
   });
   window.addEventListener('pagehide', () => { cancel(); finish?.(); });
+  reduced.addEventListener('change', () => { if (reduced.matches) finish?.(); });
 
   return {
     cancel,

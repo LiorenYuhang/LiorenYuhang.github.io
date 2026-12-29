@@ -120,8 +120,14 @@
             {% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }} {{ icon('go') }}</a>{% endif %}
             <details>
               <summary>BibTeX</summary>
-              <pre><code>{{ paper.bib | escape }}</code></pre>
-              <button hidden class="pf-copy" type="button">{{ '复制引用' if zh else 'Copy citation' }}</button>
+              <pre id="{{ paper.key }}-bibtex"><code>{{ paper.bib | escape }}</code></pre>
+              <span class="copy-control">
+                <button hidden class="pf-copy" type="button">
+                  <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  {{ '复制引用' if zh else 'Copy citation' }}
+                </button>
+                <span data-copy-status role="status"></span>
+              </span>
             </details>
           </div>
         </article>

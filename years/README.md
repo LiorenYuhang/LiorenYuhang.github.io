@@ -57,6 +57,10 @@ posts:
 
 ### 本地预览与发布
 
+V13 起，年轮在筛选条件改变时写入浏览器历史。可依次选择方向和阅读路径，再用后退、前进检查地址栏、选中背景与文章数量是否一致。`?direction=research` 选择机器人研究，`?route=robot` 选择并联机器人阅读路径，路径优先于方向。
+
+年度回顾末尾的文章列表支持 `/year/2026/#journal` 和 `/year/2026/#journal-list` 直达，换年时替换年份即可。保留这两个锚点和原生 `details` 结构。展开动画按内容高度计算，系统开启减少动态效果时直接切换。
+
 Windows 和 macOS 都可以在网站根目录运行 `npm run year:preview -- 2026`，然后打开 [技术年轮](http://127.0.0.1:4116/timeline/)、[并联机器人](http://127.0.0.1:4116/timeline/?route=robot) 或 [网站演进](http://127.0.0.1:4116/timeline/?route=web)。修改配置后重新启动预览。用 `node --test tests/timeline.test.js` 检查跨年归档、去重和可见性。
 
 发布前运行 `npm run build`。年轮和年度回顾分别生成，年轮不要求先配置年度回顾。页脚只在有可见节点时显示年轮入口。两个域名共用统计标识 `$timeline`，自建统计不记录年份、方向或阅读路径参数。

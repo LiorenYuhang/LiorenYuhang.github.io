@@ -27,8 +27,10 @@
       for (const month of group.querySelectorAll('.tl-month')) {
         let visible = false;
         for (const item of month.querySelectorAll('li')) {
-          item.hidden = !inYear || (!!path && path !== item.dataset.route)
+          const hidden = !inYear || (!!path && path !== item.dataset.route)
             || (!!direction.value && direction.value !== item.dataset.dir);
+          item.classList.toggle('filter-arrival', item.hidden && !hidden);
+          item.hidden = hidden;
           if (item.hidden) continue;
           visible = true;
           if (item.dataset.kind === 'post') posts++;
@@ -74,7 +76,7 @@
       else url.searchParams.delete(key);
     }
     url.hash = '';
-    history.replaceState(history.state, '', url);
+    if (url.href !== location.href) history.pushState(history.state, '', url);
     render();
     if (scrolled && !jump) {
       window.scrollTo({ top: window.scrollY + cover.getBoundingClientRect().bottom, behavior:'instant' });

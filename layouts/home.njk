@@ -49,14 +49,18 @@
             <span class="home-number" aria-hidden="true">{{ '0' if loop.index < 10 else '' }}{{ loop.index }}</span>
             <strong>{{ topic.title | escape }}</strong>
             {{ icon('next') }}
-            <svg aria-hidden="true" class="home-sketch" viewBox="0 0 130 130">
-              <g class="home-drafting" stroke="currentColor" fill="none" stroke-width=".75">
+            <span class="home-sketch" aria-hidden="true">
+              <svg class="home-drafting" viewBox="0 0 130 130" stroke="currentColor" fill="none" stroke-width=".75">
                 <circle cx="65" cy="65" r="54" stroke-dasharray="2 3"/>
                 <path d="M65 2v14m0 98v14M2 65h14m98 0h14M17 17h8m-4-4v8M105 113h8m-4-4v8"/>
                 <path d="M19 37a54 54 0 0 1 23-21m48 97a54 54 0 0 0 23-23" stroke-width="1.5"/>
-              </g>
-              <use y="12" width="130" height="106" href="{{ url_for('/images/home/linework.svg') }}#{{ topic.id | escape }}"/>
-            </svg>
+              </svg>
+              {% if home_drawing(topic.id) %}
+                {{ home_drawing(topic.id) | safe }}
+              {% else %}
+                <svg class="home-figure" viewBox="0 0 130 106"><use href="{{ url_for('/images/home/linework.svg') }}#{{ topic.id | escape }}"/></svg>
+              {% endif %}
+            </span>
           </a>
         {% endfor %}
       </div>
