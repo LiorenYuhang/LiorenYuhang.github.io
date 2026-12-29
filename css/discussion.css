@@ -10,18 +10,20 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.guestbook-intro { margin-bottom: 1.55em; }
 .guestbook-intro {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1em;
+  margin-bottom: clamp(20px, 1.6vw, 32px);
 }
 .guestbook-intro svg {
   flex: none;
-  width: min(33%, 310px);
+  width: min(30%, 296px);
   color: var(--blue);
 }
+.guestbook-intro svg > path { opacity: .65; }
+.guestbook-intro svg > g:last-child { color: color-mix(in srgb, var(--blue) 66%, var(--muted)); }
 .guestbook h1, .discussion h2 {
   display: flex;
   align-items: baseline;
@@ -32,14 +34,15 @@
   font-weight: 700;
   letter-spacing: .03em;
 }
-.guestbook h1 { font-size: clamp(24px, 1.54vw, 37px); }
+.guestbook h1 { font-size: var(--section-size); line-height: 1.4; gap: 12px; }
 .guestbook h1 small, .discussion h2 small {
   color: var(--muted);
   font-weight: 400;
   font-size: clamp(13px, .8vw, 17px);
   letter-spacing: normal;
 }
-.guestbook-intro p { margin: .45em 0 0; color: var(--muted); }
+.guestbook h1 small, .main .discussion h2 small { font-size: var(--meta-size); }
+.guestbook-intro p { margin: .55em 0 0; color: var(--muted); text-wrap: pretty; }
 .main .post .discussion {
   box-sizing: content-box;
   max-width: 1020px;
@@ -81,8 +84,9 @@
   padding-bottom: .95em;
 }
 .discussion-compose {
-  border: 1px solid color-mix(in srgb, var(--blue) 15%, var(--line));
-  border-radius: 10px;
+  --inset: clamp(16px, 1.4vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--blue) 21%, var(--line));
+  border-radius: 9px;
   overflow: hidden;
   margin: 0;
   background: var(--paper);
@@ -91,6 +95,8 @@
   border-color: var(--blue);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 11%, transparent);
 }
+/* The form ring and the focused field's underline replace the global outline. */
+.discussion-compose :is(input, textarea):focus-visible { outline: 0; }
 .discussion textarea {
   display: block;
   padding: 1em 1.2em .5em;
@@ -99,23 +105,31 @@
   width: 100%;
   outline: 0;
 }
+.discussion-compose textarea { padding: var(--inset) var(--inset) .5em; }
 .discussion :is(input, textarea)::placeholder { color: var(--muted); opacity: .9; }
 .discussion-meta {
   display: flex;
   gap: .75em;
   justify-content: space-between;
-  padding: .25em 1.45em 1em;
+  padding: .5em var(--inset) 1.1em;
   color: var(--muted);
-  font-size: .83em;
-  font-variant-numeric: tabular-nums;
+  font-size: max(13px, .85em);
+  line-height: 1.65;
 }
-.discussion-meta output { white-space: nowrap; }
+.discussion-meta output {
+  flex: none;
+  font-family: var(--mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.discussion-compose:focus-within output { color: var(--blue); }
 .discussion-fields {
   display: flex;
   align-items: center;
-  gap: 1.2em;
-  padding: .8em .9em .8em 1.3em;
-  background: color-mix(in srgb, var(--tint) 50%, var(--paper));
+  gap: var(--inset);
+  padding: 12px var(--inset);
+  background: color-mix(in srgb, var(--tint) 45%, var(--paper));
   border-top: 1px solid var(--line);
 }
 .discussion-fields label {
@@ -129,10 +143,11 @@
 }
 .discussion-fields label + label {
   border-left: 1px solid color-mix(in srgb, var(--blue) 14%, var(--line));
-  padding-left: 1.2em;
+  padding-left: var(--inset);
   flex: 1.45;
 }
 .discussion-fields label:focus-within { color: var(--blue); }
+.discussion-fields .home-icon { width: 18px; height: 18px; }
 .discussion-fields input {
   width: 100%;
   min-width: 0;
@@ -155,12 +170,16 @@
   color: var(--paper);
 }
 .discussion-send:not(:disabled):hover { filter: brightness(1.12); }
+.discussion-fields .discussion-send { min-height: 44px; }
+.discussion-fields .discussion-send:disabled { background: var(--muted); opacity: .75; }
+.discussion-fields .discussion-send:active:not(:disabled) { filter: brightness(.93); }
 .discussion-feedback { margin: .75em 0 0; color: var(--blue); font-size: .9em; }
 .discussion-feedback:empty { display: none; }
 .discussion-heading {
   padding: 1.8em 0 .8em;
   border-bottom: 1px solid var(--line);
 }
+.main .discussion-heading { padding: clamp(28px, 2.4vw, 44px) 0 .9em; }
 .discussion-entry {
   display: grid;
   grid-template-columns: 2.65em minmax(0, 1fr);
@@ -196,6 +215,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.main .discussion-byline time { font: max(12px,.82em)/1.6 var(--mono); }
 .discussion-badge {
   color: var(--blue);
   background: var(--tint);
@@ -222,7 +242,15 @@
   object-position: 50% 85%;
 }
 .discussion-empty { text-align: center; margin: 2.5em auto; color: var(--muted); }
+.main .discussion-empty { margin-block: 2em; font-size: .94em; text-wrap: pretty; }
+.main .discussion-empty button { min-height: 44px; padding-inline: .5em; font-size: inherit; }
 .discussion-more { display: block; width: 100%; line-height: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .discussion-compose { transition: border-color .16s, box-shadow .16s; }
+  .discussion-fields :is(label,button) { transition: color .16s, filter .16s; }
+  .discussion-fields .discussion-send svg { transition: transform .18s ease-out; }
+  .discussion-fields .discussion-send:enabled:hover svg { transform: translate(1px,-1px); }
+}
 .inbox-filters, .inbox-row {
   display: flex;
   align-items: center;
@@ -282,21 +310,25 @@
 @media (max-width: 767px) {
   .main .post .discussion { padding-inline: var(--pad); }
   .guestbook-intro { position: relative; }
-  .guestbook-intro svg { position: absolute; top: -4px; right: 0; width: min(40%, 144px); }
-  .guestbook-intro p { margin-top: .9em; font-size: .95em; }
+  .guestbook-intro svg { position: absolute; top: -2px; right: 0; width: min(39%, 144px); }
+  .guestbook-intro p { margin-top: .85em; font-size: .95em; }
+  .discussion-meta { font-size: 12px; flex-wrap: wrap; gap: .25em .4em; }
+  .discussion-meta > span { flex: 1 1 19em; }
+  .discussion-meta output { margin-left: auto; align-self: flex-end; }
   .discussion-fields {
     display: grid;
-    gap: .65em;
-    padding: .8em 1.1em 1em;
+    gap: 0;
+    padding: 0 var(--inset) var(--inset);
   }
   .discussion-fields input, .discussion textarea { font-size: 16px; }
   #discussion-email-hint { display: block; }
   .discussion-fields label + label { padding-left: 0; border: 0; }
-  .discussion-fields label { border-bottom: 1px solid var(--line); padding-bottom: .35em; }
-  .discussion-fields .discussion-send { margin-top: .25em; min-height: 44px; }
+  .discussion-fields label { border-bottom: 1px solid var(--line); min-height: 48px; }
+  .discussion-fields .discussion-send { margin-top: 6px; }
   .discussion-entry { grid-template-columns: 2.25em minmax(0, 1fr); gap: .7em; }
-  .discussion-reply .discussion-byline time { display: none; }
+  .owner .discussion-reply .discussion-byline time { display: none; }
   .discussion-byline time { font-size: .78em; }
+  .main .discussion-byline time { font-size: 12px; }
   .discussion-reply { padding: .85em 1em; }
   .inbox-row, .inbox-filters { gap: 1.1em; }
 }

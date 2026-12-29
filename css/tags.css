@@ -23,21 +23,22 @@
   white-space: nowrap;
 }
 .tag-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 21px; }
-.tag-heading h1 { font-size: clamp(25px, 2.6cqw, 37px); line-height: 1.45; letter-spacing: .06em; }
-.tag-heading > span { color: var(--muted); }
+.tag-heading h1 { font-size: var(--section-size); line-height: 1.45; letter-spacing: .04em; }
+.tag-heading > span { color: var(--muted); font-size: var(--meta-size); font-variant-numeric: tabular-nums; }
 .tag-views {
   display: flex;
   margin-left: auto;
-  gap: 2px;
+  gap: 3px;
   padding: 3px;
+  border: 1px solid var(--line);
   background: var(--tint);
   border-radius: 9px;
 }
-.tag-views button { min-height: 33px; padding: 0 16px; color: var(--muted); border-radius: 6px; }
+.tag-views button { min-height: 36px; padding: 0 16px; color: var(--muted); border-radius: 6px; font-size: var(--meta-size); }
 .tag-views button:hover { color: var(--blue); }
 .tag-views button[aria-pressed="true"] {
   background: var(--paper);
-  box-shadow: 0 1px 4px #101d3824;
+  box-shadow: 0 1px 4px #101d3817;
   color: var(--blue);
   font-weight: 600;
 }
@@ -68,11 +69,15 @@
   border-radius: 7px;
   border: 1px solid var(--line);
 }
-.tag-lookup label:focus-within { border-color: var(--blue); color: var(--blue); }
+.tag-lookup label:focus-within {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 10%, transparent);
+}
 .tag-lookup input {
   width: 100%;
   min-width: 0;
-  height: 40px;
+  height: 44px;
   padding: 0;
   border: 0;
   outline: none;
@@ -118,7 +123,7 @@
   line-height: 1.5;
 }
 .tag-words span { min-width: 0; overflow-wrap: anywhere; }
-.tag-words sup { top: 0; align-self: flex-start; font: 500 clamp(11px, .68vw, 14px)/1.5 Arial, sans-serif; color: var(--accent); }
+.tag-words sup { top: 0; align-self: flex-start; font: 500 clamp(11px, .72vw, 14px)/1.5 var(--mono); color: var(--accent); }
 .main .tag-words a:is(:hover, :focus-visible, .related) {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, var(--paper));
@@ -429,9 +434,9 @@
 }
 @container (max-width: 580px) {
   .tag-heading { gap: 10px; margin-bottom: 15px; }
-  .tag-heading h1 { font-size: 22px; }
+  .tag-heading h1 { font-size: 24px; }
   .tag-heading > span, .tag-views { font-size: 12px; }
-  .tag-views button { min-height: 32px; padding: 0 9px; gap: 4px; }
+  .tag-views button { min-height: 36px; padding: 0 9px; gap: 4px; font-size: 12px; }
   .tag-words { gap: 8px; }
   .main .tag-words a { padding: 5px 8px; font-size: calc(14px + var(--weight) * 10px); }
   .is-sky .tag-field { height: clamp(455px, 126cqw, 535px); }

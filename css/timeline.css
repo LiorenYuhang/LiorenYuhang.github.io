@@ -4,10 +4,6 @@
   --sheet: #f6f8f3;
   --etch: #245c61;
   --copper: #b3672f;
-  --research: #2e66a4;
-  --engineering: #087364;
-  --dev: #a75a1f;
-  --ai: #795799;
   --month: clamp(75px, 9cqw, 116px);
   --step: clamp(10px, 1.1cqw, 15px);
   --row: clamp(96px, 9.9cqw, 132px);
@@ -17,10 +13,6 @@
   --sheet: #14262e;
   --etch: #9bddcf;
   --copper: #fab77f;
-  --research: #90c6ff;
-  --engineering: #6cd6bd;
-  --dev: #ffb979;
-  --ai: #cdabf1;
 }
 .timebook [data-dir="research"] { --tone: var(--research); --n: 0; }
 .timebook [data-dir="engineering"] { --tone: var(--engineering); --n: 1; }
@@ -105,10 +97,11 @@
   font-size: clamp(14px, 1.42cqw, 20px);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 4px 12px #12341204;
+  box-shadow: 0 4px 12px #15324d05;
 }
 .timebook .tl-filters, .timebook .tl-tabs { gap: clamp(16px, 2.45cqw, 46px); }
 .timebook .tl-select { position: relative; }
+.timebook .tl-select:hover { color: var(--etch); }
 .tl-select select {
   cursor: pointer;
   appearance: none;
@@ -228,8 +221,8 @@
 }
 .tl-body { display: block; position: relative; min-width: 0; }
 .timebook .tl-meta { color: var(--muted); font-size: clamp(13px, 1.3cqw, 18px); gap: .38em; }
-.tl-meta span { color: var(--tone); }
-.tl-meta time { font-variant-numeric: tabular-nums; }
+.tl-meta span { color: var(--tone); min-width: 5em; }
+.tl-meta time { font: 1.04em/1.45 var(--mono); }
 .tl-meta time::before { content: "·"; margin: 0 .7em 0 .3em; }
 .tl-body strong { display: block; font-size: clamp(17px, 1.86cqw, 27px); line-height: 1.52; margin-top: .32em; overflow-wrap: anywhere; }
 .timebook .tl-source { font-size: clamp(13px, 1.32cqw, 19px); margin-left: 1.5em; color: var(--muted); }
@@ -276,6 +269,7 @@
   .tl-month { display: block; }
   .timebook .tl-month h3 { display: block; position: relative; width: fit-content; font-size: 22px; line-height: 40px; background: var(--paper); }
   .tl-month h3 small { font-size: 13px; }
+  .tl-meta span { min-width: auto; }
   .tl-month + .tl-month { margin-top: 18px; }
   .timebook .tl-node { grid-template-columns: 26px 1fr auto; padding-block: 16px; min-height: 92px; }
   .tl-wire { margin-left: 6px; margin-right: 9px; border: 0; }
@@ -285,7 +279,7 @@
   .tl-body strong { font-size: 16px; text-wrap: balance; }
   .timebook .tl-source { margin-left: 12px; font-size: 16px; }
   .tl-source span { display: none; }
-  .timebook .tl-meta { font-size: 12px; }
+  .timebook .tl-meta { font-size: 13px; }
 }
 @container (max-width: 370px) {
   .tl-plate { width: 66%; right: -16%; }
