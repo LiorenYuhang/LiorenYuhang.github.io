@@ -1,0 +1,126 @@
+@page {
+  size: A4;
+  margin: 13mm 16mm 15mm;
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    color: #516879;
+    font: 9pt Arial, sans-serif;
+  }
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
+body {
+  --ink: #142937;
+  --blue: #165678;
+  --muted: #465f70;
+  --line: #bbced8;
+  color: var(--ink);
+  font: 10pt/1.4 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.cv:lang(en) { line-height: 1.32; }
+
+/* Distribute spare space across sections without imposing a fixed page height. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 264mm;
+}
+.sheet + .sheet { break-before: page; }
+.sheet > * { flex: none; }
+section { margin-top: 4mm; }
+header, article, li, .toolkit { break-inside: avoid; }
+article + article { margin-top: 2.6mm; }
+h2, h3 { break-after: avoid; }
+a { color: var(--blue); text-decoration: none; }
+a, h3, p { overflow-wrap: anywhere; }
+strong, h3 { font-weight: 700; }
+.dot { color: #607f93; padding-inline: .2em; }
+.period, .number { white-space: nowrap; }
+
+header { border-top: 2pt solid var(--blue); padding-top: 4mm; }
+.identity { display: flex; align-items: center; justify-content: space-between; gap: 6mm; }
+h1 {
+  font: 700 28pt/1.15 Georgia, "Microsoft YaHei", "PingFang SC", serif;
+  letter-spacing: -.02em;
+}
+h1:lang(zh) { letter-spacing: .09em; }
+h1 small, .continuation span {
+  display: inline-block;
+  color: var(--blue);
+  font: 600 9pt/1.2 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.identity p { font-size: 10.6pt; margin-top: 1.5mm; }
+address { flex: none; text-align: right; font: normal 9.3pt/1.55 Arial, sans-serif; }
+address a { display: block; }
+.intro { margin-top: 4.5mm; font-size: 11pt; line-height: 1.52; text-wrap: balance; }
+.continuation { display: flex; align-items: baseline; gap: 4mm; padding-top: 2.5mm; }
+.continuation strong { font-size: 13pt; }
+.continuation a { margin-left: auto; font-size: 9.3pt; }
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+  color: var(--blue);
+  font-size: 12.2pt;
+  letter-spacing: .07em;
+  margin-bottom: 2.9mm;
+}
+h2:lang(en) { letter-spacing: .01em; }
+h2::after { content: ""; flex: 1; border-top: .7pt solid var(--line); }
+h3 { font-size: 10.6pt; line-height: 1.36; text-wrap: balance; hyphens: none; }
+h3 + p, p + .meta { margin-top: .65mm; }
+.meta, .authors { color: var(--muted); font-size: 9.4pt; line-height: 1.39; }
+.authors strong, .number { color: var(--ink); }
+.directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 5mm; }
+.directions article {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  margin: 0;
+}
+.directions p { margin-top: 1.65mm; line-height: 1.5; text-wrap: balance; }
+.directions .meta { font-size: 9pt; }
+.projects article + article { margin-top: 4.2mm; }
+.projects .role { margin-top: 1.15mm; line-height: 1.46; text-wrap: pretty; }
+.dated { display: grid; grid-template-columns: 13mm minmax(0, 1fr); gap: 1mm; }
+time { color: var(--blue); font-weight: bold; }
+.papers article + article { margin-top: 3.7mm; }
+.doi {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: .5mm;
+  font-size: 9pt;
+  border-bottom: .5pt solid var(--line);
+}
+.academic .directions h3 { font-size: 11.1pt; }
+.academic .directions p:not(.meta) { font-size: 10.6pt; line-height: 1.6; }
+.academic .papers article + article { margin-top: 6mm; }
+.academic .papers h3 { font-size: 11.4pt; line-height: 1.42; }
+.academic .papers p { margin-top: 1.15mm; font-size: 10pt; }
+.academic .doi { margin-top: 1.1mm; font-size: 9.5pt; }
+.work h3 a, .toolkit a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .15em;
+}
+.engineering .work h3 { font-size: 11.3pt; }
+.work h3 + p { line-height: 1.5; text-wrap: pretty; }
+.engineering .work article + article { margin-top: 3.8mm; }
+.toolkit ul { display: flex; flex-wrap: wrap; gap: 1.6mm 5mm; list-style: none; }
+.toolkit ul:lang(en) { display: grid; grid-template-columns: 1fr 1.15fr 1fr; }
+.toolkit li { font-size: 9.6pt; max-width: 100%; }
+.toolkit li::before { content: "›"; color: var(--blue); margin-right: 1.5mm; }
+.skills { margin-top: 2.6mm; }
+.awards article + article { margin-top: 2mm; }
+@media screen {
+  .sheet { max-width: 178mm; margin: 13mm auto; }
+}

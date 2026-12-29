@@ -1,0 +1,157 @@
+{% set zh = lang == 'zh' %}
+{% set engineering = kind == 'engineering' %}
+{% if engineering %}
+  {% set edition = '工程简历' if zh else 'Engineering résumé' %}
+{% else %}
+  {% set edition = '学术简历' if zh else 'Academic CV' %}
+{% endif %}
+
+{% macro authors(people) -%}
+  {%- for author in people -%}
+    {%- if not loop.first %}, {% endif -%}
+    {%- if author.me %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif -%}
+  {%- endfor -%}
+{%- endmacro %}
+
+{% macro interests() %}
+<section class="research">
+  <h2>{{ '研究方向' if zh else 'Research interests' }}</h2>
+  <div class="directions">
+    {% for r in p.research %}
+    <article>
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.text }}</p>
+      {% if r.keywords %}<p class="meta">{{ r.keywords | replace(' · ', ' · ') }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro projects() %}
+<section class="projects">
+  <h2>{{ '科研项目' if zh else 'Research projects' }}</h2>
+  {% for project in p.projects %}
+  <article>
+    <h3>{{ project.title }}</h3>
+    <p class="meta">{{ project.program }} <span class="dot">·</span> <span class="period">{{ project.period }}</span></p>
+    <p class="role">{{ project.role }}</p>
+    {% if project.rank %}<p class="meta">{{ project.rank }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro publications() %}
+<section class="papers">
+  <h2>{{ '学术论文' if zh else 'Publications' }}</h2>
+  {% for paper in p.papers %}
+  <article class="dated">
+    <time>{{ paper.year }}</time>
+    <div>
+      <h3>{{ paper.title }}</h3>
+      <p class="authors">{{ authors(paper.authors) }}</p>
+      <p class="meta"><em>{{ paper.venue }}</em>{% if paper.citation %} <span class="dot">·</span> {{ paper.citation }}{% endif %}
+        {% if paper.doi %}<a class="doi" href="https://doi.org/{{ paper.doi }}">DOI {{ paper.doi }}</a>{% endif %}
+      </p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro patents() %}
+<section class="patents">
+  <h2>{{ '专利' if zh else 'Patents' }}</h2>
+  {% for patent in p.patents %}
+  <article>
+    <h3>{{ patent.title }}</h3>
+    <p class="authors">{{ authors(patent.authors) }}</p>
+    <p class="meta"><span class="number">{{ patent.number }}</span> <span class="dot">·</span> {{ patent.status }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro practice() %}
+<section class="work">
+  <h2>{{ '工程实践' if zh else 'Engineering practice' }}</h2>
+  {% for work in p.work %}
+  <article>
+    <h3><a href="{{ work.url }}">{{ work.title }}</a></h3>
+    <p>{{ work.text }}</p>
+    {% if work.stack %}<p class="meta">{{ work.stack }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+<section class="toolkit">
+  <h2>{{ '开源代码与技术工具' if zh else 'Open source and technical skills' }}</h2>
+  <ul>
+    {% for repo in p.code %}<li><a href="{{ repo.url }}">{{ repo.title }}</a></li>{% endfor %}
+  </ul>
+  <p class="skills">{{ p.skills | join('   ·   ') }}</p>
+</section>
+{% endmacro %}
+
+<main lang="{{ lang }}" class="cv {{ kind }}">
+  <div class="sheet">
+    <header>
+      <div class="identity">
+        <div>
+          <h1>{{ p.name }} <small>{{ edition }}</small></h1>
+          <p>{{ p.role }} <span class="dot">·</span> {{ p.school }}</p>
+        </div>
+        <address>
+          <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+          <a href="{{ p.github }}">{{ p.github | replace('https://', '') }}</a>
+          <a href="{{ p.url }}">{{ p.url | replace('https://', '') }}</a>
+        </address>
+      </div>
+      {% if p.intro %}<p class="intro">{{ p.intro }}</p>{% endif %}
+    </header>
+    {% if engineering %}
+      {{ practice() }}
+      {{ projects() }}
+    {% else %}
+      {{ interests() }}
+      {{ publications() }}
+    {% endif %}
+  </div>
+
+  <div class="sheet">
+    <header class="continuation">
+      <strong>{{ p.name }}</strong>
+      <span>{{ edition }}</span>
+      <a href="{{ p.url }}">{{ p.url | replace('https://', '') }}</a>
+    </header>
+    {% if engineering %}
+      {{ publications() }}
+    {% else %}
+      {{ projects() }}
+    {% endif %}
+    {{ patents() }}
+    <section class="awards">
+      <h2>{{ '竞赛荣誉' if zh else 'Honors and awards' }}</h2>
+      {% for award in p.awards %}
+      <article class="dated">
+        <time>{{ award.year }}</time>
+        <div>
+          <p><strong>{{ award.prize }}</strong> <span class="dot">·</span> {{ award.event }}</p>
+          {% if award.detail %}<p class="meta">{{ award.detail }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% if p.extra and p.extra.length %}
+    <section>
+      <h2>{{ '其他经历' if zh else 'Additional experience' }}</h2>
+      {% for entry in p.extra %}
+      <article>
+        <h3>{{ entry.title }}</h3>
+        <p>{{ entry.text }}</p>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+</main>

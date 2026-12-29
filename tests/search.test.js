@@ -17,6 +17,9 @@ function readSource(file) {
   return frontMatter.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
 }
 var aboutSource = readSource(path.join(sourceRoot, 'about/index.md'));
+// The public record is the content source for both language variants.
+aboutSource._content = fs.readFileSync(path.resolve(sourceRoot, '../profile/public.yml'), 'utf8')
+  .replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 var configText = fs.readFileSync(path.resolve(__dirname, '..', '_config.yml'), 'utf8');
 var permalinkPattern = configText.match(/^permalink:\s*(.+)$/m)[1].trim();
 var publishedSources = {};

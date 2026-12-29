@@ -218,7 +218,7 @@ npx hexo clean    # 清理 public/
 
 ### 4.4 页面修改注意事项
 
-- **关于页** (`source/about/index.md`) — `head.njk` 中有特殊 CSS 控制侧边栏显示
+- **关于页** (`/about/`、`/about/en/`) — 只在 `profile/public.yml` 维护公开履历。双语页面、BibTeX、知识库和四份本地简历共用数据。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
 - **归档页** — `body-end.njk` 中有定制化标题文案
 - **分类/标签页** — 由 Hexo 自动生成，内容来自文章 Front-matter
 - **首页** — Content Hub 聚合大厅（通过 `scripts/home.js`、`source/_data/home.yml` 与 `layouts/home.njk` 自定义生成，不再是纯文章列表分页）

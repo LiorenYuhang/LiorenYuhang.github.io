@@ -21,8 +21,8 @@
     </div>
   </dialog>
   {% if is_archive() or is_category() or is_post() or is_tag() or page.type in ['tags', 'about', 'guestbook', 'site-search'] %}
-    <nav class="page-trail" aria-label="返回导航">
-      <a href="{{ url_for('/') }}">{{ icon('next') }}返回首页</a>
+    <nav class="page-trail" aria-label="{{ 'Back' if page.profile_language == 'en' else '返回导航' }}">
+      <a href="{{ url_for('/') }}">{{ icon('next') }}{{ 'Home' if page.profile_language == 'en' else '返回首页' }}</a>
       {% if is_post() %}
         <a href="{{ url_for(config.archive_dir + '/') }}" data-reading-origin>文章列表</a>
       {% elif is_tag() %}
@@ -85,7 +85,7 @@
     navigator.clipboard.writeText(email).then(function() {
       var toast = document.createElement('span');
       toast.className = 'email-copied-toast';
-      toast.textContent = '已复制';
+      toast.textContent = emailLink.closest('.pf[lang="en"]') ? 'Copied' : '已复制';
       item.style.position = 'relative';
       item.appendChild(toast);
       setTimeout(function() { toast.remove(); }, 1500);

@@ -336,12 +336,12 @@ function build() {
   if (fs.existsSync(ABOUT_FILE)) {
     var raw = normalizeMarkdownInput(fs.readFileSync(ABOUT_FILE, 'utf-8'));
     var parsed = frontMatter.parse(raw);
-    var body = parsed._content || '';
-    delete parsed._content;
+    var profile = require('../tools/profile');
+    var body = normalizeMarkdownInput(fs.readFileSync(profile.file, 'utf8'));
     var title = parsed.title || '关于我';
     var url = '/about/';
     var id = docId(url);
-    var cleaned = redactLocalFilesystemPaths(cleanMarkdown(body));
+    var cleaned = redactLocalFilesystemPaths(profile.knowledgeText());
 
     if (cleaned && cleaned.length > 10) {
       documents.push({

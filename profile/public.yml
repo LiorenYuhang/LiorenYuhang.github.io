@@ -1,0 +1,154 @@
+# 仅收录可公开的信息。记录来源和维护方法见 README.md。
+name: {zh: 刘宇杭, en: Yuhang Liu}
+role: {zh: 博士研究生, en: PhD student}
+school: {zh: 浙江理工大学, en: Zhejiang Sci-Tech University}
+email: 2026020503003@mails.zstu.edu.cn
+github: https://github.com/LiorenYuhang
+site: https://lyhhub.pages.dev
+intro:
+  zh: 我主要研究并联机器人的感知与控制，重点关注姿态估计、主动稳定与智能控制，同时探索机器人技术在医疗装备中的应用。
+  en: My research focuses on sensing and control for parallel robots, with particular emphasis on attitude estimation, active stabilization, and intelligent control. I also explore the application of robotics in medical devices.
+research:
+  - title: {zh: 并联机器人与主动稳定, en: Parallel robotics and active stabilization}
+    text: {zh: 研究并联机构的运动控制，探索如何在基座受到扰动时主动补偿姿态偏差。, en: I study motion control in parallel mechanisms and how to compensate for changes in platform orientation as the base moves.}
+    keywords: {zh: 任务空间控制 · 扰动抑制 · 智能控制, en: Task-space control · Disturbance rejection · Intelligent control}
+    icon: mechanism
+  - title: {zh: 机器人感知与系统工程, en: Robot perception and systems}
+    text: {zh: 将多源传感器反馈接入实时控制回路，研究机器人软件与硬件如何协同运行。, en: I integrate feedback from multiple sensors into real-time control loops and study how robot software and hardware work together.}
+    keywords: {zh: ROS 2 · 传感器融合 · 实时控制, en: ROS 2 · Sensor fusion · Real-time control}
+    icon: ros
+  - title: {zh: 医工交叉与医疗装备, en: Medical engineering and devices}
+    text: {zh: 关注聚焦超声装备，探索智能感知与机器人技术在医疗设备中的应用。, en: I explore focused ultrasound systems and the use of sensing and robotics in medical devices.}
+    keywords: {zh: 聚焦超声 · 智能感知 · 医学工程, en: Focused ultrasound · Intelligent sensing · Biomedical engineering}
+    icon: control
+projects:
+  - title:
+      zh: 基于房水分泌精准调控的 AI 辅助定位青光眼聚焦超声治疗仪的研发
+      en: Development of a focused ultrasound device with AI-assisted targeting for glaucoma treatment through precise control of aqueous humor secretion
+    program:
+      zh: 浙江省 2026 年“尖兵领雁+X”科技计划
+      en: Zhejiang Province 2026 “Jianbing Lingyan + X” Science and Technology Program
+    period: 2026.01–2028.12
+    role:
+      zh: 参与医疗机器人样机的制造与测试。
+      en: I help build and test a medical robot prototype.
+    rank:
+      zh: 项目成员第 7 位（共 22 人），学生中第 2 位
+      en: Listed seventh of 22 team members and second among students
+  - title:
+      zh: 泛眼科医疗器械关键技术开发
+      en: Development of key technologies for ophthalmic medical devices
+    program:
+      zh: 企业横向项目
+      en: Industry-sponsored research
+    period: 2024.03–2025.09
+    role:
+      zh: 参与 UCP 产品开发与临床实验。
+      en: I contributed to UCP product development and clinical testing.
+    rank:
+      zh: 项目成员第 6 位，学生中第 2 位
+      en: Listed sixth on the project team and second among students
+# 以下工程记录仅供本地工程简历使用。
+work:
+  - title: {zh: 6-PUS 平台的六轴控制与实机验证, en: Six-axis control of a 6-PUS platform}
+    stack: ROS 2 · Servo · IMU
+    text:
+      zh: 搭建 ROS 2 六轴控制系统，接入双 IMU。一次 137.132 秒的九阶段实机测试中，伺服频率为 50.32 Hz，六轴反馈共 41,400 条，全部返回。
+      en: I built a six-axis ROS 2 control system with two IMUs. A 137.132 s hardware test across nine stages averaged 50.32 Hz and returned all 41,400 actuator feedback records.
+    url: /2026/09/16/6-pus-stewart-3-ros2-real-hardware/
+  - title: {zh: 从位置伺服到原生轴向力控, en: From position control to axial force commands}
+    stack: PI-D · 6-PUS
+    text:
+      zh: 实现六轴 PI-D 轴向力指令控制。在一次 10 mm 升降往返实验中，按编码器读数和正运动学重建的 Z 向跟踪误差 RMS 为 0.028 mm。
+      en: I implemented PI-D control of axial force commands for six actuators. In a 10 mm vertical round trip, forward kinematics based on encoder readings yielded an RMS tracking error of 0.028 mm along Z.
+    url: /2026/11/13/6-pus-stewart-5-position-to-native-force-control/
+  - title: {zh: ROS 2 通信中间件延迟对比, en: ROS 2 middleware latency benchmark}
+    stack: Fast DDS · Cyclone DDS · Zenoh
+    text:
+      zh: 固定应用程序和 QoS 设置，对 Fast DDS、Cyclone DDS 与 Zenoh 0.13.0 进行了 150 次测试，采集 15 万个有效往返时延样本。
+      en: I compared Fast DDS, Cyclone DDS and Zenoh 0.13.0 with a fixed application and QoS settings, collecting 150,000 valid round-trip measurements across 150 runs.
+    url: /2026/10/07/ros2-rmw-zenoh-0-13-0-benchmark/
+papers:
+  - key: Liu2026IOP
+    type: article
+    title: 'Short-term effects of intravenous sodium pentobarbital versus topical proparacaine hydrochloride on intraocular pressure in New Zealand rabbits: A pilot study'
+    authors: [Yuhang Liu, Yuxin Zhang, Zengkai Chen, Yunhao Su, Kaijun Wang, Ji Fu]
+    venue: Open Veterinary Journal
+    year: 2026
+    volume: '16'
+    issue: '11'
+    pages: 7599–7607
+    doi: 10.5455/OVJ.2026.v16.i11.21
+  - key: Yin2023Transformer
+    type: article
+    title: 基于Transformer算法的园区综合能源需求预测
+    authors: [尹宇晨, 刘宇杭, 马愿谦, 雷一]
+    venue: 综合智慧能源
+    year: 2023
+    volume: '45'
+    issue: '10'
+    pages: 61–69
+    doi: 10.3969/j.issn.2097-0706.2023.10.008
+  - key: Ma2023Electricity
+    type: article
+    title: A customized electricity pricing approach that considering the gaming ability of users and the new power sales company
+    authors: [Yuanqian Ma, Yuhang Liu, Yuchen Yin, Zhenzhi Lin, Yi Lei, Haibo Li]
+    venue: Energy Reports
+    year: 2023
+    volume: '9'
+    issue: Supplement 7
+    pages: 1244–1258
+    doi: 10.1016/j.egyr.2023.04.171
+  - key: Ma2022ACPEE
+    type: inproceedings
+    title: A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park
+    authors: [Yuanqian Ma, Danni Lu, Yuhang Liu, Yuchen Yin]
+    venue: 2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)
+    year: 2022
+    pages: 416–420
+    doi: 10.1109/ACPEE53904.2022.9783675
+patents:
+  - title: 一种消融系统及方法
+    authors: [付际, 刘宇杭, 李秦川, 张海峰]
+    number: ZL 2025 1 1106197.1
+    status: {zh: 中国发明专利 · 2025 年 11 月授权, en: Chinese invention patent · Granted Nov 2025}
+    source: https://patents.google.com/patent/CN120586311B/zh
+  - title: 具备死点自锁与机械卸载特性的重型机器人腿部机构
+    authors: [李秦川, 罗文康, 刘宇杭, 张海峰]
+    number: ZL 2026 1 0873489.6
+    status: {zh: 中国发明专利 · 2026 年 9 月授权, en: Chinese invention patent · Granted Sep 2026}
+    source: https://patents.google.com/patent/CN122402683B/zh
+  - title: Method and Device for Integrated Energy Demand Forecasting of the Park Based on the Transformer Algorithm
+    authors: [Yuhang Liu, Yuchen Yin, Yuanqian Ma]
+    number: ZA202301898B
+    status: {zh: 南非专利 · 2023 年 5 月公告, en: South African patent · Published May 2023}
+    source: https://iponline.cipc.co.za/Publications/PublishedJournals/E_Journal_May%202023%20Part%202.pdf#page=396
+awards:
+  - year: 2023
+    prize: {zh: 国家二等奖, en: National Second Prize}
+    event: {zh: 全国大学生电子设计竞赛, en: National Undergraduate Electronics Design Contest}
+    detail: {zh: E 题 · 运动目标控制与自动追踪系统, en: Problem E · Moving target control and automatic tracking}
+  - year: 2023
+    prize: {zh: 省级一等奖, en: Provincial First Prize}
+    event: {zh: “智造杯”第七届浙江省大学生机器人竞赛, en: 7th Zhejiang Provincial University Robotics Competition (Zhizao Cup)}
+    detail: {zh: 旅游机器人寻宝组, en: Tourism robot · Treasure hunt}
+  - year: 2022
+    prize: {zh: 省级一等奖, en: Provincial First Prize}
+    event: {zh: 第十届浙江省大学生电子设计竞赛, en: 10th Zhejiang Provincial Undergraduate Electronics Design Contest}
+    detail: {zh: C 题 · 小车跟随行驶系统 · 浙江省第 2 / 220, en: Problem C · Vehicle following system · 2nd of 220 in Zhejiang}
+  - year: 2022
+    prize: {zh: 省级一等奖, en: Provincial First Prize}
+    event: {zh: 第六届浙江省大学生机器人竞赛, en: 6th Zhejiang Provincial University Robotics Competition}
+    detail: {zh: 旅游机器人探险组, en: Tourism robot · Exploration}
+code:
+  - title: {zh: 六轴位置伺服, en: Six-axis position control}
+    repo: 6pus-bone-drill-position-control
+  - title: {zh: 受力反馈辅助位置控制, en: Force-assisted position control}
+    repo: 6pus-bone-drill-force-assisted-position-control
+  - title: {zh: 原生轴向力控, en: Axial force control}
+    repo: 6pus-bone-drill-force-control
+  - title: {zh: 电缸单轴 UART 通信, en: Single-axis UART control}
+    repo: inspire-motor-uart
+  - title: {zh: 多轴 Modbus RTU 总线, en: Multi-axis Modbus RTU}
+    repo: inspire-motor-modbus
+skills: [MATLAB / Simulink, ROS 2, Python, C++, SolidWorks, Linux, Git]
