@@ -97,6 +97,11 @@ body .footer { padding: 0; }
   font-size: 14px;
   color: var(--muted);
 }
+.site-foot-links { display: inline-flex; align-items: center; gap: 1.35em; }
+.privacy-choice { padding: 18px 22px; background: var(--tint); border-radius: 8px; }
+.privacy-choice #privacy-status { margin: 0; }
+.privacy-choice button { margin-top: 12px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: var(--blue); font: inherit; cursor: pointer; }
+.privacy-choice button:hover { background: var(--paper); }
 .site-colophon a {
   display: inline-flex;
   align-items: center;

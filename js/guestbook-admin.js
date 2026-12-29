@@ -67,6 +67,7 @@ function show(info) {
   if (!info.configured && !local) throw new Error('站长账号尚未配置。');
   find('#connection').hidden = true;
   if (info.authenticated) {
+    try { localStorage.setItem('traffic:off', '1'); } catch { /* Storage may be disabled. */ }
     find('#signin').hidden = true;
     dashboard.hidden = signOut.hidden = false;
     initDiscussion(dashboard);
