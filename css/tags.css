@@ -123,6 +123,13 @@
   line-height: 1.5;
 }
 .tag-words span { min-width: 0; overflow-wrap: anywhere; }
+.tag-words .same-posts em { font-style: normal; }
+.is-sky .same-posts:not(.minor) i { --weight: .35; }
+.is-sky .same-posts:not(.minor) em {
+  display: inline-block;
+  transform: scale(.74);
+}
+.is-sky .same-posts:not(.minor):is(:hover,:focus-visible,.marked) em { transform: none; }
 .tag-words sup { top: 0; align-self: flex-start; font: 500 clamp(11px, .72vw, 14px)/1.5 var(--mono); color: var(--accent); }
 .main .tag-words a:is(:hover, :focus-visible, .related) {
   color: var(--accent);

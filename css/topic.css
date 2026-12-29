@@ -1,4 +1,4 @@
-/* The topic template loads the V9 shell and palette before these local rules. */
+/* The topic template loads the shared shell and palette before these local rules. */
 .topic-guide {
   --space: var(--pad);
   --gap: clamp(25px, 4.3cqw, 64px);
@@ -55,7 +55,7 @@
 }
 .guide-sketch { padding-inline: min(2cqw, 20px); color: #266895; }
 [data-theme="dark"] .guide-head::before { filter: brightness(2); }
-.guide-trail, .guide-trail a, .guide-links, .guide-links a, .guide-code, .guide-code :is(h2, a) {
+.guide-trail, .guide-trail a, .guide-links, .guide-links a, .guide-code :is(h2, a) {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -72,6 +72,7 @@
 .guide-body h2 { font-size: 21px; letter-spacing: .015em; line-height: 1.5; text-wrap: balance; }
 
 /* Inactive figures reserve the same grid area so switching never moves the directory. */
+.topic-guide :is(#guide-show, #guide-heading, #guide-code-heading, .guide-repos > div) { scroll-margin-top: 20px; }
 .guide-show { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .guide-switch {
   display: flex;
@@ -142,7 +143,16 @@
   color: white;
   cursor: zoom-in;
 }
-.guide-media .guide-zoom svg {
+.guide-media .guide-play {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  color: #fff;
+}
+.guide-media .guide-play .pause, .guide-media .guide-play.playing .play { display: none; }
+.guide-media .guide-play.playing .pause { display: block; }
+.guide-media :is(.guide-zoom, .guide-play) svg {
   width: 30px;
   height: 30px;
   padding: 6px;
@@ -150,8 +160,8 @@
   border-radius: 5px;
   background: #0a2543a8;
 }
-.guide-media .guide-zoom:hover svg { background: var(--blue); color: var(--paper); }
-.guide-media .guide-zoom:focus-visible { outline-offset: -3px; }
+.guide-media button:hover svg { background: var(--blue); color: var(--paper); }
+.guide-media button:focus-visible { outline-offset: -3px; }
 #guide-viewer { max-width: 96vw; max-height: 94dvh; background: var(--paper); border-radius: 7px; }
 #guide-viewer :is(img, video) {
   display: block;
@@ -238,12 +248,13 @@
 .guide-code {
   border-top: 1px solid var(--line);
   margin: 0 var(--space);
-  padding: 20px 0 0;
-  gap: 12px clamp(20px, 3vw, 48px);
-  flex-wrap: wrap;
+  padding-top: 20px;
 }
 .guide-code h2 { font-size: 17px; gap: 9px; }
-.guide-code a { font-size: 14px; }
+.guide-code a { font-size: 14px; width: fit-content; }
+.guide-code p { font-size: var(--meta-size); line-height: 1.75; color: var(--muted); }
+.guide-code > p { margin-top: 6px; }
+.guide-repos { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 13px; gap: 1.8em; }
 @media (prefers-reduced-motion: no-preference) {
   .guide-directory a::before, .guide-switch button { transition: background-color .18s, color .18s, box-shadow .18s; }
   .guide-directory svg, .guide-links svg, .guide-code a svg { transition: transform .2s ease-out, color .2s; }
@@ -296,9 +307,9 @@
   .guide-directory h3 { font-size: 16px; }
   .guide-directory .is-selected small { position: absolute; right: 26px; top: 16px; }
   .guide-directory svg { width: 15px; height: 15px; }
-  .guide-code { display: grid; gap: 0; padding: 16px 0 0; }
-  .guide-code h2 { margin-bottom: 6px; }
-  .guide-code a { justify-content: space-between; min-height: 44px; }
+  .guide-code { padding-top: 16px; }
+  .guide-code a { min-height: 40px; }
+  .guide-repos { grid-template-columns: 1fr; margin-top: 6px; gap: 8px; }
 }
 @media (max-width: 359px) {
   .guide-head h1 { letter-spacing: 0; }

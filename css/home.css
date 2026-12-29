@@ -102,10 +102,10 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto;
   align-items: center;
   gap: .68em;
-  padding: var(--inset);
+  padding: calc(1.2 * var(--inset)) var(--inset);
   color: var(--ink);
   overflow: hidden;
   border-radius: 9px;
@@ -113,8 +113,8 @@
   background: linear-gradient(115deg, color-mix(in srgb, var(--draft) 2%, var(--paper)) 12%, color-mix(in srgb, var(--draft) 8%, var(--paper)));
   font-size: clamp(15px,1.78cqw,25px);
 }
-.home-chapters .home-chapter:nth-child(2) { --draft: var(--engineering); }
-.home-chapters .home-chapter:nth-child(3) { --draft: var(--dev); }
+.home-chapters [data-topic="robotics-systems"] { --draft: var(--engineering); }
+.home-chapters [data-topic="web-ai"] { --draft: var(--dev); }
 .home-chapter::before {
   content: "";
   position: absolute;
@@ -129,13 +129,12 @@
 .home-number { display: flex; align-items: center; gap: 9px; color: var(--draft); font: 600 .76em/1 var(--mono); letter-spacing: .055em; }
 .home-number::after { content: ""; width: 2em; height: 1px; background: currentColor; opacity: .45; }
 .home-chapter strong { line-height: 1.44; max-width: 5.55em; text-wrap: balance; letter-spacing: .025em; }
-.home-chapter small { font-size: var(--meta-size); color: var(--muted); line-height: 1.45; }
 .home-sketch {
   position: absolute;
-  right: 2%;
+  right: 3%;
   top: 50%;
-  margin-top: -21%;
-  width: 42%;
+  margin-top: -19.5%;
+  width: 39%;
   height: auto;
   z-index: -1;
   color: var(--draft);
@@ -147,7 +146,7 @@
 [data-theme="dark"] .home-sketch use[href$="active-stabilization"] { color: #28567b; }
 [data-theme="dark"] .home-sketch use[href$="robotics-systems"] { color: #185951; }
 [data-theme="dark"] .home-sketch use[href$="web-ai"] { color: #8a4920; }
-.home-chapter .home-icon { position: absolute; left: calc(var(--inset) + 4.95em); bottom: var(--inset); color: var(--draft); font-size: var(--meta-size); width: 1.4em; height: 1.45em; }
+.home-chapter .home-icon { position: absolute; left: calc(var(--inset) + 4.9em); top: calc(1.2 * var(--inset) - .28em); color: var(--draft); font-size: var(--meta-size); width: 1.4em; height: 1.45em; }
 .home-chapters .home-chapter:is(:hover, :focus-visible) { border-color: color-mix(in srgb, var(--draft) 56%, var(--paper)); color: var(--draft); }
 .home-heading { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 10px; }
 .home-heading a { display: flex; align-items: center; font-size: var(--meta-size); gap: 7px; color: var(--blue); min-height: 36px; }
@@ -200,7 +199,6 @@
 @container (max-width: 848px) {
   .home-chapters { gap: 11px; }
   .home-chapters .home-chapter { --inset: 14px; }
-  .home-sketch { width: 40%; margin-top: -20%; }
 }
 @media (max-width: 850px) {
   .home-story { padding: 24px; }
@@ -214,18 +212,17 @@
   .home-question h2 { font-size: 27px; }
   .home-chapters { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
   .home-chapters .home-chapter {
-    grid-template-columns: auto 1fr 72px 16px;
-    grid-template-rows: auto auto;
-    gap: 3px 12px;
-    min-height: 82px;
-    padding: 12px 15px;
+    grid-template-columns: auto 1fr 62px 16px;
+    grid-template-rows: auto;
+    gap: 12px;
+    min-height: 76px;
+    padding: 10px 15px;
   }
-  .home-number { grid-row: 1 / 3; font-size: 12px; }
+  .home-number { font-size: 12px; }
   .home-number::after { display: none; }
-  .home-chapter strong { max-width: none; font-size: 16px; align-self: end; }
-  .home-chapter small { grid-row: 2; grid-column: 2; align-self: start; font-size: 12px; }
-  .home-sketch { width: 68px; top: 50%; margin-top: -34px; right: 42px; }
-  .home-chapter .home-icon { position: static; grid-column: 4; grid-row: 1 / 3; width: 17px; }
+  .home-chapter strong { max-width: none; font-size: 16px; }
+  .home-sketch { width: 62px; margin-top: -31px; right: 42px; }
+  .home-chapter .home-icon { position: static; grid-column: 4; width: 17px; }
   #start-here, .home-heading { margin-top: 24px; }
   .home-heading { margin-bottom: 2px; }
   .home-body h2 { font-size: 20px; gap: 11px; }
@@ -264,10 +261,15 @@
   .home-sky::after { left: 36%; }
   #home-star { left: 34%; }
 }
+@media (min-width: 390px) and (max-width: 435px) {
+  .home-chapters .home-chapter { gap: 8px; padding-inline: 13px; }
+  .home-sketch { right: 35px; }
+}
 @media (max-width: 389px) {
   .home-chapter strong { font-size: clamp(14px, 4.2vw, 16px); }
-  .home-sketch { width: 58px; margin-top: -29px; right: 30px; }
-  .home-chapters .home-chapter { grid-template-columns: auto 1fr 55px 14px; gap: 3px 8px; padding-inline: 11px; }
+  .home-sketch { width: 58px; margin-top: -29px; right: 10px; }
+  .home-chapters .home-chapter { grid-template-columns: auto 1fr 58px; gap: 8px; padding-inline: 11px; min-height: 70px; }
+  .home-chapter .home-icon { display: none; }
 }
 @media (max-width: 360px) {
   .home-heading { gap: 6px; }

@@ -3,7 +3,7 @@
   const main = document.querySelector('.main');
   const column = main.querySelector('.column');
   const nav = main.querySelector('.sidebar-menu');
-  const links = [...nav.querySelectorAll('.menu-item a[href]')];
+  const links = [...nav.querySelectorAll('.menu-item a[href]:not(.profile-en)')];
   if (!links.length) return;
   const profile = main.querySelector('.site-author');
   const contacts = main.querySelector('.links-of-author');
@@ -32,9 +32,10 @@
   const last = links.length - 1;
   const path = location.pathname.replace(/index\.html$/, '');
   const section = template.hasAttribute('data-articles') ? '/archives/' : path;
-  let current = Math.max(0, links.findIndex(link => section === link.pathname ||
-    (link.pathname !== '/' && section.startsWith(link.pathname))));
-  links[current].setAttribute('aria-current', 'page');
+  let current = links.findIndex(link => section === link.pathname ||
+    (link.pathname !== '/' && section.startsWith(link.pathname)));
+  if (current >= 0) links[current].setAttribute('aria-current', 'page');
+  else track.hidden = true;
   nav.setAttribute('aria-label', '站点导航');
   nav.prepend(track);
   const icons = {
@@ -54,11 +55,38 @@
     link.draggable = false;
     const title = document.createElement('span');
     title.textContent = link.textContent.trim();
+    title.dataset.zh = title.textContent;
     link.replaceChildren(...link.querySelectorAll('svg'), title);
   }
 
+  const englishLabels = { '/':'Home', '/about/':'About', '/archives/':'Articles', '/tags/':'Tags', '/guestbook/':'Guestbook', '/search/':'Search' };
+  const bio = profile.querySelector('.site-description');
+  const about = profile.querySelector('.site-author-name');
+  const name = about.textContent;
+  const intro = bio.innerHTML;
+  function language() {
+    const en = root.lang === 'en';
+    nav.setAttribute('aria-label', en ? 'Site navigation' : '站点导航');
+    document.querySelector('.back-to-top')?.setAttribute('aria-label', en ? 'Back to top' : '返回顶部');
+    drawer.setAttribute('aria-label', nav.getAttribute('aria-label'));
+    drawer.querySelector('.home-close').setAttribute('aria-label', en ? 'Close menu' : '关闭菜单');
+    menuButton.firstChild.textContent = en ? 'Menu ' : '菜单 ';
+    menuButton.setAttribute('aria-label', en ? 'Menu' : '菜单');
+    for (const link of links) {
+      const title = link.querySelector('span');
+      title.textContent = en ? englishLabels[link.pathname] || title.dataset.zh : title.dataset.zh;
+    }
+    about.textContent = main.querySelector('.home-bar strong').textContent = en ? 'Yuhang Liu' : name;
+    bio.innerHTML = en ? 'PhD student · ZSTU<br>Robotics &amp; medical engineering' : intro;
+    const copy = contacts.querySelector('[data-copy-email]');
+    if (copy) {
+      copy.title = en ? 'Copy email address' : '复制邮箱';
+      copy.setAttribute('aria-label', copy.title);
+    }
+    drawIcon();
+  }
   let horizontal, step, edge, frame, travel, drag, pending, fallback, sections, skipClick = false;
-  let position = current, speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
+  let position = Math.max(current, 0), speed = 0, lift = 0, bounce = 0, tilt = 0, age = 1;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
     horizontal = narrow.matches && !drawer.open;
@@ -83,7 +111,9 @@
     draw();
   }
   function drawIcon() {
-    themeButton.setAttribute('aria-label', goal ? '切换到浅色模式' : '切换到深色模式');
+    themeButton.setAttribute('aria-label', root.lang === 'en'
+      ? (goal ? 'Switch to light mode' : 'Switch to dark mode')
+      : (goal ? '切换到浅色模式' : '切换到深色模式'));
     const phase = smooth((night - .04) / .78), sun = smooth((night - .31) / .62);
     orb.setAttribute('r', 9 - 4.35 * phase);
     shade.setAttribute('cx', 15.7 + 9 * phase);
@@ -132,7 +162,7 @@
     cord.style.opacity = 1 - smooth((night - .12) / .5);
     if (night < .62) drawCord(y + step / 2, slide);
     links.forEach((link, i) => {
-      const weight = 1 - smooth(Math.abs(i - (position - tilt * .15 * morph)) / .94);
+      const weight = track.hidden ? 0 : 1 - smooth(Math.abs(i - (position - tilt * .15 * morph)) / .94);
       const focus = weight * (1 - .6 * velocity);
       link.style.setProperty('--heat', 100 * weight + '%');
       link.style.setProperty('--shift', ((2.3 + .7 * morph - .9 * bounce) * focus) + 'px');
@@ -144,12 +174,14 @@
     if (!frame) frame = requestAnimationFrame(tick);
   }
   function settle(to) {
-    position = to;
+    track.hidden = to < 0;
+    position = Math.max(to, 0);
     speed = lift = bounce = tilt = 0;
     age = 1;
     travel = null;
   }
   function move(to) {
+    if (to < 0 || track.hidden) { settle(to); draw(); return; }
     const delta = to - position, d = Math.abs(delta);
     if (reduced.matches || d < .03) { settle(to); draw(); return; }
     const times = [75, 150, 175, 190, 200], index = Math.min(3, Math.floor(d));
@@ -267,7 +299,7 @@
 
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
-  if (path === links[current].pathname || path === '/about/en/') {
+  if (path === links[current]?.pathname || path === '/about/en/') {
     const module = import('/js/sections.js').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
@@ -298,6 +330,7 @@
     if (!event.isPrimary || !plain(event)) return;
     cancelPending();
     const link = event.target.closest('a[href]');
+    if (link?.classList.contains('profile-en')) return;
     drag = { id: event.pointerId, start: axis(event), link };
     if (local(link)) {
       if (!reduced.matches) move(links.indexOf(link));
@@ -348,8 +381,11 @@
     menuButton.setAttribute('aria-expanded', 'false');
     place();
   });
+  document.addEventListener('DOMContentLoaded', language, { once: true });
+  document.addEventListener('profile:language', language);
+  document.addEventListener('section:activate', language, true);
+  language();
   place();
-  drawIcon();
   new ResizeObserver(measure).observe(nav.querySelector('.menu'));
   new ResizeObserver(() => {
     if (!narrow.matches) main.style.setProperty('--rail-height', column.offsetHeight + 'px');

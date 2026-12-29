@@ -217,6 +217,7 @@ export default function init(page) {
   const compact = word => word.toLowerCase().replace(/\s/g, '');
   const nodes = [];
   const byPost = new Map();
+  const largeSets = new Set();
   for (const section of sections) {
     const title = section.querySelector('h2').textContent.trim();
     section.querySelectorAll('a').forEach((link, rank) => {
@@ -226,6 +227,18 @@ export default function init(page) {
         posts: link.dataset.posts.split(',').filter(Boolean), neighbours: new Set(),
         keywords: compact([name, title, link.dataset.aliases || ''].join('|'))
       };
+      // Keep the first prominent label in the curated order at full strength.
+      // Only its exact article-set repeats get a smaller glyph, never a smaller link.
+      if (node.posts.length > 1 && Number(link.style.getPropertyValue('--weight')) >= .5) {
+        const key = [...node.posts].sort().join(',');
+        if (largeSets.has(key)) {
+          link.classList.add('same-posts');
+          const glyph = document.createElement('em');
+          glyph.textContent = name;
+          link.querySelector('span').replaceChildren(glyph);
+        }
+        largeSets.add(key);
+      }
       // Index shared articles once. Hovering only reads the stored neighbours.
       for (const post of node.posts) {
         if (!byPost.has(post)) byPost.set(post, []);
@@ -307,7 +320,7 @@ export default function init(page) {
     else if (!more.hidden) caption.textContent = '当前显示 ' + visible.length + ' 个标签';
     else caption.textContent = group
       ? filters.find(btn => btn.dataset.group === group).textContent.trim() + ' · ' + visible.length + ' 个标签'
-      : '字号表示文章数，连线表示标签在同一篇文章中出现';
+      : '连线表示标签在同一篇文章中出现';
     edges = connect(lines, visible, node, !!group);
     positionStars();
   }

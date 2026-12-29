@@ -92,6 +92,28 @@
 }
 .pf-bio address svg { color: var(--blue); width: 1.27em; height: 1.27em; }
 .pf-bio address svg + svg { width: 1em; height: 1em; }
+.pf-mail { display: grid; grid-template-columns: minmax(0,auto) auto; align-items: center; max-width: 100%; gap: 0 .25em; }
+.pf-mail a { overflow-wrap: anywhere; user-select: text; }
+.folio .pf-mail [data-copy-email] {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+.folio .pf-mail [data-copy-email]:is(:hover,:focus-visible) { background: var(--tint); }
+.pf-mail [data-copy-status] { grid-column: 1 / -1; font-size: .92em; color: var(--accent); }
+.pf-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35em;
+  margin-top: .6em;
+  font: 500 max(13px, .9em)/1.4 Arial, sans-serif;
+  color: var(--accent);
+}
+.pf-resources a, .folio .pf-focus-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; }
+.pf-resources a:hover, .pf-focus-link:hover { text-decoration: underline; text-underline-offset: .23em; }
+.pf-resources svg { width: 1em; height: 1em; }
 .pf-instrument { min-width: 0; position: relative; }
 .pf-plate { width: 100%; height: clamp(230px, 26cqw, 350px); position: relative; overflow: clip; }
 .pf-plate::before {
@@ -168,11 +190,12 @@
 .pf-focus article + article { border-left: 1px solid var(--line); }
 .pf-focus svg { color: var(--blue); width: 2em; height: 2em; margin-bottom: .86em; stroke-width: 1.45; }
 .pf-focus p { color: var(--soft-ink); font-size: .95em; line-height: 1.83; text-wrap: pretty; margin-block: .58em 1em; }
-.pf-focus small { margin-top: auto; font-size: .84em; line-height: 1.7; color: var(--accent); }
+.folio .pf-focus-link { margin-top: auto; font-size: .9em; line-height: 1.5; color: var(--accent); align-self: start; justify-self: start; }
+.pf-focus-link::after { content: '→'; }
 @supports (grid-template-rows: subgrid) {
   @container (width > 720px) {
     .pf-focus article { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
-    .pf-focus small { margin-top: 0; }
+    .folio .pf-focus-link { margin-top: 0; }
   }
 }
 .pf-program { display: grid; grid-template-columns: calc(var(--entry-start) - 3cqw) 1fr; column-gap: 3cqw; align-items: baseline; }
@@ -185,12 +208,13 @@
 .pf-records section > article { padding-block: 1.32em; }
 .pf-records section > article:first-of-type { padding-top: 0; }
 .pf-records section > article:last-child { padding-bottom: 0; }
-.pf-paper, .pf-award { display: grid; grid-template-columns: 4.8em 1fr; }
-.pf-paper time, .pf-award time { color: var(--muted); font: .96em/1.75 var(--label); font-variant-numeric: tabular-nums; }
-.pf-paper > div { min-width: 0; }
+.pf-award { display: grid; grid-template-columns: 4.8em 1fr; }
+.pf-award time { color: var(--muted); font: .96em/1.75 var(--label); font-variant-numeric: tabular-nums; }
 .folio .pf-paper h3 { font: 600 clamp(18px,1.9cqw,24px)/1.46 Georgia, "PingFang SC", "Microsoft YaHei", serif; text-wrap: balance; }
 .pf-authors { font-size: .95em; color: var(--soft-ink); margin-top: .53em; }
 .pf-authors strong { color: var(--accent); }
+.pf-gloss { font-size: .92em; margin-top: .5em; color: var(--soft-ink); }
+.pf-gloss span { margin-right: .5em; font-size: .9em; color: var(--accent); }
 .pf-imprint, .pf-patent p:last-child, .pf-award p { color: var(--muted); font-size: .91em; margin-top: 3px; }
 .folio .pf-library { position: absolute; top: clamp(36px,4cqw,60px); right: 0; color: var(--blue); border: 1px solid var(--line); border-radius: 5px; padding: .38em .85em; font-size: .85em; }
 .folio .pf-library:hover, .folio .pf-copy:hover { background: var(--tint); }
@@ -247,6 +271,8 @@
   .pf:lang(en) .pf-school { gap: 0; width: fit-content; }
   .pf-intro { margin-top: 22px; line-height: 1.85; }
   .pf-bio address { font-size: .86em; margin-top: .7em; }
+  .pf-resources { margin-top: .25em; column-gap: 1.1em; }
+  .pf-resources a, .folio .pf-focus-link { min-height: 40px; }
   .pf-instrument { position: absolute; top: 9px; width: 35%; right: 2%; }
   .pf-plate { height: 105px; }
   .pf:lang(en) .pf-instrument { width: 33%; }
@@ -264,13 +290,13 @@
   .pf-records section { padding-block: 29px; }
   .pf-program + .pf-program { margin-top: 1.25em; padding-top: 1.25em; }
   .folio .pf-program h3 { font-size: 1.05em; }
-  .pf-paper { display: block; }
-  .pf-paper time { display: block; font-size: .88em; margin-bottom: .45em; }
   .folio .pf-library { top: 27px; font-size: .81em; }
   .pf-citation { gap: 4px 12px; }
   .pf:lang(en) .pf-bio h1 { font-size: min(8.6cqw,43px); }
 }
 @container (max-width: 450px) {
+  .pf-bio address { justify-content: space-between; column-gap: .5em; }
+  .pf-bio address svg + svg { display: none; }
   .pf:lang(en) .pf-jumps {
     justify-content: space-between;
     gap: 8px;
@@ -279,13 +305,17 @@
   }
   .pf:lang(en) .pf-jumps sup { display: none; }
 }
+@container (max-width: 380px) {
+  .pf-mail a svg { display: none; }
+}
 @container (max-width: 360px) {
   .pf-heading span::after { display: none; }
   .pf-jumps sup { display: none; }
   .pf-instrument { top: 15px; width: 31%; }
   .pf-plate { height: 88px; }
   .pf:lang(en) .pf-school { font-size: .84em; }
-  .pf-bio address { font-size: .8em; column-gap: .8em; }
+  .pf-bio address { font-size: .8em; }
+  .pf-bio address > a svg { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .pf-jumps a::after { transition: transform .16s ease-out; }

@@ -114,7 +114,8 @@
 .tl-select .home-icon { position: absolute; right: 0; pointer-events: none; }
 .tl-select .home-icon, .tl-pins summary svg:last-child { transform: rotate(90deg); width: .95em; }
 .timebook .tl-small { display: none; }
-.tl-tabs::before { content: ""; height: 1.15em; border-left: 1px solid var(--line); }
+.tl-select:not([hidden]) + .tl-tabs::before { content: ""; height: 1.15em; border-left: 1px solid var(--line); }
+.timebook .tl-select[hidden] { display: none; }
 .timebook .tl-tabs button { height: clamp(62px, 6.5cqw, 92px); position: relative; color: var(--muted); }
 .tl-tabs button::after {
   content: "";
