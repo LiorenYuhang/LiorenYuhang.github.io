@@ -630,7 +630,7 @@ mjx-container[display="true"] + br {
 
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
-  if (path === links[current].pathname) {
+  if (path === links[current].pathname || path === '/about/en/') {
     const module = import('/js/sections.js').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
@@ -1286,13 +1286,13 @@ mjx-container[display="true"] + br {
 
           <div class="post-tags">
               <a href="/tags/ROS-2/" rel="tag"># ROS 2</a>
-              <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="tag"># 机器人</a>
-              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/Docker/" rel="tag"># Docker</a>
+              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/Jazzy/" rel="tag"># Jazzy</a>
               <a href="/tags/Lyrical/" rel="tag"># Lyrical</a>
               <a href="/tags/ROS-1/" rel="tag"># ROS 1</a>
               <a href="/tags/Noetic/" rel="tag"># Noetic</a>
+              <a href="/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="tag"># 机器人</a>
           </div>
 
         

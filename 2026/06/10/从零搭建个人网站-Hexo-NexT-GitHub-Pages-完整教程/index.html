@@ -609,7 +609,7 @@ mjx-container[display="true"] + br {
 
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
-  if (path === links[current].pathname) {
+  if (path === links[current].pathname || path === '/about/en/') {
     const module = import('/js/sections.js').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;

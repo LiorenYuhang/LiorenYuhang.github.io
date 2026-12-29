@@ -224,6 +224,8 @@
       
         <tags>
             
+            <tag> Ubuntu </tag>
+            
             <tag> macOS </tag>
             
             <tag> Git </tag>
@@ -231,8 +233,6 @@
             <tag> GitHub </tag>
             
             <tag> Windows </tag>
-            
-            <tag> Ubuntu </tag>
             
             <tag> SSH </tag>
             
@@ -263,11 +263,9 @@
             
             <tag> ROS 2 </tag>
             
-            <tag> 机器人 </tag>
+            <tag> Docker </tag>
             
             <tag> Ubuntu </tag>
-            
-            <tag> Docker </tag>
             
             <tag> Jazzy </tag>
             
@@ -276,6 +274,8 @@
             <tag> ROS 1 </tag>
             
             <tag> Noetic </tag>
+            
+            <tag> 机器人 </tag>
             
         </tags>
       
@@ -312,11 +312,11 @@
             
             <tag> 实机控制 </tag>
             
+            <tag> 双IMU </tag>
+            
             <tag> 逆运动学 </tag>
             
             <tag> 正运动学 </tag>
-            
-            <tag> 双IMU </tag>
             
         </tags>
       

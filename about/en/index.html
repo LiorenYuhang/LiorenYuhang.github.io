@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="吾性自足，不假外求&lt;br&gt;明心见性，知行合一">
 <meta property="og:description" content="机器人 · 感知与控制 · 医工交叉">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-29T09:19:50.524Z">
+<meta property="article:published_time" content="2026-12-29T09:52:21.599Z">
 <meta property="article:author" content="刘宇杭">
 <meta name="twitter:card" content="summary">
 
@@ -598,7 +598,7 @@ mjx-container[display="true"] + br {
 
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
-  if (path === links[current].pathname) {
+  if (path === links[current].pathname || path === '/about/en/') {
     const module = import('/js/sections.js').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
@@ -700,7 +700,8 @@ Home</a>
     <a href="/about/" hreflang="zh-CN" lang="zh-CN" >中文</a>
     <a href="/about/en/" hreflang="en" lang="en" aria-current="page">English</a>
   </nav>
-  <header class="pf-identity" id="education">
+  
+  <header class="pf-identity" id="education" data-title="Yuhang Liu · Research profile">
     <div class="pf-bio">
       <h1>Yuhang Liu<span>刘宇杭</span></h1>
       <p class="pf-school"><strong>PhD student</strong><i></i><span>Zhejiang Sci-Tech University <abbr title="Zhejiang Sci-Tech University">ZSTU</abbr></span></p>
@@ -1025,6 +1026,334 @@ GitHub
       <p>Built with <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> and <a target="_blank" rel="noopener" href="https://theme-next.js.org/">NexT</a>, hosted on Cloudflare Pages.</p>
     </aside>
   </div>
+
+  <template class="pf-alternate">
+  <header class="pf-identity" id="education" data-title="刘宇杭 · 学术档案">
+    <div class="pf-bio">
+      <h1>刘宇杭<span>Yuhang Liu</span></h1>
+      <p class="pf-school"><strong>博士研究生</strong><i></i><span>浙江理工大学 <abbr title="Zhejiang Sci-Tech University">ZSTU</abbr></span></p>
+      <p class="pf-intro">我主要研究并联机器人的感知与控制，重点关注姿态估计、主动稳定与智能控制，同时探索机器人技术在医疗装备中的应用。</p>
+      <address id="contact">
+        <span id="联系方式-Contact"><a class="email-copy-link" href="mailto:2026020503003@mails.zstu.edu.cn" title="复制学校邮箱">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mail"/></svg>
+2026020503003@mails.zstu.edu.cn</a></span>
+        <a target="_blank" rel="noopener" href="https://github.com/LiorenYuhang">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-github"/></svg>
+GitHub 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+      </address>
+    </div>
+    <div class="pf-instrument">
+      <div class="pf-plate">
+        <svg class="pf-drawing" viewBox="0 0 130 106" role="img" aria-label="6-PUS 并联平台结构示意">
+          <g fill="none" stroke="currentColor" stroke-width=".28" opacity=".54">
+            <ellipse cx="65" cy="57" rx="57" ry="18" transform="rotate(-33 65 57)" stroke-dasharray="2 1.5"/>
+            <ellipse cx="65" cy="57" rx="56" ry="22" transform="rotate(27 65 57)"/>
+            <path d="M65 2v102M4 57h122" stroke-dasharray=".7 1.3"/>
+            <circle cx="65" cy="57" r="41" stroke-dasharray=".5 1.5"/>
+            <circle cx="65" cy="57" r="46"/>
+          </g>
+          <use href="/images/home/linework.svg#active-stabilization"/>
+          <g fill="currentColor"><circle cx="30.8" cy="26" r="1.1"/><circle cx="103.2" cy="82" r="1.1"/></g>
+          <g fill="#bd7631"><circle cx="108" cy="24" r="1.35"/><circle cx="22" cy="90" r="1.35"/></g>
+        </svg>
+        <div class="pf-photo" hidden><img loading="lazy" src="/images/topics/active-stabilization/hero.webp" alt="6-PUS 平台实机"></div>
+      </div>
+      <div class="pf-caption">
+        <a href="/start-here/active-stabilization/">6-PUS Stewart 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+        <button type="button" class="pf-swap" hidden aria-pressed="false">看实机</button>
+      </div>
+    </div>
+  </header>
+  <nav class="pf-jumps" aria-label="档案目录">
+    <a href="#research">研究方向</a>
+    <a href="#projects">科研项目<sup>2</sup></a>
+    <a href="#publications">论文<sup>4</sup></a>
+    <a href="#patents">专利<sup>3</sup></a>
+    <a href="#honors">荣誉</a>
+  </nav>
+  <div class="pf-records">
+    <section>
+      
+  <header class="pf-heading" id="研究方向-Research-Focus">
+    <span aria-hidden="true">01</span>
+    <h2 id="research"><a href="#research">研究方向</a></h2>
+    <small lang="en">Research focus</small>
+  </header>
+
+      <div class="pf-focus">
+      
+        <article>
+          
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mechanism"/></svg>
+
+          <h3>并联机器人与主动稳定</h3>
+          <p>研究并联机构的运动控制，探索如何在基座受到扰动时主动补偿姿态偏差。</p>
+          <small>任务空间控制 · 扰动抑制 · 智能控制</small>
+        </article>
+      
+        <article>
+          
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-ros"/></svg>
+
+          <h3>机器人感知与系统工程</h3>
+          <p>将多源传感器反馈接入实时控制回路，研究机器人软件与硬件如何协同运行。</p>
+          <small>ROS 2 · 传感器融合 · 实时控制</small>
+        </article>
+      
+        <article>
+          
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-control"/></svg>
+
+          <h3>医工交叉与医疗装备</h3>
+          <p>关注聚焦超声装备，探索智能感知与机器人技术在医疗设备中的应用。</p>
+          <small>聚焦超声 · 智能感知 · 医学工程</small>
+        </article>
+      
+      </div>
+    </section>
+    <section>
+      
+  <header class="pf-heading" id="科研项目-Research-Projects">
+    <span aria-hidden="true">02</span>
+    <h2 id="projects"><a href="#projects">科研项目</a></h2>
+    <small lang="en">Research projects</small>
+  </header>
+
+      <div class="pf-programs">
+        
+          <article class="pf-program">
+            <div><span>浙江省 2026 年“尖兵领雁+X”科技计划</span><time>2026.01–2028.12</time></div>
+            <h3>基于房水分泌精准调控的 AI 辅助定位青光眼聚焦超声治疗仪的研发</h3>
+            <p>参与医疗机器人样机的制造与测试。</p>
+          </article>
+        
+          <article class="pf-program">
+            <div><span>企业横向项目</span><time>2024.03–2025.09</time></div>
+            <h3>泛眼科医疗器械关键技术开发</h3>
+            <p>参与 UCP 产品开发与临床实验。</p>
+          </article>
+        
+      </div>
+    </section>
+    <section>
+      
+  <header class="pf-heading" id="论文-Publications">
+    <span aria-hidden="true">03</span>
+    <h2 id="publications"><a href="#publications">论文</a></h2>
+    <small lang="en">Publications</small>
+  </header>
+
+      <a class="pf-library" href="/about/publications.bib" download="Yuhang-Liu.bib">
+        <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>全部 BibTeX
+      </a>
+      
+        <article class="pf-paper" id="Liu2026IOP">
+          <time>2026</time>
+          <div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.5455/OVJ.2026.v16.i11.21">Short-term effects of intravenous sodium pentobarbital versus topical proparacaine hydrochloride on intraocular pressure in New Zealand rabbits: A pilot study</a></h3>
+            
+  <p class="pf-authors"><strong>Yuhang Liu</strong>, Yuxin Zhang, Zengkai Chen, Yunhao Su, Kaijun Wang, Ji Fu</p>
+
+            <p class="pf-imprint"><em>Open Veterinary Journal</em> · 16(11), 7599–7607</p>
+            <div class="pf-citation">
+              <a target="_blank" rel="noopener" href="https://doi.org/10.5455/OVJ.2026.v16.i11.21">DOI 10.5455/OVJ.2026.v16.i11.21 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+              <details>
+                <summary>BibTeX</summary>
+                <pre><code>@article{Liu2026IOP,
+  title = {{Short-term effects of intravenous sodium pentobarbital versus topical proparacaine hydrochloride on intraocular pressure in New Zealand rabbits: A pilot study}},
+  author = {Yuhang Liu and Yuxin Zhang and Zengkai Chen and Yunhao Su and Kaijun Wang and Ji Fu},
+  journal = {Open Veterinary Journal},
+  year = {2026},
+  volume = {16},
+  number = {11},
+  pages = {7599--7607},
+  doi = {10.5455/OVJ.2026.v16.i11.21},
+  url = {https://doi.org/10.5455/OVJ.2026.v16.i11.21}
+}</code></pre>
+                <button hidden class="pf-copy" type="button">复制引用</button>
+              </details>
+            </div>
+          </div>
+        </article>
+      
+        <article class="pf-paper" id="Yin2023Transformer">
+          <time>2023</time>
+          <div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.3969/j.issn.2097-0706.2023.10.008">基于Transformer算法的园区综合能源需求预测</a></h3>
+            
+  <p class="pf-authors">尹宇晨, <strong>刘宇杭</strong>, 马愿谦, 雷一</p>
+
+            <p class="pf-imprint"><em>综合智慧能源</em> · 45(10), 61–69</p>
+            <div class="pf-citation">
+              <a target="_blank" rel="noopener" href="https://doi.org/10.3969/j.issn.2097-0706.2023.10.008">DOI 10.3969/j.issn.2097-0706.2023.10.008 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+              <details>
+                <summary>BibTeX</summary>
+                <pre><code>@article{Yin2023Transformer,
+  title = {{基于Transformer算法的园区综合能源需求预测}},
+  author = {尹宇晨 and 刘宇杭 and 马愿谦 and 雷一},
+  journal = {综合智慧能源},
+  year = {2023},
+  volume = {45},
+  number = {10},
+  pages = {61--69},
+  doi = {10.3969/j.issn.2097-0706.2023.10.008},
+  url = {https://doi.org/10.3969/j.issn.2097-0706.2023.10.008}
+}</code></pre>
+                <button hidden class="pf-copy" type="button">复制引用</button>
+              </details>
+            </div>
+          </div>
+        </article>
+      
+        <article class="pf-paper" id="Ma2023Electricity">
+          <time>2023</time>
+          <div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.egyr.2023.04.171">A customized electricity pricing approach that considering the gaming ability of users and the new power sales company</a></h3>
+            
+  <p class="pf-authors">Yuanqian Ma, <strong>Yuhang Liu</strong>, Yuchen Yin, Zhenzhi Lin, Yi Lei, Haibo Li</p>
+
+            <p class="pf-imprint"><em>Energy Reports</em> · 9(Supplement 7), 1244–1258</p>
+            <div class="pf-citation">
+              <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.egyr.2023.04.171">DOI 10.1016/j.egyr.2023.04.171 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+              <details>
+                <summary>BibTeX</summary>
+                <pre><code>@article{Ma2023Electricity,
+  title = {{A customized electricity pricing approach that considering the gaming ability of users and the new power sales company}},
+  author = {Yuanqian Ma and Yuhang Liu and Yuchen Yin and Zhenzhi Lin and Yi Lei and Haibo Li},
+  journal = {Energy Reports},
+  year = {2023},
+  volume = {9},
+  number = {Supplement 7},
+  pages = {1244--1258},
+  doi = {10.1016/j.egyr.2023.04.171},
+  url = {https://doi.org/10.1016/j.egyr.2023.04.171}
+}</code></pre>
+                <button hidden class="pf-copy" type="button">复制引用</button>
+              </details>
+            </div>
+          </div>
+        </article>
+      
+        <article class="pf-paper" id="Ma2022ACPEE">
+          <time>2022</time>
+          <div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACPEE53904.2022.9783675">A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park</a></h3>
+            
+  <p class="pf-authors">Yuanqian Ma, Danni Lu, <strong>Yuhang Liu</strong>, Yuchen Yin</p>
+
+            <p class="pf-imprint"><em>2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)</em> · 416–420</p>
+            <div class="pf-citation">
+              <a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACPEE53904.2022.9783675">DOI 10.1109/ACPEE53904.2022.9783675 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+              <details>
+                <summary>BibTeX</summary>
+                <pre><code>@inproceedings{Ma2022ACPEE,
+  title = {{A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park}},
+  author = {Yuanqian Ma and Danni Lu and Yuhang Liu and Yuchen Yin},
+  booktitle = {2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)},
+  year = {2022},
+  pages = {416--420},
+  doi = {10.1109/ACPEE53904.2022.9783675},
+  url = {https://doi.org/10.1109/ACPEE53904.2022.9783675}
+}</code></pre>
+                <button hidden class="pf-copy" type="button">复制引用</button>
+              </details>
+            </div>
+          </div>
+        </article>
+      
+    </section>
+    <section>
+      
+  <header class="pf-heading" id="专利-Patents">
+    <span aria-hidden="true">04</span>
+    <h2 id="patents"><a href="#patents">专利</a></h2>
+    <small lang="en">Patents</small>
+  </header>
+
+      
+        <article class="pf-patent">
+          <h3>一种消融系统及方法</h3>
+          
+  <p class="pf-authors">付际, <strong>刘宇杭</strong>, 李秦川, 张海峰</p>
+
+          <p><a target="_blank" rel="noopener" href="https://patents.google.com/patent/CN120586311B/zh">ZL 2025 1 1106197.1 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a><span>中国发明专利 · 2025 年 11 月授权</span></p>
+        </article>
+      
+        <article class="pf-patent">
+          <h3>具备死点自锁与机械卸载特性的重型机器人腿部机构</h3>
+          
+  <p class="pf-authors">李秦川, 罗文康, <strong>刘宇杭</strong>, 张海峰</p>
+
+          <p><a target="_blank" rel="noopener" href="https://patents.google.com/patent/CN122402683B/zh">ZL 2026 1 0873489.6 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a><span>中国发明专利 · 2026 年 9 月授权</span></p>
+        </article>
+      
+        <article class="pf-patent">
+          <h3>Method and Device for Integrated Energy Demand Forecasting of the Park Based on the Transformer Algorithm</h3>
+          
+  <p class="pf-authors"><strong>Yuhang Liu</strong>, Yuchen Yin, Yuanqian Ma</p>
+
+          <p><a target="_blank" rel="noopener" href="https://iponline.cipc.co.za/Publications/PublishedJournals/E_Journal_May%202023%20Part%202.pdf#page=396">ZA202301898B 
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a><span>南非专利 · 2023 年 5 月公告</span></p>
+        </article>
+      
+    </section>
+    <section>
+      
+  <header class="pf-heading" id="荣誉-Honors">
+    <span aria-hidden="true">05</span>
+    <h2 id="honors"><a href="#honors">竞赛荣誉</a></h2>
+    <small lang="en">Honors & awards</small>
+  </header>
+
+      
+        <article class="pf-award">
+          <time>2023</time>
+          <strong>国家二等奖</strong>
+          <div><h3>全国大学生电子设计竞赛</h3><p>E 题 · 运动目标控制与自动追踪系统</p></div>
+        </article>
+      
+        <article class="pf-award">
+          <time>2023</time>
+          <strong>省级一等奖</strong>
+          <div><h3>“智造杯”第七届浙江省大学生机器人竞赛</h3><p>旅游机器人寻宝组</p></div>
+        </article>
+      
+        <article class="pf-award">
+          <time>2022</time>
+          <strong>省级一等奖</strong>
+          <div><h3>第十届浙江省大学生电子设计竞赛</h3><p>C 题 · 小车跟随行驶系统 · 浙江省第 2 / 220</p></div>
+        </article>
+      
+        <article class="pf-award">
+          <time>2022</time>
+          <strong>省级一等奖</strong>
+          <div><h3>第六届浙江省大学生机器人竞赛</h3><p>旅游机器人探险组</p></div>
+        </article>
+      
+    </section>
+    <aside id="关于本站-About-This-Site" class="pf-about">
+      <strong>关于本站</strong>
+      <p>使用 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> 搭建，采用 <a target="_blank" rel="noopener" href="https://theme-next.js.org/">NexT</a> 主题，由 Cloudflare Pages 托管。</p>
+    </aside>
+  </div>
+</template>
 </div>
 <script type="module">
   import init from '/js/profile.js';
