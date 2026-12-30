@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/LYH.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
 
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v=14">
 
 
 
@@ -91,12 +91,12 @@
       ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   })();
 </script>
-<link rel="stylesheet" href="/css/site-shell.css">
-<link rel="stylesheet" href="/css/navigation.css">
+<link rel="stylesheet" href="/css/site-shell.css?v=14">
+<link rel="stylesheet" href="/css/navigation.css?v=14">
 
-  <link rel="stylesheet" href="/css/discussion.css">
+  <link rel="stylesheet" href="/css/discussion.css?v=14">
 
-<link rel="preload" href="/js/site-shell.js" as="script">
+<link rel="preload" href="/js/site-shell.js?v=14" as="script">
 
   
   <link rel="expect" href="#reader-outline" blocking="render">
@@ -109,7 +109,7 @@
 
 
   <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
+    <link rel="stylesheet" href="/css/noscript.css?v=14">
   </noscript>
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
@@ -642,7 +642,7 @@ mjx-container[display="true"] + br {
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
   if (path === links[current]?.pathname || path === '/about/en/') {
-    const module = import('/js/sections.js').catch(() => null);
+    const module = import('/js/sections.js?v=14').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
       if (!api) return;
@@ -1124,8 +1124,8 @@ f_i(\mathbf{p},\mathbf{R})=
               <a href="/tags/%E5%B9%B6%E8%81%94%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="tag"># 并联机器人</a>
               <a href="/tags/6-PUS/" rel="tag"># 6-PUS</a>
               <a href="/tags/%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4/" rel="tag"># 工作空间</a>
-              <a href="/tags/ROS-2/" rel="tag"># ROS 2</a>
               <a href="/tags/%E5%AE%9E%E6%9C%BA%E6%8E%A7%E5%88%B6/" rel="tag"># 实机控制</a>
+              <a href="/tags/ROS-2/" rel="tag"># ROS 2</a>
               <a href="/tags/%E9%80%86%E8%BF%90%E5%8A%A8%E5%AD%A6/" rel="tag"># 逆运动学</a>
               <a href="/tags/%E6%AD%A3%E8%BF%90%E5%8A%A8%E5%AD%A6/" rel="tag"># 正运动学</a>
               <a href="/tags/%E5%8F%8CIMU/" rel="tag"># 双IMU</a>
@@ -1194,7 +1194,7 @@ f_i(\mathbf{p},\mathbf{R})=
     <button class="discussion-more" type="button" hidden>加载更多</button>
   </section>
   <script type="module">
-    import init from '/js/discussion.js';
+    import init from '/js/discussion.js?v=14';
     init(document.querySelector('.main-inner'));
   </script>
 
@@ -1284,9 +1284,9 @@ f_i(\mathbf{p},\mathbf{R})=
     
   
   
-<script src="/js/site-shell.js"></script>
+<script src="/js/site-shell.js?v=14"></script>
 <script src="/js/ai-markdown.js"></script>
-<script src="/js/ai-assistant.js"></script>
+<script src="/js/ai-assistant.js?v=14"></script>
 <script>
 if (location.pathname.startsWith('/archives/')) {
   const header = document.querySelector('.collection-header');

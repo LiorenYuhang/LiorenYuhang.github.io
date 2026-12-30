@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/LYH.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
 
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v=14">
 
 
 
@@ -71,10 +71,10 @@
       ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   })();
 </script>
-<link rel="stylesheet" href="/css/site-shell.css">
-<link rel="stylesheet" href="/css/navigation.css">
+<link rel="stylesheet" href="/css/site-shell.css?v=14">
+<link rel="stylesheet" href="/css/navigation.css?v=14">
 
-<link rel="preload" href="/js/site-shell.js" as="script">
+<link rel="preload" href="/js/site-shell.js?v=14" as="script">
 
   
   <link rel="expect" href="#reader-outline" blocking="render">
@@ -87,7 +87,7 @@
 
 
   <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
+    <link rel="stylesheet" href="/css/noscript.css?v=14">
   </noscript>
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
@@ -201,7 +201,7 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style><link rel="stylesheet" href="/css/articles.css"></head>
+</style><link rel="stylesheet" href="/css/articles.css?v=14"></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -617,7 +617,7 @@ mjx-container[display="true"] + br {
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
   if (path === links[current]?.pathname || path === '/about/en/') {
-    const module = import('/js/sections.js').catch(() => null);
+    const module = import('/js/sections.js?v=14').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
       if (!api) return;
@@ -969,7 +969,7 @@ mjx-container[display="true"] + br {
     </section>
   
   <script type="module">
-    import init from "/js/articles.js";
+    import init from "/js/articles.js?v=14";
     init(document.querySelector('.main-inner.article-index'));
   </script>
 
@@ -1042,9 +1042,9 @@ mjx-container[display="true"] + br {
     
   
   
-<script src="/js/site-shell.js"></script>
+<script src="/js/site-shell.js?v=14"></script>
 <script src="/js/ai-markdown.js"></script>
-<script src="/js/ai-assistant.js"></script>
+<script src="/js/ai-assistant.js?v=14"></script>
 <script>
 if (location.pathname.startsWith('/archives/')) {
   const header = document.querySelector('.collection-header');

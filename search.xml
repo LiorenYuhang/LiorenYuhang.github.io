@@ -59,11 +59,11 @@
             
             <tag> 6-PUS </tag>
             
-            <tag> 实机控制 </tag>
-            
             <tag> 位置伺服 </tag>
             
             <tag> 原生轴向力控 </tag>
+            
+            <tag> 实机控制 </tag>
             
         </tags>
       
@@ -129,13 +129,13 @@
             
             <tag> 6-PUS </tag>
             
-            <tag> ROS 2 </tag>
+            <tag> PID控制 </tag>
             
             <tag> 实机控制 </tag>
             
-            <tag> 双IMU </tag>
+            <tag> ROS 2 </tag>
             
-            <tag> PID控制 </tag>
+            <tag> 双IMU </tag>
             
             <tag> LADRC </tag>
             
@@ -308,9 +308,9 @@
             
             <tag> 工作空间 </tag>
             
-            <tag> ROS 2 </tag>
-            
             <tag> 实机控制 </tag>
+            
+            <tag> ROS 2 </tag>
             
             <tag> 逆运动学 </tag>
             
@@ -495,9 +495,9 @@
       
         <tags>
             
-            <tag> ROS 2 </tag>
-            
             <tag> 实机控制 </tag>
+            
+            <tag> ROS 2 </tag>
             
             <tag> 机器人 </tag>
             
@@ -530,9 +530,9 @@
       
         <tags>
             
-            <tag> Hexo </tag>
-            
             <tag> 教程 </tag>
+            
+            <tag> Hexo </tag>
             
             <tag> GitHub Pages </tag>
             

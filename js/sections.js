@@ -1,5 +1,7 @@
 // Only the menu destinations share a document. Keep their real URLs,
 // rendered HTML and native links for direct visits and non-JS navigation.
+// Load the same release as the initial document when navigating in place.
+const version = new URL(import.meta.url).search;
 const assets = {
   '/': 'home',
   '/archives/': 'articles',
@@ -10,7 +12,7 @@ const assets = {
 };
 
 function loadStyle(name) {
-  const href = '/css/' + name + '.css';
+  const href = '/css/' + name + '.css' + version;
   if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) return;
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
@@ -37,7 +39,7 @@ async function loadPage(link, index) {
   const name = assets[link.pathname];
   const [response, module] = await Promise.all([
     fetch(link.href, { mode: 'same-origin' }),
-    name && import('./' + name + '.js'),
+    name && import('./' + name + '.js' + version),
     name && loadStyle(name)
   ]);
   if (!response.ok || response.redirected) throw new Error('Section unavailable');
