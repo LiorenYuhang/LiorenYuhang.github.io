@@ -6,6 +6,7 @@ const path = require('path');
 const sharp = require('sharp');
 
 const mainSite = 'https://lyhhub.pages.dev';
+const assetVersion = '?v=14';
 
 hexo.extend.filter.register('before_generate', () => {
   hexo.theme.setView('_partials/post/post-copyright.njk',
@@ -133,6 +134,13 @@ hexo.extend.filter.register('after_render:html', html => {
     .replace(toc, 'class="sidebar-inner sidebar-overview-active"')
     .replace(contacts, () => menu + contacts)
     .replace(content, tag => init + tag + trail);
+
+  // Keep a new layout from using cached CSS or controls from the previous release.
+  html = html
+    .replace(/<link rel="stylesheet" href="\/css\/[\w-]+\.css(?=")/g, link => link + assetVersion)
+    .replace(/(?:<link rel="preload" href="|<script src=")\/js\/(?:site-shell|ai-assistant)\.js(?=")/g,
+      link => link + assetVersion)
+    .replace(/(?:import init from |import\()['"]\/js\/[\w-]+\.js(?=['"])/g, link => link + assetVersion);
   if (!/<div class="main-inner post[ "]/.test(html)) return html;
   const start = html.indexOf('<div class="post-body"');
   const end = html.indexOf('<footer class="post-footer">', start);
