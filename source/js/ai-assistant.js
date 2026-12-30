@@ -83,7 +83,6 @@
       '#ai-panel.open{opacity:1;transform:translateY(0) scale(1);}' +
       '#ai-panel-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 8px;border-bottom:1px solid #eee;flex-shrink:0;}' +
       '#ai-panel-header .ai-title{font-size:15px;font-weight:600;color:#222;}' +
-      '#ai-panel-header .ai-subtitle{font-size:11px;color:#999;margin-top:1px;}' +
       '#ai-panel-close{background:none;border:none;cursor:pointer;font-size:20px;color:#999;padding:0 4px;line-height:1;}' +
       '#ai-panel-close:hover{color:#555;}' +
       '#ai-panel-messages{flex:1;overflow-y:auto;padding:12px 18px;min-height:80px;max-height:50vh;}' +
@@ -186,13 +185,12 @@
     panelEl = document.createElement('div');
     panelEl.id = PANEL_ID;
     panelEl.setAttribute('role', 'dialog');
-    panelEl.setAttribute('aria-label', 'AI 助手');
+    panelEl.setAttribute('aria-label', '站内 AI 助手');
     panelEl.setAttribute('aria-hidden', 'true');
 
     var hdr = document.createElement('div'); hdr.id = 'ai-panel-header';
     var tw = document.createElement('div');
-    tw.appendChild(el('span', 'ai-title', 'AI 助手'));
-    tw.appendChild(el('div', 'ai-subtitle', '基于本站公开内容回答'));
+    tw.appendChild(el('span', 'ai-title', '站内 AI 助手'));
     closeBtn = el('button', null, '×');
     closeBtn.id = 'ai-panel-close';
     closeBtn.setAttribute('aria-label', '关闭');
@@ -201,7 +199,7 @@
     messagesEl = document.createElement('div'); messagesEl.id = 'ai-panel-messages';
 
     statusBarEl = document.createElement('div'); statusBarEl.id = 'ai-panel-status';
-    statusBarEl.appendChild(el('span', null, DEMO_MODE ? '当前为前端演示模式' : '请合理使用本站 AI 助手'));
+    if (DEMO_MODE) statusBarEl.appendChild(el('span', null, '当前为前端演示模式'));
     clearBtn = el('button', 'ai-btn ai-btn-clear', '清空对话');
     statusBarEl.appendChild(clearBtn);
 
@@ -245,11 +243,23 @@
   }
   function welcomeBlock() {
     var w = el('div', 'ai-welcome');
-    w.appendChild(el('p', null, english() ? 'Ask about the research and articles on this site.' : '我可以帮助你查找和理解本站已经公开的内容。'));
+    w.appendChild(el('p', null, english() ? 'Ask about my research or articles.' : '可以问我站内的文章和研究内容。'));
     var row = el('div');
-    var questions = english() ? ['What topics does this site cover?', 'What are the latest posts?'] :
-      ['这个网站主要有哪些内容？', '最近发布了哪些文章？'];
-    if (document.querySelector('.main-inner.post')) questions.push('这篇文章的主要内容是什么？');
+    var questions = ['6-PUS 系列从哪篇开始读？', '有哪些 ROS 2 实机调试的文章？'];
+    var path = location.pathname;
+    if (document.querySelector('.main-inner.post')) {
+      questions = ['这篇文章的主要内容是什么？', '还有哪些相关文章？'];
+    } else if (english()) {
+      questions = ['What does Yuhang study?', 'Where can I find his publications?'];
+    } else if (path === '/about/') {
+      questions = ['刘宇杭参与了哪些科研项目？', '有哪些已发表的论文？'];
+    } else if (path === '/start-here/web-ai/') {
+      questions = ['站内助手怎样检索文章？', '怎么用 AI 帮忙查论文？'];
+    } else if (path === '/start-here/robotics-systems/') {
+      questions = ['串口还在收发，机器人为什么停了？', '三种 ROS 2 中间件的时延有什么区别？'];
+    } else if (path === '/start-here/active-stabilization/') {
+      questions = ['双 IMU 如何实现姿态补偿？', '位置伺服和原生力控有什么区别？'];
+    }
     questions.forEach(function (t) { row.appendChild(promptTag(t)); });
     w.appendChild(row);
     return w;
@@ -259,6 +269,8 @@
      Unified render
      ================================================================ */
   function renderConversation() {
+    clearBtn.hidden = !conversation.length;
+    statusBarEl.hidden = !DEMO_MODE && !conversation.length;
     while (messagesEl.firstChild) messagesEl.removeChild(messagesEl.firstChild);
     if (conversation.length === 0) { messagesEl.appendChild(welcomeBlock()); }
     else {
@@ -373,19 +385,17 @@
       toggle();
     }, true);
     function label() {
-      trigger.title = english() ? 'AI assistant' : 'AI 助手';
+      trigger.title = english() ? 'AI assistant' : '站内 AI 助手';
       trigger.setAttribute('aria-label', trigger.title);
       if (!panelEl) return;
       panelEl.setAttribute('aria-label', trigger.title);
       panelEl.querySelector('.ai-title').textContent = trigger.title;
-      panelEl.querySelector('.ai-subtitle').textContent = english() ? 'Based on published content' : '基于本站公开内容回答';
       closeBtn.setAttribute('aria-label', english() ? 'Close' : '关闭');
       clearBtn.textContent = english() ? 'Clear chat' : '清空对话';
       inputEl.placeholder = english() ? 'Ask a question…' : '输入问题…';
       inputEl.setAttribute('aria-label', inputEl.placeholder);
       sendBtn.textContent = english() ? 'Send' : '发送';
       stopBtn.textContent = english() ? 'Stop' : '停止';
-      if (!DEMO_MODE) statusBarEl.firstChild.textContent = english() ? 'Use responsibly' : '请合理使用本站 AI 助手';
       if (!conversation.length && !loading) renderConversation();
     }
     document.addEventListener('profile:language', label);

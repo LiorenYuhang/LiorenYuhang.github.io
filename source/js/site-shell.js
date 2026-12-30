@@ -77,7 +77,9 @@
       const selected = button.closest('.pf-reference').querySelector('input:checked');
       source = document.getElementById(selected.getAttribute('aria-controls'));
     }
-    const text = button.dataset.copyEmail || (code ? code.text || source?.innerText : source?.textContent);
+    const copyLink = button.classList.contains('copy-link');
+    const text = copyLink ? attribution.href :
+      button.dataset.copyEmail || (code ? code.text || source?.innerText : source?.textContent);
     if (!text) return;
     const en = document.documentElement.lang.startsWith('en');
     const attempt = notice = { button, icon, original: notice?.original || icon.innerHTML, status,
@@ -89,7 +91,7 @@
       delete button.dataset.copied;
       icon.innerHTML = attempt.original;
       status.textContent = en ? 'Copy manually' : '请选择文本手动复制';
-      if (!source || button.dataset.copyEmail) {
+      if (!source || button.dataset.copyEmail || copyLink) {
         source = document.createElement('span');
         source.dataset.address = '';
         source.textContent = text;
@@ -270,7 +272,7 @@
     if (back && document.referrer) {
       const previous = new URL(document.referrer);
       const path = previous.pathname;
-      const label = /^\/year\/\d{4}\/$/.test(path) ? '返回年度回顾' :
+      const label = path === '/' ? '返回首页' : /^\/year\/\d{4}\/$/.test(path) ? '返回年度回顾' :
         path === '/timeline/' ? '返回技术年轮' :
         path.startsWith('/start-here/') ? '返回专题' :
         path.startsWith('/search/') ? '返回搜索' :
@@ -278,7 +280,7 @@
         /^\/(archives|categories)\//.test(path) ? '返回文章列表' : '';
       if (previous.origin === location.origin && label) {
         back.href = previous.pathname + previous.search;
-        back.textContent = label;
+        back.querySelector('span').textContent = label;
         // Restore scroll and selected demo only for a confirmed same-tab return.
         back.addEventListener('click', event => {
           const navigation = window.navigation;
@@ -308,14 +310,14 @@
   if (attribution) {
     const control = document.createElement('span');
     control.className = 'copy-control';
-    copyControl(control, 'copy-link', '复制文章链接');
+    copyControl(control, 'copy-link', '复制文章链接').append('复制链接');
     attribution.after(control);
   }
   function shareLink() {
     if (!attribution) return;
     const url = new URL(attribution.href);
     url.hash = location.hash;
-    attribution.href = attribution.textContent = url.href;
+    attribution.href = url.href;
     if (publicURL) publicURL.content = url.href;
   }
   shareLink();

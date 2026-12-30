@@ -145,11 +145,11 @@
                         <span class="tl-meta">
                           <span>{{ e.category }}</span>
                           <time datetime="{{ e.date }}">{{ e.date.slice(5, 7) }}.{{ e.date.slice(8) }}</time>
-                          {{ '发表' if e.kind == 'post' else '代码提交' }}
+                          {% if e.kind == 'commit' %}代码提交{% endif %}
                         </span>
                         <strong>{{ e.label | escape }}</strong>
                       </span>
-                      <span class="tl-source"><span>{{ '读原文' if e.kind == 'post' else '看提交' }}</span>{{ icon('go') }}</span>
+                      <span class="tl-source">{% if e.kind == 'commit' %}<span>看提交</span>{{ icon('go') }}{% else %}{{ icon('next') }}{% endif %}</span>
                     </a>
                   </li>
                 {% endfor %}

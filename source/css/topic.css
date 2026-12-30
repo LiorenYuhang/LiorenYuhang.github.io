@@ -236,7 +236,6 @@
 .guide-directory a:is(:hover, :focus-visible)::before { background: color-mix(in srgb, var(--tint) 62%, transparent); }
 .guide-directory .is-selected::before {
   background: linear-gradient(90deg, var(--tint), color-mix(in srgb, var(--tint) 38%, transparent));
-  box-shadow: inset 2px 0 var(--blue);
 }
 .guide-directory .is-selected :is(.guide-label,.guide-number) { color: var(--blue); }
 .guide-directory h3 small { display: none; }

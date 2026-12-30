@@ -24,22 +24,23 @@
     {% for item in guide.curated_posts %}
       {% if item.post.path == page.path %}
         <!--site:series-->
+        <span class="post-meta-item"><a href="{{ url_for('/start-here/' ~ guide.topic_id ~ '/') }}#guide-heading" title="{{ guide.series }} 系列目录">系列 {{ loop.index }}/{{ loop.length }}</a></span>
+        <!--site:series-end-->
+        <!--site:series-links-->
         <nav class="series-nav" aria-label="{{ guide.series }} 系列">
-          <span>{{ guide.series }}<span class="series-label"> 系列 ·</span> {{ loop.index }}/{{ loop.length }}</span>
-          <a href="{{ url_for('/start-here/' ~ guide.topic_id ~ '/') }}#guide-heading">系列目录</a>
           {% if not loop.first %}
-            <a rel="prev" href="{{ url_for(guide.curated_posts[loop.index0 - 1].post.path) }}" title="{{ guide.curated_posts[loop.index0 - 1].post.title | escape }}">上一篇</a>
-          {% endif %}
-          {% if not loop.last %}
-            <a rel="next" href="{{ url_for(guide.curated_posts[loop.index].post.path) }}" title="{{ guide.curated_posts[loop.index].post.title | escape }}">下一篇</a>
+            <a rel="prev" href="{{ url_for(guide.curated_posts[loop.index0 - 1].post.path) }}" title="{{ guide.curated_posts[loop.index0 - 1].post.title | escape }}">← 系列上一篇</a>
           {% endif %}
           {% for repo in guide.repositories %}
             {% if item.code and item.code == repo.id %}
               <a href="{{ repo.url | escape }}" target="_blank" rel="noopener" title="{{ repo.title | escape }}（当前实现） {{ repo.summary | escape }}">代码仓库{{ icon('go') }}</a>
             {% endif %}
           {% endfor %}
+          {% if not loop.last %}
+            <a rel="next" href="{{ url_for(guide.curated_posts[loop.index].post.path) }}" title="{{ guide.curated_posts[loop.index].post.title | escape }}">系列下一篇 →</a>
+          {% endif %}
         </nav>
-        <!--site:series-end-->
+        <!--site:series-links-end-->
       {% endif %}
     {% endfor %}
   {% endif %}
@@ -53,10 +54,12 @@
   </dialog>
   {% if is_archive() or is_category() or is_post() or is_tag() or page.type in ['tags', 'about', 'guestbook', 'site-search', 'privacy'] %}
     <nav class="page-trail" aria-label="{{ 'Back' if page.profile_language == 'en' else '返回导航' }}">
-      <a href="{{ url_for('/') }}">{{ icon('next') }}{{ 'Home' if page.profile_language == 'en' else '返回首页' }}</a>
       {% if is_post() %}
-        <a href="{{ url_for(config.archive_dir + '/') }}" data-reading-origin>文章列表</a>
-      {% elif is_tag() %}
+        <a href="{{ url_for(config.archive_dir + '/') }}" data-reading-origin>{{ icon('next') }}<span>返回文章列表</span></a>
+      {% else %}
+        <a href="{{ url_for('/') }}">{{ icon('next') }}{{ 'Home' if page.profile_language == 'en' else '返回首页' }}</a>
+      {% endif %}
+      {% if is_tag() %}
         <a href="{{ url_for(config.tag_dir + '/') }}">全部标签</a>
       {% endif %}
     </nav>

@@ -8,10 +8,10 @@
       </div>
     {% endif %}
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="{{ 4 if board else 3 }}" aria-label="{{ '留言内容' if board else '评论内容' }}" placeholder="{{ '写下你想说的话…' if board else '关于这篇文章，你有什么想法或问题？' }}" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="{{ 4 if board else 3 }}" aria-label="{{ '留言内容' if board else '评论内容' }}" placeholder="{{ '写下留言…' if board else '写下评论或问题…' }}" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，{{ '留言' if board else '评论' }}将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>{{ '留言' if board else '评论' }}公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -31,7 +31,7 @@
     </form>
     <noscript>请启用 JavaScript 查看和发表{{ '留言' if board else '评论' }}。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>{{ '全部留言' if board else '全部评论' }}</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>

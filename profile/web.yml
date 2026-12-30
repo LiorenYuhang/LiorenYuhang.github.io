@@ -1,3 +1,7 @@
+intro:
+  zh: 我在浙江理工大学攻读博士学位，研究并联机器人的姿态估计与主动稳定。我用 6-PUS 并联平台做建模、控制和实机实验，也参与眼科医疗机器人的研发。
+  en: I’m a PhD student at Zhejiang Sci-Tech University studying attitude estimation and active stabilization in parallel robots. I model and test control methods on a 6-PUS platform and help develop robotic systems for ophthalmology.
+
 # 仅用于双语网页。正式履历、题名和署名仍来自 public.yml。
 # 研究方向对应 public.yml 中的 research.icon。
 research:

@@ -10,7 +10,6 @@
   <header class="articles-heading">
     <h1>文章</h1>
     <small lang="en">Articles</small>
-    <span>{{ index.categories.length }} 个分类 · {{ site.posts.length }} 篇文章</span>
   </header>
   <nav class="article-filters" aria-label="按分类筛选文章">
     <a href="{{ url_for(config.archive_dir + '/') }}" data-category=""{% if not page.category %} aria-current="page"{% endif %}>全部<small>{{ site.posts.length }}</small></a>
@@ -28,7 +27,13 @@
         {% set post = row.post %}
         <a class="article-entry" href="{{ url_for(post.path) }}" data-categories="{{ row.names | dump | escape }}"{% if not row.visible %} hidden{% endif %}>
           <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'MM.DD') }}</time>
-          <span class="article-name">{{ post.title | escape }}</span>
+          <span class="article-name">
+            {% if row.series %}
+              <span class="article-series">{{ row.series[1] | escape }}<span> {{ row.series[2] | escape }}</span></span>{{ row.series[3] | escape }}<span class="title-clause">{{ row.series[4] | escape }}</span>
+            {% else %}
+              {{ post.title | escape }}
+            {% endif %}
+          </span>
           <span class="article-category category-mark" data-category="{{ row.names[0] | escape }}">{{ row.names | join(' · ') | escape }}</span>
           <svg class="home-icon" aria-hidden="true"><use href="{{ url_for('/images/home/linework.svg') }}#i-next"/></svg>
         </a>

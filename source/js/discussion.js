@@ -107,6 +107,7 @@ export default function init(main) {
   const feedback = root.querySelector('.discussion-feedback');
   const list = root.querySelector('.discussion-list');
   const count = root.querySelector('.discussion-count');
+  const heading = root.querySelector('.discussion-heading');
   const more = root.querySelector('.discussion-more');
   const filters = root.querySelector('.inbox-filters');
   const refresh = root.querySelector('.inbox-refresh');
@@ -253,10 +254,8 @@ export default function init(main) {
       count.textContent = result.total + ' 条';
       list.append(...result.items.map(render));
       more.hidden = list.children.length >= result.total;
-      if (!result.total) {
-        list.append(element('p', 'discussion-empty', admin ? '这里还没有留言。' :
-          board ? '还没有留言，来打个招呼吧。' : '还没有评论，欢迎分享你的想法。'));
-      }
+      if (!admin) heading.hidden = !result.total;
+      else if (!result.total) list.append(element('p', 'discussion-empty', '这里还没有留言。'));
       if (announce) notice('收件箱已刷新。');
     } catch (e) {
       if (id !== sequence) return;
@@ -283,6 +282,7 @@ export default function init(main) {
     notice();
     list.replaceChildren();
     count.textContent = '';
+    if (!admin) heading.hidden = true;
     more.hidden = true;
     load();
   }

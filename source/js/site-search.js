@@ -145,6 +145,7 @@ export default function init(page) {
     heading.textContent = query ? '搜索结果' : '精选文章';
     count.textContent = '';
     status.hidden = true;
+    matches.removeAttribute('aria-busy');
     if (!query) return;
     if (indexState === 'idle') loadIndex();
 
@@ -199,11 +200,13 @@ export default function init(page) {
     }
     const results = groups.flat();
     matches.replaceChildren(...results);
-    if (indexState !== 'loading' && (results.length || indexState === 'ready')) {
-      count.textContent = results.length + ' 篇';
+    if (indexState === 'loading') {
+      matches.setAttribute('aria-busy', 'true');
+      count.textContent = '正在检索正文…';
+      return;
     }
-    const message = indexState === 'loading' ? '正在检索正文…' :
-      indexState === 'error' ? '正文索引暂时不可用，当前仅检索标题、分类、标签和简介。' :
+    if (results.length || indexState === 'ready') count.textContent = results.length + ' 篇';
+    const message = indexState === 'error' ? '正文索引暂时不可用，当前仅检索标题、分类、标签和简介。' :
       results.length ? '' : '没有找到相关文章，试试其他关键词。';
     status.textContent = message;
     status.hidden = !message;

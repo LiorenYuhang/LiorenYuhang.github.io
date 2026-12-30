@@ -44,17 +44,24 @@ hexo.extend.generator.register('previous_categories', function(locals) {
 hexo.extend.helper.register('article_index', function() {
   const selected = this.page.category;
   const order = new Map([...previousNames.keys()].map((name, i) => [name, i]));
-  const categories = this.site.categories.toArray()
-    .sort((a, b) => (order.get(a.name) ?? order.size) - (order.get(b.name) ?? order.size));
+  // Count the rows we actually render. Local Hexo categories can include drafts.
+  const counts = new Map();
   const years = new Map();
   this.site.posts.sort('-date').forEach(post => {
     const year = post.date.year();
     if (!years.has(year)) years.set(year, { year, rows: [], visible: false });
     const group = years.get(year);
-    const names = post.categories.toArray().map(category => category.name);
+    const names = post.categories.toArray().map(({ name, path }) => {
+      if (!counts.has(name)) counts.set(name, { name, path, length: 0 });
+      counts.get(name).length++;
+      return name;
+    });
     const visible = matchesCategory(names, selected);
-    group.rows.push({ post, names, visible });
+    const series = post.title.match(/^(6-PUS Stewart)\s*(并联机构研究)(（[^）]+）：)(.+)$/);
+    group.rows.push({ post, names, visible, series });
     if (visible) group.visible = true;
   });
+  const categories = Array.from(counts.values())
+    .sort((a, b) => (order.get(a.name) ?? order.size) - (order.get(b.name) ?? order.size));
   return { categories, years: Array.from(years.values()) };
 });

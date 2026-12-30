@@ -13,6 +13,7 @@ hexo.extend.filter.register('before_generate', () => {
 hexo.extend.helper.register('research_profile', function(lang) {
   const p = profile(lang);
   const web = yaml.load(fs.readFileSync(path.join(hexo.base_dir, 'profile/web.yml'), 'utf8'));
+  p.intro = web.intro?.[lang] || p.intro;
   const order = new Map((web.paper_order || []).map((key, i) => [key, i]));
   const rank = paper => order.get(paper.key) ?? order.size;
   p.papers.sort((a, b) => rank(a) - rank(b));

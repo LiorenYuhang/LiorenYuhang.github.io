@@ -135,6 +135,7 @@
 .site-search .lookup-matches small { text-wrap: pretty; line-height: 1.72; margin-top: .22em; }
 .main .site-search .lookup-matches .lookup-entry { align-items: baseline; }
 .site-search .lookup-matches .home-icon { align-self: center; }
+.site-search .lookup-matches[aria-busy="true"] { min-height: min(18em, 40vh); }
 .site-search .lookup-status { margin: 2em auto; color: var(--muted); text-align: center; font-size: .94em; }
 .site-search .lookup-entry:is(:hover,:focus-visible) :is(.lookup-copy, .home-icon) { color: var(--blue); }
 @media (prefers-reduced-motion: no-preference) {

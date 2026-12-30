@@ -192,8 +192,6 @@ code {
     .ai-title
       font-size: 17px
       letter-spacing: .02em
-    .ai-subtitle
-      font-size: 12px
 
   #ai-panel-close
     display: grid
@@ -203,8 +201,13 @@ code {
     border-radius: 50%
     background: var(--paper)
 
+  #ai-panel-status[hidden], #ai-panel-status .ai-btn-clear[hidden]
+    display: none
+
   #ai-panel-status
     justify-content: space-between
+    .ai-btn-clear
+      margin-left: auto
     padding: 7px 18px
     font-size: 12px
 
@@ -240,11 +243,18 @@ code {
     display: flex
     align-items: center
     justify-content: space-between
-    padding: 9px 12px
+    padding: 8px 0
+    min-height: 40px
+    box-sizing: border-box
     margin: 0
+    background: transparent
+    color: var(--blue)
+    border: 0
+    border-radius: 0
     font-size: 14px
+    text-align: left
     &::after
-      content: '↗'
+      content: '→'
       color: var(--blue)
 
   #ai-panel :focus-visible:not(textarea)
@@ -262,7 +272,6 @@ code {
   .ai-source-card .ai-src-title
     color: var(--ink)
 
-  #ai-panel-header .ai-subtitle
   #ai-panel-status
   #ai-panel-close
   .ai-btn-clear
@@ -274,7 +283,6 @@ code {
   #ai-panel-input
   .ai-msg-bot .ai-bubble
   .ai-source-card
-  .ai-prompt-tag
   .ai-btn-stop
     background: var(--tint)
     color: var(--ink)
@@ -287,14 +295,15 @@ code {
 
   .ai-msg-user .ai-bubble
   .ai-source-card:hover
-  .ai-prompt-tag:hover
   .ai-btn-stop:hover
   .ai-btn-clear:hover
     background: var(--canvas)
     color: var(--ink)
 
   .ai-prompt-tag:hover
-    border-color: var(--blue)
+    background: transparent
+    text-decoration: underline
+    text-underline-offset: .24em
 
   .ai-btn-send
     background: var(--blue)
