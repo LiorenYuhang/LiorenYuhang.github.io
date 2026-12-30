@@ -63,7 +63,9 @@ export default function init(page) {
   reduce.addEventListener('change', settleLanguage);
   function translate(lang, motion) {
     const animate = motion && !reduce.matches && body.animate;
-    const details = [...body.querySelectorAll('.pf-citation details')].map(el => el.open);
+    const details = [...body.querySelectorAll('.pf-citation details')].map(el => ({
+      open: el.open, format: el.querySelector('input:checked').value
+    }));
     const before = animate && [find('.pf-instrument'), bar].map(el => el.getBoundingClientRect().top);
     settleLanguage();
     // Keep the selector, its focus, and the live illustration on screen.
@@ -86,7 +88,10 @@ export default function init(page) {
     nav.setAttribute('aria-label', chinese() ? '网页语言' : 'Profile language');
     nav.querySelector('[aria-current]').removeAttribute('aria-current');
     nav.querySelector('a[lang="'+lang+'"]').setAttribute('aria-current','page');
-    body.querySelectorAll('.pf-citation details').forEach((el,i) => el.open = details[i]);
+    body.querySelectorAll('.pf-citation details').forEach((el, i) => {
+      el.open = details[i].open;
+      el.querySelector('input[value="' + details[i].format + '"]').checked = true;
+    });
     bindContents();
     pageInfo();
     markSection();
