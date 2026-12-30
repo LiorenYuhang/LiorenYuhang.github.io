@@ -440,11 +440,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -705,6 +706,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -767,11 +773,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner post posts-expand"><nav class="page-trail" aria-label="返回导航">
-      <a href="/">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
-返回首页</a>
       
-        <a href="/archives/" data-reading-origin>文章列表</a>
+        <a href="/archives/" data-reading-origin>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+<span>返回文章列表</span></a>
+      
       
     </nav>
 
@@ -847,7 +853,7 @@ mjx-container[display="true"] + br {
 <h3 id="固定目标下的串口超时"><a href="#固定目标下的串口超时" class="headerlink" title="固定目标下的串口超时"></a>固定目标下的串口超时</h3><p>在一轮真机静态运行中，驱动向第一轴发送命令时抛出了 <code>SerialTimeoutException</code>。<code>write_timeout</code> 配置为 30 ms，<code>Serial.write</code> 调用经过时间（wall time）却达到 <strong>288.828 ms</strong>。外围串口封装（wrapper）还负责诊断和度量记录，整个封装的 wall time 为 <strong>289.324 ms</strong>。后面五个执行器的命令尚未开始发送，驱动没有完成本周期的六轴命令写入。</p>
 <p>另一轮独立静态运行在第六轴也捕获到自然超时：写调用为 <strong>61.810 ms</strong>，wrapper 为 <strong>61.946 ms</strong>。图 1 保留两笔观测用于比较；下面以第一轴这笔较长事件说明诊断方法。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/01-natural-uart-timeout.png" alt="两次独立真机静态运行中的串口超时事件，比较Serial.write 调用和wrapper的wall time" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="960" src="/images/10-ros2-runtime-reliability/01-natural-uart-timeout.png" alt="两次独立真机静态运行中的串口超时事件，比较Serial.write 调用和wrapper的wall time" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 1：两次独立静态真机运行的自然 Timeout 观测。虚线为配置的 30 ms 写超时；柱值为应用层调用与 wrapper 的 wall time，不是 native syscall 耗时，也不是重复试验的分布统计。<br>
 <em>Fig. 1. Two natural timeout events from separate static hardware runs. Dashed line: configured 30 ms write timeout. Bars show application call and wrapper wall time, not native syscall duration or a repeated-trial distribution.</em>
@@ -874,7 +880,7 @@ mjx-container[display="true"] + br {
 <p>一次独立真机静态测试记录到 <strong>73.388 ms</strong> 的 wrapper 长尾，其中写调用只有 <strong>0.046 ms</strong>。写前查询为 <strong>0.016 ms</strong>，写后查询为 <strong>73.256 ms</strong>，其余封装开销为 <strong>0.069 ms</strong>。</p>
 <p>wrapper 和 queue-after 都在 73 ms 左右，是因为后者已包含在前者之中，并占据了绝大部分时间。这一事件的长尾主要发生在写调用结束后；两个数值描述的是总区间与其内部区间，不能再次相加。图 2 保留原始精度，正文各项独立舍入为三位小数。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/02-wrapper-diagnostic-boundaries.png" alt="一笔真机写入的wrapper总时间及其四个内部区间，诊断区间主导长尾" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1160" src="/images/10-ros2-runtime-reliability/02-wrapper-diagnostic-boundaries.png" alt="一笔真机写入的wrapper总时间及其四个内部区间，诊断区间主导长尾" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 2：同笔写入的 wrapper 总时间与内部区间。内部区间横轴为 ms、对数刻度；wrapper 已包含这些区间，不与它们再次相加。<br>
 <em>Fig. 2. Wrapper total and internal intervals from one matched write event. Component axis: ms, logarithmic scale. The wrapper already includes these intervals; do not add the total to its components.</em>
@@ -891,7 +897,7 @@ mjx-container[display="true"] + br {
 <p>从 <strong>Child feedback-ready 到 Parent receive</strong> 的中位数约 <strong>0.503 ms</strong>，P99（99% 分位数）约 <strong>430.386 ms</strong>，最大值约 <strong>792.706 ms</strong>。常见样本很快，尾部却已远超 20 ms 周期；仅看消息是否持续到达，就会漏掉这类滞后。</p>
 <p>另一轮静态测试进一步记录反馈接收、反馈发布路径（telemetry）的唤醒、构建完成、publish 进入和退出时间。图 3 展示这轮测量，而非前一轮数据滞后统计的补充分段。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/03-feedback-freshness-boundaries.png" alt="接收时的数据滞后、telemetry唤醒至构建完成耗时和发布时的数据滞后的分布" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1600" src="/images/10-ros2-runtime-reliability/03-feedback-freshness-boundaries.png" alt="接收时的数据滞后、telemetry唤醒至构建完成耗时和发布时的数据滞后的分布" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 3：另一轮静态测试的三个指标：接收时的数据滞后、唤醒至构建完成耗时与发布时的数据滞后。接收样本 1435 条，构建／发布样本 1161 条，分位数或最大值不可跨集合相加；横轴为 ms、对数刻度。<br>
 <em>Fig. 3. Receive age, wake-to-build duration and publish-exit age from a separate static run. Receive n=1435; build/publish n=1161. Do not add percentiles or maxima across these populations. Horizontal axis: ms, logarithmic scale.</em>
@@ -910,7 +916,7 @@ mjx-container[display="true"] + br {
 <p>UART Child 不加载 ROS，独占串口，承担 50 Hz 六轴通信周期和本地安全检查。反馈仍由 Parent 接收、发布时，前面的数据滞后长尾依然存在，于是进一步增加独立 <strong>Feedback Bridge</strong>，专门消费反馈 IPC、构建并发布 ROS 消息。</p>
 <p>最终，Parent 保留命令入口、最新目标缓存、供给有效期（lease）发送和健康协调，UART Child 负责硬件执行，Bridge 负责反馈进入 ROS。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/04-three-process-runtime.png" alt="驱动侧Parent、UART Child和Feedback Bridge的职责、命令和反馈路径" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1450" src="/images/10-ros2-runtime-reliability/04-three-process-runtime.png" alt="驱动侧Parent、UART Child和Feedback Bridge的职责、命令和反馈路径" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 4：三个进程划分的是驱动侧职责，上层控制器和运动学节点已有独立进程。反馈 IPC age 量到 Bridge 接收处，下游消费者的完整 Message Age 另需测量。<br>
 <em>Fig. 4. The three processes divide driver-side responsibilities; the controller and kinematics nodes already have separate processes. Feedback IPC age ends at Bridge receipt. Full downstream consumer Message Age requires separate measurement.</em>
@@ -973,7 +979,7 @@ mjx-container[display="true"] + br {
 <p>串口没有报错，应用层安全门却触发了。将三个进程的记录按同一时间轴对齐，就能检查谁先失去推进：以 Child STOP 为零点，停止前 Child 仍按周期运行，Bridge 持续接收反馈；Parent 成功发送记录却出现了空白。</p>
 <p>最后一次成功 lease 刷新距 STOP 为 <strong>1005.654713 ms</strong>，符合 Child 的 1000 ms 门限。最后一次成功发送到 Parent 下一次发送之间则相隔 <strong>1045.614037 ms</strong>，这是两条成功发送记录之间的供给间隔。一个量到 STOP，另一个量到发送恢复，不能混称为同一个故障延迟。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/05-parent-lease-failure.png" alt="Parent发送中断期间Child周期与Bridge反馈持续推进，Child触发lease停止" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1508" src="/images/10-ros2-runtime-reliability/05-parent-lease-failure.png" alt="Parent发送中断期间Child周期与Bridge反馈持续推进，Child触发lease停止" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 5：同次真机运行的发送、周期和接收记录，以 Child STOP 为零点。下图曲线由成功发送时间戳重建，并非连续实测的 Child age；STOP 由 Child 记录确认。横向虚线为 1000 ms lease 门限，纵向虚线为 STOP。<br>
 <em>Fig. 5. Send, cycle and receive records from one hardware run, aligned to Child STOP at t=0. The lower curve is reconstructed from successful-send timestamps, not continuously measured Child age; STOP is confirmed by the Child log. Dashed lines: horizontal, 1000 ms lease threshold; vertical, STOP.</em>
@@ -989,7 +995,7 @@ mjx-container[display="true"] + br {
 <p>为了看调度活动是否真正带来了命令处理，重点检查 <code>get_nodes</code>、<code>EventHandler.is_ready</code> 与 <code>_take_subscription</code>。<code>get_nodes</code> 取得 Executor 管理的节点集合，<code>is_ready</code> 检查事件是否就绪，二者体现就绪检查路径的活动；<code>_take_subscription</code> 与从订阅中获取消息有关。把这些调用与实际命令接收数量放在一起，就能看到检查很多次之后，是否取得了相应的业务进展。</p>
 <p>两份原始 profile 中，多线程配置的 <code>get_nodes</code>／<code>EventHandler.is_ready</code> 调用数为 <strong>31212／311972</strong>，<code>_take_subscription</code> 为 <strong>66</strong>；改用单线程后，三项为 <strong>802／8010／400</strong>。两份完整 profile 的实际时长尚未确认一致，这些调用总数不换算成同窗口调用频率或效率倍数。独立 8 秒输入窗口则有明确边界，实际命令接受数从 <strong>65</strong> 变为 <strong>400</strong>。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/06-executor-profile.png" alt="软件Mock诊断的Executor全程调用计数和独立8秒命令窗口" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1600" src="/images/10-ros2-runtime-reliability/06-executor-profile.png" alt="软件Mock诊断的Executor全程调用计数和独立8秒命令窗口" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 6：UART 使用 Mock。上图为含启动、清理的完整 profile 调用总数，两份全程时长未确认一致；下图为独立 8 秒命令窗口。不能据此合成同窗口调用频率；调用数横轴为对数刻度。<br>
 <em>Fig. 6. UART is mocked. Top: full-profile call totals including startup and cleanup; equal total durations have not been confirmed. Bottom: a separate 8 s command window. These scopes must not be combined into matched-window call rates. Call-count axis: logarithmic scale.</em>
@@ -1006,7 +1012,7 @@ mjx-container[display="true"] + br {
 <p>这是针对当前短 callback、职责已拆分的 Parent 所作的选择。需要并行处理长 callback 的节点有不同约束，不能据此推广为 ROS 2 一律使用 SingleThreadedExecutor。</p>
 <h3 id="保留动态输入做软件回归"><a href="#保留动态输入做软件回归" class="headerlink" title="保留动态输入做软件回归"></a>保留动态输入做软件回归</h3><p>修复后完成 <strong>60 秒、300 秒动态 Mock 回归</strong>，两轮实际接收均恢复到约 <strong>50 Hz</strong>。Parent CPU 中位占用为 <strong>8.49%／8.35%</strong>；成功 IPC 发送间隔 P99 从约 <strong>276.088 ms</strong> 降为 <strong>21.253 ms／21.291 ms</strong>，最大值为 <strong>30.831 ms／33.636 ms</strong>。串口和反馈进程保持隔离，lease 门限没有改变。</p>
 <figure style="text-align: center; margin: 1.5em 0;">
-  <img src="/images/10-ros2-runtime-reliability/07-dynamic-ipc-regression.png" alt="50Hz真实ROS输入下动态Mock修复前后成功IPC发送间隔的分位数和最大值" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+  <img data-intrinsic width="1520" height="1394" src="/images/10-ros2-runtime-reliability/07-dynamic-ipc-regression.png" alt="50Hz真实ROS输入下动态Mock修复前后成功IPC发送间隔的分位数和最大值" style="display: block; width: 100%; height: auto; margin: 0 auto;">
   <figcaption style="position: static; display: block; margin-top: 0.7em; font-size: 0.85em; font-weight: normal; line-height: 1.6; color: inherit; text-align: center;">
 图 7：真实 50 Hz ROS 输入下的动态 Mock 回归。统计各自保存窗口内成功发送记录中 lease 时间戳的相邻间隔，不是反馈 IPC age 或连续 Child lease age；横轴为 ms、对数刻度。<br>
 <em>Fig. 7. Dynamic Mock regressions with real 50 Hz ROS input. Statistics use intervals between lease timestamps recorded for successful sends within each saved window, not feedback IPC age or continuous Child lease age. Horizontal axis: ms, logarithmic scale.</em>
@@ -1149,21 +1155,14 @@ mjx-container[display="true"] + br {
     
 
     <footer class="post-footer">
-          
-
-<div class="post-copyright">
-<ul>
-  <li class="post-copyright-author">
-      <strong>本文作者： </strong>刘宇杭
-  </li>
-  <li class="post-copyright-link">
-      <strong>本文链接：</strong>
-      <a href="https://lyhhub.pages.dev/2026/10/10/ros2-runtime-reliability-diagnostics/" title="能运行，不等于可靠运行：ROS 2 机器人系统的故障诊断与工程实践">https://lyhhub.pages.dev/2026/10/10/ros2-runtime-reliability-diagnostics/</a>
-  </li>
-  <li class="post-copyright-license">
-      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
-  </li>
-</ul>
+          <div class="post-credit">
+  <span>刘宇杭 · <time datetime="2026-10-10">2026.10.10</time></span>
+  <span class="post-copyright-link"><a href="https://lyhhub.pages.dev/2026/10/10/ros2-runtime-reliability-diagnostics/" title="能运行，不等于可靠运行：ROS 2 机器人系统的故障诊断与工程实践">原文</a></span>
+  <span class="post-license">
+    
+      除另有说明外，本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA</a> 许可协议。转载请注明出处。
+    
+  </span>
 </div>
 
           <div class="post-tags">
@@ -1206,10 +1205,10 @@ mjx-container[display="true"] + br {
       </div>
     
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="写下评论或问题…" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>评论公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1229,7 +1228,7 @@ mjx-container[display="true"] + br {
     </form>
     <noscript>请启用 JavaScript 查看和发表评论。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>
@@ -1281,7 +1280,7 @@ mjx-container[display="true"] + br {
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

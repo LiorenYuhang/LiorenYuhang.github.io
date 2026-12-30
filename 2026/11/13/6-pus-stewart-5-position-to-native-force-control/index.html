@@ -439,11 +439,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -704,6 +705,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -766,11 +772,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner post posts-expand"><nav class="page-trail" aria-label="返回导航">
-      <a href="/">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
-返回首页</a>
       
-        <a href="/archives/" data-reading-origin>文章列表</a>
+        <a href="/archives/" data-reading-origin>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+<span>返回文章列表</span></a>
+      
       
     </nav>
 
@@ -800,28 +806,8 @@ mjx-container[display="true"] + br {
       <meta itemprop="description" content="从位置伺服、受力反馈辅助位置控制走到厂家原生轴向力控，记录 6-PUS 平台的 10 mm 升降往返与六自由度组合运动。">
     </span>
       <header class="post-header">
-        <nav class="series-nav" aria-label="Stewart 系列">
-          <span>Stewart<span class="series-label"> 系列 ·</span> 5/5</span>
-          <a href="/start-here/active-stabilization/#guide-heading">系列目录</a>
-          
-            <a rel="prev" href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/" title="6-PUS Stewart并联机构研究（四）：主动姿态稳定——控制方案对比与工程实践">上一篇</a>
-          
-          
-          
-            
-          
-            
-          
-            
-              <a href="https://github.com/LiorenYuhang/6pus-bone-drill-force-control" target="_blank" rel="noopener" title="原生轴向力控（当前实现） 用于升降和组合轨迹实验，需带测力传感器且支持 Mode 3 力指令的电缸。">代码仓库
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
-</a>
-            
-          
-        </nav>
-        
         <h1 class="post-title" itemprop="name headline">
-          6-PUS Stewart 并联机构研究（五）：<span class="title-clause">从位置伺服到原生力控</span>
+          6-PUS Stewart <wbr><span class="title-series">并联机构研究（五）：</span><span class="title-clause">从位置伺服到原生力控</span>
         </h1>
 
         <div class="post-meta-container">
@@ -845,7 +831,9 @@ mjx-container[display="true"] + br {
     </span>
 
   
-</div>
+
+        <span class="post-meta-item"><a href="/start-here/active-stabilization/#guide-heading" title="Stewart 系列目录">系列 5/5</a></span>
+        </div>
 
             <div class="post-description">从位置伺服、受力反馈辅助位置控制走到厂家原生轴向力控，记录 6-PUS 平台的 10 mm 升降往返与六自由度组合运动。</div>
         </div>
@@ -869,7 +857,7 @@ mjx-container[display="true"] + br {
 <p>对每一轴，上位机先根据位置误差算出受力需求，再与轴向受力反馈作比较。这次长测以带载静止时的读数为参考，取相对于该参考的受力变化。程序把受力差换算成这一拍的位置修正量，逐步累积，再加到该轴的 IK 参考上。六个轴各自算补偿，送到驱动器的仍然是六个位置目标。</p>
 <p>11 月 8 日，我用这条路径做了约 24 分钟的真机运行。图 1 画出了每一时刻六轴中最大的名义位置误差和位置修正量。</p>
 <figure>
-  <img src="/images/14-stewart-5/15-torque-long-run.png" alt="受力反馈辅助位置控制约 24 分钟运行中的最大关节位置误差和位置修正量" style="width: 100%; height: auto;">
+  <img data-intrinsic width="1481" height="835" src="/images/14-stewart-5/15-torque-long-run.png" alt="受力反馈辅助位置控制约 24 分钟运行中的最大关节位置误差和位置修正量" style="width: 100%; height: auto;">
   <figcaption style="position: static; display: block; margin: 12px auto 0; text-align: center;">图 1. 每次有效更新取六轴绝对值中的最大值。上图是名义位置参考与反馈之差，下图是软件加在参考上的位置修正。</figcaption>
 </figure>
 
@@ -906,21 +894,21 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
 </tbody></table>
 <h2 id="四、原生轴向力控真机实验"><a href="#四、原生轴向力控真机实验" class="headerlink" title="四、原生轴向力控真机实验"></a>四、原生轴向力控真机实验</h2><h3 id="升高-10-mm，再慢慢降回来"><a href="#升高-10-mm，再慢慢降回来" class="headerlink" title="升高 10 mm，再慢慢降回来"></a>升高 10 mm，再慢慢降回来</h3><p>轴向力是驱动器接收的指令，上位机仍然可以安排一条位置轨迹。11 月 6 日的 Z 向实验用 100 秒升高 10 mm，顶部保持一小段，再用 100 秒返回。按每行的目标与编码器 FK 计算，Z 向 RMS 误差是 0.028 mm，峰值是 0.114 mm。</p>
 <figure>
-  <img src="/images/14-stewart-5/native-force-control-z-round-trip.png" alt="原生轴向力控的 10 毫米 Z 向往返轨迹和 Z 向跟踪误差" style="width: 100%; height: auto;">
+  <img data-intrinsic width="1481" height="852" src="/images/14-stewart-5/native-force-control-z-round-trip.png" alt="原生轴向力控的 10 毫米 Z 向往返轨迹和 Z 向跟踪误差" style="width: 100%; height: auto;">
   <figcaption style="position: static; display: block; margin: 12px auto 0; text-align: center;">图 2. Z 向往返。上图两条线大部分时候叠在一起，下图放大了 FK 与目标之间的差。</figcaption>
 </figure>
 
 <p>同一天稍早的试跑到过顶部，却在保持阶段超时。图 2 来自后续完成上升、保持和返回的实机运行。</p>
 <h3 id="六个自由度一起走"><a href="#六个自由度一起走" class="headerlink" title="六个自由度一起走"></a>六个自由度一起走</h3><p>接下来让 XYZ 同时走 ±2 mm，Roll 和 Pitch 走 ±1°，Yaw 走 ±2°。组合运动持续了约 184 秒，图中只画组合运动段。</p>
 <figure>
-  <img src="/images/14-stewart-5/native-force-control-six-dof-trajectory.png" alt="原生轴向力控六自由度组合轨迹的目标值和编码器正运动学估计" style="width: 100%; height: auto;">
+  <img data-intrinsic width="1549" height="1158" src="/images/14-stewart-5/native-force-control-six-dof-trajectory.png" alt="原生轴向力控六自由度组合轨迹的目标值和编码器正运动学估计" style="width: 100%; height: auto;">
   <figcaption style="position: static; display: block; margin: 12px auto 0; text-align: center;">图 3. 六自由度组合运动。各子图以运动段首个目标为参考。</figcaption>
 </figure>
 
 <p>图 3 右下角的 Yaw 最容易看出目标与估计位姿之间的差别，误差 RMS 约 0.319°，峰值约 1.099°。Z 向的 RMS 误差约 0.023 mm。这些数值来自六轴编码器的 FK 估算，平台的实际位姿精度还需独立测量。</p>
 <h3 id="看一眼力是怎么变化的"><a href="#看一眼力是怎么变化的" class="headerlink" title="看一眼力是怎么变化的"></a>看一眼力是怎么变化的</h3><p>图 4 取自同一次组合运动。每行对应一根滑杆，左列是 PI-D 分项及输出，中列是目标力与轴向力反馈，右列是电流。厂家把力值写成克重，图中标作 g。换成牛顿时，把读数乘以 0.00980665 即可，相当于 1000 g 约为 9.81 N。以第四轴为例，运动段的目标力约为 4.74–12.27 N，反馈约为 7.94–9.19 N。</p>
 <figure>
-  <img src="/images/14-stewart-5/force_pid_current.png" alt="同一次原生轴向力控组合运动的六轴 PI-D 分项、轴向力目标与反馈以及电流" style="width: 100%; height: auto;">
+  <img data-intrinsic width="2550" height="2100" src="/images/14-stewart-5/force_pid_current.png" alt="同一次原生轴向力控组合运动的六轴 PI-D 分项、轴向力目标与反馈以及电流" style="width: 100%; height: auto;">
   <figcaption style="position: static; display: block; margin: 12px auto 0; text-align: center;">图 4. 六轴控制输出与反馈。中列比较目标力和驱动器回报的轴向力。</figcaption>
 </figure>
 
@@ -942,21 +930,32 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
     
 
     <footer class="post-footer">
+        <nav class="series-nav" aria-label="Stewart 系列">
           
-
-<div class="post-copyright">
-<ul>
-  <li class="post-copyright-author">
-      <strong>本文作者： </strong>刘宇杭
-  </li>
-  <li class="post-copyright-link">
-      <strong>本文链接：</strong>
-      <a href="https://lyhhub.pages.dev/2026/11/13/6-pus-stewart-5-position-to-native-force-control/" title="6-PUS Stewart 并联机构研究（五）：从位置伺服到原生力控">https://lyhhub.pages.dev/2026/11/13/6-pus-stewart-5-position-to-native-force-control/</a>
-  </li>
-  <li class="post-copyright-license">
-      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
-  </li>
-</ul>
+            <a rel="prev" href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/" title="6-PUS Stewart并联机构研究（四）：主动姿态稳定——控制方案对比与工程实践">← 系列上一篇</a>
+          
+          
+            
+          
+            
+          
+            
+              <a href="https://github.com/LiorenYuhang/6pus-bone-drill-force-control" target="_blank" rel="noopener" title="原生轴向力控（当前实现） 用于升降和组合轨迹实验，需带测力传感器且支持 Mode 3 力指令的电缸。">代码仓库
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+</a>
+            
+          
+          
+        </nav>
+        
+          <div class="post-credit">
+  <span>刘宇杭 · <time datetime="2026-11-13">2026.11.13</time></span>
+  <span class="post-copyright-link"><a href="https://lyhhub.pages.dev/2026/11/13/6-pus-stewart-5-position-to-native-force-control/" title="6-PUS Stewart 并联机构研究（五）：从位置伺服到原生力控">原文</a></span>
+  <span class="post-license">
+    
+      除另有说明外，本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA</a> 许可协议。转载请注明出处。
+    
+  </span>
 </div>
 
           <div class="post-tags">
@@ -1001,10 +1000,10 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
       </div>
     
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="写下评论或问题…" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>评论公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1024,7 +1023,7 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
     </form>
     <noscript>请启用 JavaScript 查看和发表评论。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>
@@ -1076,7 +1075,7 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
@@ -1102,6 +1101,7 @@ F_{\mathrm{cmd}} = F_{\mathrm{hold}} + K_p e + K_i \int e ,\mathrm{d}t - K_d \do
       
     
       
+        
         
       
     

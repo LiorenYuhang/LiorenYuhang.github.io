@@ -16,7 +16,7 @@
 .annual p { text-align: left; text-wrap: pretty; }
 .annual ol { list-style: none; }
 .annual a { touch-action: manipulation; }
-.annual :is(.annual-back, .annual-start, .annual-open, .annual-links a, .annual-end a) {
+.annual :is(.annual-back, .annual-start, .annual-open, .annual-journal-head a, .annual-links a, .annual-end a) {
   display: inline-flex;
   align-items: center;
   gap: .65em;
@@ -26,14 +26,15 @@
 }
 .annual-back .home-icon { transform: rotate(180deg); }
 .annual-star { width: 20px; height: 20px; flex: none; }
-.annual .annual-back, .annual-links a, .annual-end a { color: var(--blue); }
-.annual :is(.annual-back, .annual-start, .annual-links a, .annual-end a):hover {
+.annual .annual-back, .annual-journal-head a, .annual-links a, .annual-end a { color: var(--blue); }
+.annual :is(.annual-back, .annual-start, .annual-journal-head a, .annual-links a, .annual-end a):hover {
   text-decoration: underline;
   text-underline-offset: .4em;
 }
 
 /* The index reads like the spines of successive volumes. */
 .annual-heading { padding: 2.4cqw var(--edge) 3.4cqw; }
+.annual-journal-head { display: flex; white-space: nowrap; align-items: center; justify-content: space-between; gap: 12px; }
 .annual-heading h1 {
   display: flex;
   align-items: baseline;
@@ -434,8 +435,9 @@
   .annual-open { color: var(--starlight); }
   .annual-cover {
     justify-content: flex-start;
-    min-height: clamp(580px, 156cqw, 82svh);
-    padding: 20cqw var(--edge) 65cqw;
+    /* Keep the reading link above the fixed dock on short phones. */
+    min-height: clamp(420px, 156cqw, min(82svh, 100svh - var(--dock-space, 0px) - 70px));
+    padding: 20cqw var(--edge) clamp(96px, 18svh, 65cqw);
   }
   .annual-cover .annual-back { top: 4cqw; }
   .annual-sky { opacity: .45; }
@@ -457,4 +459,8 @@
   .annual-map { padding-inline: 4cqw; }
   .annual-map a { font-size: 13px; }
   .annual-screening video { max-height: min(53svh, 480px); }
+}
+@container (max-width: 350px) {
+  .annual-cover { --edge: 6cqw; }
+  .annual-intro p { font-size: 14px; line-height: 1.7; }
 }

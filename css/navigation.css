@@ -63,6 +63,20 @@
   z-index: 1;
 }
 .main .home-bar .profile-en { display: flex; }
+.main:has(> .folio:not([inert])) .home-bar .profile-en { display: none; }
+.main > .column .site-foot-links { display: none; }
+#home-menu .site-foot-links { display: grid; gap: 0; margin: 6px 20px 12px; }
+#home-menu .site-foot-links a {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  min-height: 48px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 15px;
+}
+#home-menu .site-foot-links a:is(:hover, :focus-visible) { color: var(--blue); background: var(--tint); }
 .main .sidebar-menu .menu-item .profile-en:hover::before { display: none; }
 .main .sidebar-menu .menu-item .profile-en:hover, .main .home-bar .profile-en:hover { text-decoration: underline; text-underline-offset: .3em; }
 .main .bottom-menu .menu-item .profile-en { display: none; }

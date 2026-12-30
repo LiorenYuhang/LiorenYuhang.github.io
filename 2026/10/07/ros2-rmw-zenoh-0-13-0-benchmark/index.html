@@ -440,11 +440,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -705,6 +706,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -767,11 +773,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner post posts-expand"><nav class="page-trail" aria-label="返回导航">
-      <a href="/">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
-返回首页</a>
       
-        <a href="/archives/" data-reading-origin>文章列表</a>
+        <a href="/archives/" data-reading-origin>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+<span>返回文章列表</span></a>
+      
       
     </nav>
 
@@ -846,7 +852,7 @@ mjx-container[display="true"] + br {
 <h2 id="2-RMW：ROS-2-为什么能“只换底层”"><a href="#2-RMW：ROS-2-为什么能“只换底层”" class="headerlink" title="2. RMW：ROS 2 为什么能“只换底层”"></a>2. RMW：ROS 2 为什么能“只换底层”</h2><p>要让“应用不变，只换底层”成为一个有意义的实验，先要知道切换发生在哪里。用 <code>rclcpp</code> 写节点时，应用面对的是 ROS 2 的消息、节点和通信接口；下面经过 <code>rcl</code>，再由 RMW 对接具体中间件。业务逻辑因此不必直接绑定到某一家 DDS 的 API。</p>
 <p>这一层也给非 DDS 实现留下了位置：<code>rmw_fastrtps_cpp</code> 对接 Fast DDS，<code>rmw_cyclonedds_cpp</code> 对接 Cyclone DDS，<code>rmw_zenoh_cpp</code> 则对接 Zenoh。ROS 2 官方的 <a target="_blank" rel="noopener" href="https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/client-libraries/About-Middleware-Implementations.rst">RMW 实现说明</a> 已将两类实现放在同一接口体系中讨论。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/01-rmw-abstraction.svg" alt="ROS 2 Application 经 rclcpp、rcl 和 RMW 选择 Fast DDS、Cyclone DDS 或 Zenoh 的分层架构">
+  <img data-intrinsic width="1200" height="760" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/01-rmw-abstraction.svg" alt="ROS 2 Application 经 rclcpp、rcl 和 RMW 选择 Fast DDS、Cyclone DDS 或 Zenoh 的分层架构">
   <figcaption>
 图 1：同一应用下的三种 RMW 可替换方案。每次运行选择一个分支，三个分支不是同时参与同一次测量。<br>
 <em>Fig. 1. ROS 2 RMW abstraction and interchangeable middleware implementations.</em>
@@ -967,7 +973,7 @@ mjx-container[display="true"] + br {
 
 <h2 id="4-第一眼：只看-Median，会得到什么答案"><a href="#4-第一眼：只看-Median，会得到什么答案" class="headerlink" title="4. 第一眼：只看 Median，会得到什么答案"></a>4. 第一眼：只看 Median，会得到什么答案</h2><p>如果先不看开头的 P99，只问“典型的一次往返要多久”，median 是一个直观的入口。图 2 的横轴是 payload 字段长度（log2），纵轴是 RTT，单位 μs（log10）；主线是每个 cell 的 pooled median，阴影是 5 次 repeat 的 min–max，不是置信区间。后面三张总览图沿用这个读法。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/02-rtt-median-paced-10ms.png" alt="paced_10ms 下三个 RMW 的 pooled median RTT 随 payload 变化，阴影显示五次重复范围">
+  <img data-intrinsic width="1863" height="1176" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/02-rtt-median-paced-10ms.png" alt="paced_10ms 下三个 RMW 的 pooled median RTT 随 payload 变化，阴影显示五次重复范围">
   <figcaption>
 图 2：paced_10ms 的 median RTT。主线是每个 cell 的 pooled median，阴影是 5 次 repeat 的 min–max；坐标使用对数尺度。<br>
 <em>Fig. 2. Median RTT versus payload under paced_10ms.</em>
@@ -978,7 +984,7 @@ mjx-container[display="true"] + br {
 <p>如果只看到这里，我会倾向于先验证 Cyclone DDS。但图 2 还有一处值得记住：Zenoh 与 Fast DDS 在大包处交换了相对位置，不能拿一个小包数值概括整个载荷范围。</p>
 <p>接着只改变发送节奏，收到回复后立即继续。图 3 与图 2 共用 median 的纵轴范围，可以直接看出曲线整体下移了多少；再沿横轴看，相对顺序有没有变化。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/03-rtt-median-back-to-back.png" alt="back_to_back 下三个 RMW 的 pooled median RTT 随 payload 变化，使用与 paced median 图相同的纵轴范围">
+  <img data-intrinsic width="1863" height="1176" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/03-rtt-median-back-to-back.png" alt="back_to_back 下三个 RMW 的 pooled median RTT 随 payload 变化，使用与 paced median 图相同的纵轴范围">
   <figcaption>
 图 3：back_to_back 的 median RTT。与图 2 共用 median 的纵轴范围，便于比较发送节奏造成的变化。<br>
 <em>Fig. 3. Median RTT versus payload under back-to-back request/reply.</em>
@@ -990,7 +996,7 @@ mjx-container[display="true"] + br {
 <h2 id="5-真正改变判断的是-P99"><a href="#5-真正改变判断的是-P99" class="headerlink" title="5. 真正改变判断的是 P99"></a>5. 真正改变判断的是 P99</h2><p>到这里，典型往返的表现已经比较清楚。但如果系统在意较慢的那部分请求，一个 median 还不够；平均值虽然会受尾部影响，也不能单独告诉我尾部到了哪里。</p>
 <p>我把 P95、P99 放进来继续看。图 4、图 5 的主线改为 pooled P99，阴影相应变为五次 repeat 的 P99 范围；横轴仍为 log2、纵轴仍为 μs 的 log10，这两张 P99 图共用纵轴范围。P95&#x2F;P99 是经验分位数，不是未来运行的硬性上界或 real-time deadline 保证。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/04-rtt-p99-paced-10ms.png" alt="paced_10ms 下三个 RMW 的 pooled P99 RTT，展示大 payload 的尾延迟差异">
+  <img data-intrinsic width="1863" height="1176" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/04-rtt-p99-paced-10ms.png" alt="paced_10ms 下三个 RMW 的 pooled P99 RTT，展示大 payload 的尾延迟差异">
   <figcaption>
 图 4：paced_10ms 的 P99 RTT。阴影为 5 次 repeat 的 P99 范围，不能解读为置信区间。<br>
 <em>Fig. 4. P99 RTT versus payload under paced_10ms.</em>
@@ -999,7 +1005,7 @@ mjx-container[display="true"] + br {
 
 <p>paced 下，Cyclone DDS 在全部 5 个 payload 的 <strong>pooled P95 和 P99 都最低</strong>。不过，“这次 pooled 值最低”和“每次都稳定领先”仍然不同。例如 1 MiB paced 的 Cyclone 与 Zenoh P99 约为 <strong>7.12 ms</strong> 和 <strong>7.44 ms</strong>，两者 repeat 范围重叠，Zenoh 在 2&#x2F;5 次 repeat 的 P99 更低，不能夸大这里的微小排序。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/05-rtt-p99-back-to-back.png" alt="back_to_back 下三个 RMW 的 pooled P99 RTT，Fast DDS 在 1 MiB 处保持较高尾延迟">
+  <img data-intrinsic width="1863" height="1176" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/05-rtt-p99-back-to-back.png" alt="back_to_back 下三个 RMW 的 pooled P99 RTT，Fast DDS 在 1 MiB 处保持较高尾延迟">
   <figcaption>
 图 5：back_to_back 的 P99 RTT。与图 4 共用 P99 的纵轴范围；1 MiB 下 median 的下降没有消除 Fast DDS 的高尾部。<br>
 <em>Fig. 5. P99 RTT versus payload under back-to-back request/reply.</em>
@@ -1042,7 +1048,7 @@ mjx-container[display="true"] + br {
 <p>我没有据此给出某个精确 payload 阈值：64 KiB 和 1 MiB 之间没有其他测点，连接两点的线只能帮助阅读，不能证明中间载荷的变化路径。</p>
 <p>接下来要看完整分布，而不是仅盯着一个最大值。ECDF 的纵轴表示“不超过当前 RTT 的样本比例”；同一比例下，曲线越靠左表示对应 RTT 越低，曲线交叉则意味着不同分位数可能给出不同排序。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/06-rtt-ecdf-64b-1mib.png" alt="64 B 与 1 MiB 在两种发送节奏下的完整 RTT ECDF，保留所有样本及最大值端点">
+  <img data-intrinsic width="2613" height="1808" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/06-rtt-ecdf-64b-1mib.png" alt="64 B 与 1 MiB 在两种发送节奏下的完整 RTT ECDF，保留所有样本及最大值端点">
   <figcaption>
 图 6：64 B 与 1 MiB 的 RTT ECDF。每条曲线包含该 cell 全部 5,000 个 samples，横轴为 log10，纵轴覆盖完整 0–1，不裁剪尾部。<br>
 <em>Fig. 6. RTT ECDFs for 64 B and 1 MiB payloads.</em>
@@ -1056,7 +1062,7 @@ mjx-container[display="true"] + br {
 <p>Fast DDS 1 MiB 是一个清楚的例子：从 paced 切到 back-to-back，median 从约 <strong>13.12 ms</strong> 降到 <strong>2.01 ms</strong>，降幅约 <strong>84.65%</strong>；P99 从约 <strong>25.08 ms</strong> 到 <strong>24.26 ms</strong>，只降低约 <strong>3.24%</strong>。</p>
 <p>典型 RTT 因而大幅改善，尾部却仍然处于较高区间。我用 pooled P99 &#x2F; pooled median 定义 tail amplification，两种节奏下分别约为 <strong>1.91×</strong> 和 <strong>12.04×</strong>。图 7 将这个比值放到整个载荷范围里看：横轴仍为 payload 的 log2，纵轴改为从 0 开始的线性尺度。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/07-tail-amplification.png" alt="两种发送节奏下各 RMW 的 pooled P99 与 pooled median 比值，Fast DDS 1 MiB back-to-back 约为 12.04">
+  <img data-intrinsic width="2608" height="1045" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/07-tail-amplification.png" alt="两种发送节奏下各 RMW 的 pooled P99 与 pooled median 比值，Fast DDS 1 MiB back-to-back 约为 12.04">
   <figcaption>
 图 7：尾部放大比 P99/median。纵轴为从 0 开始的线性尺度；比值描述相对尾部，不是绝对延迟，也不是 repeat 置信区间。<br>
 <em>Fig. 7. Tail amplification ratio (P99/median) across payloads and communication modes.</em>
@@ -1070,7 +1076,7 @@ mjx-container[display="true"] + br {
 <p>这组结果中，paced 的 <strong>repeat median CV</strong> 范围约为 <strong>1.48%–6.92%</strong>，back-to-back 为 <strong>5.97%–45.28%</strong>。这里看的是五次 median 之间的波动，不是单个 cell 内样本的离散程度；计算口径见前面的折叠区。</p>
 <p>例如 Cyclone DDS 的 64 KiB back-to-back，五次 median 分别约为 <strong>122.02、94.09、69.99、110.25、235.27 μs</strong>，整体范围为 <strong>69.99–235.27 μs</strong>。它的 pooled median 仍然很低，但不能因此说这个点的重复性最好。</p>
 <figure>
-  <img src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/08-rtt-ecdf-64kib.png" alt="补充分析：64 KiB 两种发送节奏下的完整 RTT ECDF，展示分布平台与相对顺序交叉">
+  <img data-intrinsic width="2613" height="1101" src="/images/9-ros2-rmw-zenoh-0-13-0-benchmark/08-rtt-ecdf-64kib.png" alt="补充分析：64 KiB 两种发送节奏下的完整 RTT ECDF，展示分布平台与相对顺序交叉">
   <figcaption>
 图 8（补充）：64 KiB 的 ECDF。用于观察 pooled 分布交叉；判断重复波动仍要结合每个 run 的 median/P99，不能只看这张合并曲线。<br>
 <em>Fig. 8. RTT ECDFs for 64 KiB payloads.</em>
@@ -1110,21 +1116,14 @@ mjx-container[display="true"] + br {
     
 
     <footer class="post-footer">
-          
-
-<div class="post-copyright">
-<ul>
-  <li class="post-copyright-author">
-      <strong>本文作者： </strong>刘宇杭
-  </li>
-  <li class="post-copyright-link">
-      <strong>本文链接：</strong>
-      <a href="https://lyhhub.pages.dev/2026/10/07/ros2-rmw-zenoh-0-13-0-benchmark/" title="ROS 2 换掉 DDS 会发生什么？实测 rmw_zenoh 0.13.0、Fast DDS 与 Cyclone DDS">https://lyhhub.pages.dev/2026/10/07/ros2-rmw-zenoh-0-13-0-benchmark/</a>
-  </li>
-  <li class="post-copyright-license">
-      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
-  </li>
-</ul>
+          <div class="post-credit">
+  <span>刘宇杭 · <time datetime="2026-10-07">2026.10.07</time></span>
+  <span class="post-copyright-link"><a href="https://lyhhub.pages.dev/2026/10/07/ros2-rmw-zenoh-0-13-0-benchmark/" title="ROS 2 换掉 DDS 会发生什么？实测 rmw_zenoh 0.13.0、Fast DDS 与 Cyclone DDS">原文</a></span>
+  <span class="post-license">
+    
+      除另有说明外，本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA</a> 许可协议。转载请注明出处。
+    
+  </span>
 </div>
 
           <div class="post-tags">
@@ -1166,10 +1165,10 @@ mjx-container[display="true"] + br {
       </div>
     
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="写下评论或问题…" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>评论公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1189,7 +1188,7 @@ mjx-container[display="true"] + br {
     </form>
     <noscript>请启用 JavaScript 查看和发表评论。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>
@@ -1241,7 +1240,7 @@ mjx-container[display="true"] + br {
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="刘宇杭">
 <meta property="og:description" content="机器人 · 感知与控制 · 医工交叉">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-30T14:03:51.202Z">
+<meta property="article:published_time" content="2026-12-30T14:54:29.529Z">
 <meta property="article:author" content="刘宇杭">
 <meta name="twitter:card" content="summary">
 
@@ -420,11 +420,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -685,6 +686,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -747,9 +753,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner index posts-expand folio"><nav class="page-trail" aria-label="Back">
-      <a href="/">
+      
+        <a href="/">
   <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 Home</a>
+      
       
     </nav>
 
@@ -764,7 +772,7 @@ Home</a>
     <div class="pf-bio">
       <h1>Yuhang Liu<span>刘宇杭</span></h1>
       <p class="pf-school"><strong>PhD student</strong><i></i><span>Zhejiang Sci-Tech University <abbr title="Zhejiang Sci-Tech University">ZSTU</abbr></span></p>
-      <p class="pf-intro">My research focuses on sensing and control for parallel robots, with particular emphasis on attitude estimation, active stabilization, and intelligent control. I also explore the application of robotics in medical devices.</p>
+      <p class="pf-intro">I’m a PhD student at Zhejiang Sci-Tech University studying attitude estimation and active stabilization in parallel robots. I model and test control methods on a 6-PUS platform and help develop robotic systems for ophthalmology.</p>
       <address id="contact">
         <span id="联系方式-Contact" class="pf-mail">
           <a href="mailto:2026020503003@mails.zstu.edu.cn">
@@ -818,33 +826,22 @@ GitHub
     <section>
       
   <header class="pf-heading" id="研究方向-Research-Focus">
-    <span aria-hidden="true">01</span>
     <h2 id="research"><a href="#research">Research focus</a></h2>
-    
   </header>
 
       <div class="pf-focus">
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mechanism"/></svg>
-
           <h3>Parallel robotics and active stabilization</h3>
           <p>I study how to maintain platform orientation as the base moves. On a 6-PUS prototype, I built a six-axis ROS 2 control system with two IMUs and compared PID and LADRC.</p>
         </article>
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-ros"/></svg>
-
           <h3>Robot perception and systems</h3>
           <p>I study how message size and timing affect latency. Across 150 tests, I compared median and 99th-percentile round-trip times for three ROS 2 middleware implementations.</p>
         </article>
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-control"/></svg>
-
           <h3>Medical engineering and devices</h3>
           <p>I help build and test a medical robot prototype, with a focus on positioning for glaucoma treatment. I previously helped develop and clinically evaluate an ophthalmic ultrasound device.</p>
         </article>
@@ -854,9 +851,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="科研项目-Research-Projects">
-    <span aria-hidden="true">02</span>
     <h2 id="projects"><a href="#projects">Research projects</a></h2>
-    
   </header>
 
       <div class="pf-programs">
@@ -878,9 +873,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="论文-Publications">
-    <span aria-hidden="true">03</span>
     <h2 id="publications"><a href="#publications">Publications</a></h2>
-    
   </header>
 
       <a class="pf-library" href="/about/publications.bib" download="Yuhang-Liu.bib">
@@ -1213,9 +1206,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="专利-Patents">
-    <span aria-hidden="true">04</span>
     <h2 id="patents"><a href="#patents">Patents</a></h2>
-    
   </header>
 
       
@@ -1256,9 +1247,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="荣誉-Honors">
-    <span aria-hidden="true">05</span>
     <h2 id="honors"><a href="#honors">Honors & awards</a></h2>
-    
   </header>
 
       
@@ -1298,7 +1287,7 @@ GitHub
     <div class="pf-bio">
       <h1>刘宇杭<span>Yuhang Liu</span></h1>
       <p class="pf-school"><strong>博士研究生</strong><i></i><span>浙江理工大学 <abbr title="Zhejiang Sci-Tech University">ZSTU</abbr></span></p>
-      <p class="pf-intro">我主要研究并联机器人的感知与控制，重点关注姿态估计、主动稳定与智能控制，同时探索机器人技术在医疗装备中的应用。</p>
+      <p class="pf-intro">我在浙江理工大学攻读博士学位，研究并联机器人的姿态估计与主动稳定。我用 6-PUS 并联平台做建模、控制和实机实验，也参与眼科医疗机器人的研发。</p>
       <address id="contact">
         <span id="联系方式-Contact" class="pf-mail">
           <a href="mailto:2026020503003@mails.zstu.edu.cn">
@@ -1352,33 +1341,22 @@ GitHub
     <section>
       
   <header class="pf-heading" id="研究方向-Research-Focus">
-    <span aria-hidden="true">01</span>
     <h2 id="research"><a href="#research">研究方向</a></h2>
-    <small lang="en">Research focus</small>
   </header>
 
       <div class="pf-focus">
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-mechanism"/></svg>
-
           <h3>并联机器人与主动稳定</h3>
           <p>为减小基座运动引起的姿态偏差，我搭建了基于 ROS 2 和双 IMU 的六轴控制系统，在 6-PUS 样机上比较 PID 与 LADRC 的抗扰效果。</p>
         </article>
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-ros"/></svg>
-
           <h3>机器人感知与系统工程</h3>
           <p>我关注消息大小和发送节奏对通信时延的影响。通过 150 次测试，我比较了三种 ROS 2 中间件往返时延的中位数和第 99 百分位数。</p>
         </article>
       
         <article>
-          
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-control"/></svg>
-
           <h3>医工交叉与医疗装备</h3>
           <p>我参与医疗机器人样机的制造与测试，关注机器人如何辅助青光眼聚焦超声治疗中的定位。此前，我参与了眼科超声设备的开发与临床实验。</p>
         </article>
@@ -1388,9 +1366,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="科研项目-Research-Projects">
-    <span aria-hidden="true">02</span>
     <h2 id="projects"><a href="#projects">科研项目</a></h2>
-    <small lang="en">Research projects</small>
   </header>
 
       <div class="pf-programs">
@@ -1412,9 +1388,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="论文-Publications">
-    <span aria-hidden="true">03</span>
     <h2 id="publications"><a href="#publications">论文</a></h2>
-    <small lang="en">Publications</small>
   </header>
 
       <a class="pf-library" href="/about/publications.bib" download="Yuhang-Liu.bib">
@@ -1747,9 +1721,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="专利-Patents">
-    <span aria-hidden="true">04</span>
     <h2 id="patents"><a href="#patents">专利</a></h2>
-    <small lang="en">Patents</small>
   </header>
 
       
@@ -1790,9 +1762,7 @@ GitHub
     <section>
       
   <header class="pf-heading" id="荣誉-Honors">
-    <span aria-hidden="true">05</span>
     <h2 id="honors"><a href="#honors">竞赛荣誉</a></h2>
-    <small lang="en">Honors & awards</small>
   </header>
 
       
@@ -1876,7 +1846,7 @@ GitHub
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

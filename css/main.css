@@ -1298,7 +1298,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #4f8fff;
+    background: #fe8f09;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2933,9 +2933,6 @@ code {
   font-size: 17px;
   letter-spacing: 0.02em;
 }
-:root #ai-panel-header .ai-subtitle {
-  font-size: 12px;
-}
 :root #ai-panel-close {
   display: grid;
   place-items: center;
@@ -2944,10 +2941,17 @@ code {
   border-radius: 50%;
   background: var(--paper);
 }
+:root #ai-panel-status[hidden],
+:root #ai-panel-status .ai-btn-clear[hidden] {
+  display: none;
+}
 :root #ai-panel-status {
   justify-content: space-between;
   padding: 7px 18px;
   font-size: 12px;
+}
+:root #ai-panel-status .ai-btn-clear {
+  margin-left: auto;
 }
 :root #ai-panel-input-wrap {
   padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
@@ -2985,12 +2989,19 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
+  padding: 8px 0;
+  min-height: 40px;
+  box-sizing: border-box;
   margin: 0;
+  background: transparent;
+  color: var(--blue);
+  border: 0;
+  border-radius: 0;
   font-size: 14px;
+  text-align: left;
 }
 :root .ai-prompt-tag::after {
-  content: '↗';
+  content: '→';
   color: var(--blue);
 }
 :root #ai-panel :focus-visible:not(textarea) {
@@ -3008,7 +3019,6 @@ code {
 :root .ai-source-card .ai-src-title {
   color: var(--ink);
 }
-:root #ai-panel-header .ai-subtitle,
 :root #ai-panel-status,
 :root #ai-panel-close,
 :root .ai-btn-clear,
@@ -3020,7 +3030,6 @@ code {
 :root #ai-panel-input,
 :root .ai-msg-bot .ai-bubble,
 :root .ai-source-card,
-:root .ai-prompt-tag,
 :root .ai-btn-stop {
   background: var(--tint);
   color: var(--ink);
@@ -3033,14 +3042,15 @@ code {
 }
 :root .ai-msg-user .ai-bubble,
 :root .ai-source-card:hover,
-:root .ai-prompt-tag:hover,
 :root .ai-btn-stop:hover,
 :root .ai-btn-clear:hover {
   background: var(--canvas);
   color: var(--ink);
 }
 :root .ai-prompt-tag:hover {
-  border-color: var(--blue);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 :root .ai-btn-send {
   background: var(--blue);

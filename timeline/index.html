@@ -419,11 +419,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -684,6 +685,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -973,12 +979,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>开发实践</span>
                           <time datetime="2026-06-10">06.10</time>
-                          发表
+                          
                         </span>
                         <strong>用 Hexo 在 GitHub Pages 上搭起博客</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -990,12 +996,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人工程</span>
                           <time datetime="2026-06-16">06.16</time>
-                          发表
+                          
                         </span>
                         <strong>先让一根电缸动起来，再用 Modbus 控制多轴</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1007,12 +1013,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>AI 应用</span>
                           <time datetime="2026-06-30">06.30</time>
-                          发表
+                          
                         </span>
                         <strong>让两个 AI 助手用 QQ 邮箱互发邮件</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1031,12 +1037,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人研究</span>
                           <time datetime="2026-08-05">08.05</time>
-                          发表
+                          
                         </span>
                         <strong>六根滑杆的行程，怎样限制平台的工作空间？</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1048,12 +1054,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>开发实践</span>
                           <time datetime="2026-08-15">08.15</time>
-                          发表
+                          
                         </span>
                         <strong>让站内 AI 助手知道我正在读哪篇文章</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1065,12 +1071,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人研究</span>
                           <time datetime="2026-08-27">08.27</time>
-                          发表
+                          
                         </span>
                         <strong>在 Simscape 里比较 PID 和 MIMO-LADRC 的控制表现</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1089,12 +1095,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人研究</span>
                           <time datetime="2026-09-16">09.16</time>
-                          发表
+                          
                         </span>
                         <strong>从仿真走到实机，用 ROS 2 驱动六轴平台</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1106,12 +1112,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人工程</span>
                           <time datetime="2026-09-19">09.19</time>
-                          发表
+                          
                         </span>
                         <strong>用 Docker 在一台电脑上跑三套 ROS 环境</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1123,12 +1129,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>开发实践</span>
                           <time datetime="2026-09-27">09.27</time>
-                          发表
+                          
                         </span>
                         <strong>用 Git 在 Windows 和 Mac 之间接着写博客</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1147,12 +1153,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人工程</span>
                           <time datetime="2026-10-07">10.07</time>
-                          发表
+                          
                         </span>
                         <strong>换一种通信中间件，ROS 2 的延迟会变多少？</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1164,12 +1170,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人工程</span>
                           <time datetime="2026-10-10">10.10</time>
-                          发表
+                          
                         </span>
                         <strong>串口还在收发，机器人为什么停了？</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1181,12 +1187,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人研究</span>
                           <time datetime="2026-10-12">10.12</time>
-                          发表
+                          
                         </span>
                         <strong>基座在晃，怎样让动平台保持原来的姿态？</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1198,12 +1204,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>AI 应用</span>
                           <time datetime="2026-10-24">10.24</time>
-                          发表
+                          
                         </span>
                         <strong>让 QQ 里的大肥鱼有自己的声音，也有记忆</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1222,12 +1228,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>机器人研究</span>
                           <time datetime="2026-11-13">11.13</time>
-                          发表
+                          
                         </span>
                         <strong>从位置伺服到力控，给六根电缸下发力指令</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1246,12 +1252,12 @@ mjx-container[display="true"] + br {
                         <span class="tl-meta">
                           <span>AI 应用</span>
                           <time datetime="2026-12-15">12.15</time>
-                          发表
+                          
                         </span>
                         <strong>边看检索结果，边和 ChatGPT 一起筛论文</strong>
                       </span>
-                      <span class="tl-source"><span>读原文</span>
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-go"/></svg>
+                      <span class="tl-source">
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
                     </a>
                   </li>
@@ -1348,7 +1354,7 @@ mjx-container[display="true"] + br {
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

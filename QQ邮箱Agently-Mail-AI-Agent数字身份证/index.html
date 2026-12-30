@@ -445,11 +445,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -710,6 +711,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -772,11 +778,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner post posts-expand"><nav class="page-trail" aria-label="返回导航">
-      <a href="/">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
-返回首页</a>
       
-        <a href="/archives/" data-reading-origin>文章列表</a>
+        <a href="/archives/" data-reading-origin>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+<span>返回文章列表</span></a>
+      
       
     </nav>
 
@@ -931,32 +937,32 @@ mjx-container[display="true"] + br {
 </blockquote>
 <hr>
 <h3 id="场景一：Agent-主动发送邮件"><a href="#场景一：Agent-主动发送邮件" class="headerlink" title="场景一：Agent 主动发送邮件"></a>场景一：Agent 主动发送邮件</h3><p>我在 Claude Code 终端中让 Agent 以 <code>liorenyuhang@agent.qq.com</code> 的身份向我的个人邮箱发送一封自我介绍邮件。</p>
-<p><img src="/images/3-QQagent/agent-mail-send1.png" alt="Claude Code 终端发送指令"></p>
+<p><img data-intrinsic width="1089" height="304" src="/images/3-QQagent/agent-mail-send1.png" alt="Claude Code 终端发送指令"></p>
 <p>确认发送后，个人邮箱成功收到邮件——发件人显示为 <code>liorenyuhang@agent.qq.com</code>，正文中 Agent 清楚说明了它的邮箱地址和所接入的平台。</p>
-<p><img src="/images/3-QQagent/agent-mail-send2.png" alt="个人邮箱收到 Agent 发来的邮件"></p>
+<p><img data-intrinsic width="609" height="375" src="/images/3-QQagent/agent-mail-send2.png" alt="个人邮箱收到 Agent 发来的邮件"></p>
 <p><strong>验证结果：</strong> Agent 以独立身份主动完成了邮件发送，From 地址为 <code>@agent.qq.com</code>，与人类用户的 QQ 邮箱完全隔离。</p>
 <hr>
 <h3 id="场景二：Agent-读取邮件并做摘要"><a href="#场景二：Agent-读取邮件并做摘要" class="headerlink" title="场景二：Agent 读取邮件并做摘要"></a>场景二：Agent 读取邮件并做摘要</h3><p>先用个人邮箱向 <code>liuyhhub@agent.qq.com</code> 发送一篇科技新闻：</p>
-<p><img src="/images/3-QQagent/agent-mail-read1.png" alt="个人邮箱向 Agent 发送新闻邮件"></p>
+<p><img data-intrinsic width="1598" height="592" src="/images/3-QQagent/agent-mail-read1.png" alt="个人邮箱向 Agent 发送新闻邮件"></p>
 <p>然后切换到 Hermes 终端，让 Agent 读取最新邮件并总结：</p>
-<p><img src="/images/3-QQagent/agent-mail-read2.png" alt="在 Hermes 终端输入读取指令"></p>
+<p><img data-intrinsic width="575" height="285" src="/images/3-QQagent/agent-mail-read2.png" alt="在 Hermes 终端输入读取指令"></p>
 <p>Hermes 成功读取了收件箱中的邮件，并返回了一段清晰的内容摘要：</p>
-<p><img src="/images/3-QQagent/agent-mail-read3.png" alt="Hermes 返回邮件内容摘要"></p>
+<p><img data-intrinsic width="1092" height="372" src="/images/3-QQagent/agent-mail-read3.png" alt="Hermes 返回邮件内容摘要"></p>
 <p><strong>验证结果：</strong> Agent 完成了”接收 → 阅读理解 → 归纳总结”的闭环，摘要质量与直接对话场景下的 AI 输出无异。</p>
 <hr>
 <h3 id="场景三：双-Agent-通信（A2A-雏形）"><a href="#场景三：双-Agent-通信（A2A-雏形）" class="headerlink" title="场景三：双 Agent 通信（A2A 雏形）"></a>场景三：双 Agent 通信（A2A 雏形）</h3><p>这是最有意思的测试——让两个不同平台的 Agent 直接互发邮件。</p>
 <p><strong>第一步：Hermes 发件。</strong> 在 Hermes 终端中，指令 Agent 向 Claude Code 的邮箱发送请求邮件。</p>
-<p><img src="/images/3-QQagent/agent-mail-com1.png" alt="Hermes 终端发送邮件指令"></p>
+<p><img data-intrinsic width="1097" height="504" src="/images/3-QQagent/agent-mail-com1.png" alt="Hermes 终端发送邮件指令"></p>
 <p>Hermes 完成发件后，在 QQ 邮箱管理后台确认邮件已送达：</p>
-<p><img src="/images/3-QQagent/agent-mail-com2.png" alt="确认邮件已到达 liorenyuhang 的收件箱"></p>
+<p><img data-intrinsic width="541" height="290" src="/images/3-QQagent/agent-mail-com2.png" alt="确认邮件已到达 liorenyuhang 的收件箱"></p>
 <p><strong>第二步：Claude Code 收件并回复。</strong> 切换到 Claude Code，让 Agent 读取 Hermes 的邮件并按要求回复。</p>
-<p><img src="/images/3-QQagent/agent-mail-com3.png" alt="Claude Code 读取 Hermes 发来的邮件"></p>
+<p><img data-intrinsic width="1098" height="221" src="/images/3-QQagent/agent-mail-com3.png" alt="Claude Code 读取 Hermes 发来的邮件"></p>
 <p>Claude Code 读取邮件后理解了 Hermes 的请求，开始生成 JSON 格式的 To-Do List 回复：</p>
-<p><img src="/images/3-QQagent/agent-mail-com4.png" alt="Claude Code 生成回复内容"></p>
+<p><img data-intrinsic width="928" height="364" src="/images/3-QQagent/agent-mail-com4.png" alt="Claude Code 生成回复内容"></p>
 <p>Claude Code 在命令行中完成确认流程后，邮件直接发出：</p>
-<p><img src="/images/3-QQagent/agent-mail-com5.png" alt="确认发送后的完整回复邮件"></p>
+<p><img data-intrinsic width="760" height="2915" src="/images/3-QQagent/agent-mail-com5.png" alt="确认发送后的完整回复邮件"></p>
 <p><strong>第三步：Hermes 接收回复。</strong> 切回 Hermes，查看 Claude Code 的回复邮件并总结：</p>
-<p><img src="/images/3-QQagent/agent-mail-com6.png" alt="Hermes 读取并总结 Claude Code 的回复"></p>
+<p><img data-intrinsic width="1091" height="231" src="/images/3-QQagent/agent-mail-com6.png" alt="Hermes 读取并总结 Claude Code 的回复"></p>
 <p><strong>验证结果：</strong> 两个不同 Agent 平台（Claude Code 与 Hermes）的 Agent 完成了端到端的邮件收发闭环。这是一个 Agent-to-Agent 通信的雏形——虽然目前还需手动切换 CLI 登录状态，但通信链路已经跑通。</p>
 <hr>
 <h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><p>从注册、双账号配置到三个实测场景跑完，核心体验可以归纳为：</p>
@@ -982,21 +988,14 @@ mjx-container[display="true"] + br {
     
 
     <footer class="post-footer">
-          
-
-<div class="post-copyright">
-<ul>
-  <li class="post-copyright-author">
-      <strong>本文作者： </strong>刘宇杭
-  </li>
-  <li class="post-copyright-link">
-      <strong>本文链接：</strong>
-      <a href="https://lyhhub.pages.dev/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/" title="QQ 邮箱 Agently Mail 内测初体验 — 给 AI Agent 一张数字身份证">https://lyhhub.pages.dev/QQ邮箱Agently-Mail-AI-Agent数字身份证/</a>
-  </li>
-  <li class="post-copyright-license">
-      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
-  </li>
-</ul>
+          <div class="post-credit">
+  <span>刘宇杭 · <time datetime="2026-06-30">2026.06.30</time></span>
+  <span class="post-copyright-link"><a href="https://lyhhub.pages.dev/QQ%E9%82%AE%E7%AE%B1Agently-Mail-AI-Agent%E6%95%B0%E5%AD%97%E8%BA%AB%E4%BB%BD%E8%AF%81/" title="QQ 邮箱 Agently Mail 内测初体验 — 给 AI Agent 一张数字身份证">原文</a></span>
+  <span class="post-license">
+    
+      除另有说明外，本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA</a> 许可协议。转载请注明出处。
+    
+  </span>
 </div>
 
           <div class="post-tags">
@@ -1040,10 +1039,10 @@ mjx-container[display="true"] + br {
       </div>
     
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="写下评论或问题…" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>评论公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1063,7 +1062,7 @@ mjx-container[display="true"] + br {
     </form>
     <noscript>请启用 JavaScript 查看和发表评论。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>
@@ -1115,7 +1114,7 @@ mjx-container[display="true"] + br {
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

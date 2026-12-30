@@ -452,11 +452,12 @@ mjx-container[display="true"] + br {
   let position = Math.max(current, 0), speed = 0, lift = 0, tilt = 0;
   let goal = Number(root.dataset.theme === 'dark'), night = goal, themeTime = 0;
   function place() {
-    horizontal = narrow.matches && !drawer.open;
+    horizontal = narrow.matches;
     nav.classList.toggle('bottom-menu', horizontal);
     if (horizontal) {
-      main.append(nav);
-      menuButton.before(themeButton);
+      if (nav.parentNode !== main) main.append(nav);
+      if (drawer.open) profile.append(themeButton);
+      else menuButton.before(themeButton);
     } else {
       if (nav.nextElementSibling !== contacts) contacts.before(nav);
       profile.append(themeButton);
@@ -717,6 +718,11 @@ mjx-container[display="true"] + br {
     place();
   });
   menuButton.addEventListener('click', () => {
+    // Secondary destinations share the footer's availability and language.
+    if (!column.querySelector('.site-foot-links')) {
+      const extra = document.querySelector('.footer .site-foot-links');
+      if (extra) contacts.before(extra.cloneNode(true));
+    }
     drawer.append(column);
     drawer.showModal();
     drawer.scrollTop = 0;
@@ -779,11 +785,11 @@ mjx-container[display="true"] + br {
 })();
 </script>
   <div class="main-inner post posts-expand"><nav class="page-trail" aria-label="返回导航">
-      <a href="/">
-  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
-返回首页</a>
       
-        <a href="/archives/" data-reading-origin>文章列表</a>
+        <a href="/archives/" data-reading-origin>
+  <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
+<span>返回文章列表</span></a>
+      
       
     </nav>
 
@@ -852,7 +858,7 @@ mjx-container[display="true"] + br {
 <p>那台 Franka NUC 还在工作，我没有直接拿它练习。自己的 NUC 正好是 Ubuntu 24.04 + ROS 2 Jazzy，这也成了我第一次比较完整地学习 Docker：先试着运行三种 ROS 环境，再把 Workspace、DDS 通信和真实 H30 IMU 接进来，最后用 Dockerfile 和 Compose 固定已经跑通的构建与启动过程。</p>
 <p>我的主机基线是 <strong>Ubuntu 24.04.4 LTS、x86_64、内核 <code>7.0.0-31-generic</code></strong>；原生 <code>ROS_DISTRO=jazzy</code>，<code>ros2</code> 位于 <code>/opt/ros/jazzy/bin/ros2</code>。下图是系统版本、内核与 ROS 路径的终端记录。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s01-ubuntu24-04-ros2-jazzy-host-baseline.png" alt="Ubuntu 24.04.4 主机与原生 ROS 2 Jazzy 环境">
+  <img data-intrinsic width="458" height="302" src="/images/8-docker-ROS/s01-ubuntu24-04-ros2-jazzy-host-baseline.png" alt="Ubuntu 24.04.4 主机与原生 ROS 2 Jazzy 环境">
   <figcaption>图 1：Ubuntu 24.04 与原生 Jazzy 环境</figcaption>
 </figure>
 
@@ -902,13 +908,13 @@ mjx-container[display="true"] + br {
 
 <p>最后一条会拉取 <code>hello-world</code> 镜像并启动容器，我的终端打印出了 Docker 的欢迎信息。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s02-docker-installation-hello-world.png" alt="Docker、Compose 与 hello-world 验证">
+  <img data-intrinsic width="1040" height="891" src="/images/8-docker-ROS/s02-docker-installation-hello-world.png" alt="Docker、Compose 与 hello-world 验证">
   <figcaption>图 2：Docker、Compose 与 hello-world 验证</figcaption>
 </figure>
 
 <h3 id="安装后的真实踩坑：docker-group-已配置，旧-Session-尚未生效"><a href="#安装后的真实踩坑：docker-group-已配置，旧-Session-尚未生效" class="headerlink" title="安装后的真实踩坑：docker group 已配置，旧 Session 尚未生效"></a>安装后的真实踩坑：docker group 已配置，旧 Session 尚未生效</h3><p>安装脚本已经把我的用户 <code>lyapunov</code> 加入 <code>docker</code> 组，但安装后的旧登录 Session 还保留着原来的 supplementary groups。于是 <code>docker info</code> 能显示客户端版本，连接 <code>/var/run/docker.sock</code> 时却报 <code>permission denied</code>。我检查了系统中的组记录和 <code>root:docker</code> 的 socket 权限，再用 <code>sg docker -c &quot;docker info&quot;</code> 访问成功，才确定问题出在旧 Session 的组身份。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s03-docker-group-session-permission-denied.png" alt="旧登录 Session 尚未获得 docker group 权限">
+  <img data-intrinsic width="1616" height="913" src="/images/8-docker-ROS/s03-docker-group-session-permission-denied.png" alt="旧登录 Session 尚未获得 docker group 权限">
   <figcaption>图 3：旧登录 Session 尚未获得 docker group 权限</figcaption>
 </figure>
 
@@ -955,7 +961,7 @@ mjx-container[display="true"] + br {
 </tbody></table>
 <p>这三组都已在 NUC 上拉取。<code>docker images ros</code> 可以核对本机标签、Image ID 和大小；表格记录的是本次结果，Image ID 不是固定不变的版本号。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s04-three-ros-docker-images.png" alt="使用的三组 ROS Docker Image">
+  <img data-intrinsic width="975" height="212" src="/images/8-docker-ROS/s04-three-ros-docker-images.png" alt="使用的三组 ROS Docker Image">
   <figcaption>图 4：使用的三组 ROS Docker Image</figcaption>
 </figure>
 
@@ -977,7 +983,7 @@ mjx-container[display="true"] + br {
 
 <p>容器里读到 <strong>Ubuntu 26.04.1 LTS（Resolute Raccoon）</strong>、<code>ROS_DISTRO=lyrical</code>，<code>ros2</code> 在 <code>/opt/ros/lyrical/bin/ros2</code>；Python 是 <strong>3.14.4</strong>。而 <code>uname -r</code> 仍是主机的 <code>7.0.0-31-generic</code>。较新的 ROS 环境确实进来了，主机系统却没有跟着升级。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s05-ros2-lyrical-ubuntu26-container.png" alt="Ubuntu 26.04 与 ROS 2 Lyrical Container">
+  <img data-intrinsic width="972" height="234" src="/images/8-docker-ROS/s05-ros2-lyrical-ubuntu26-container.png" alt="Ubuntu 26.04 与 ROS 2 Lyrical Container">
   <figcaption>图 5：ROS 2 Lyrical Container 运行结果</figcaption>
 </figure>
 
@@ -996,7 +1002,7 @@ mjx-container[display="true"] + br {
 
 <p>容器内用前一节的四条检查命令，得到 <strong>Ubuntu 24.04.5 LTS（Noble Numbat）</strong>、<code>ROS_DISTRO=jazzy</code>、<code>/opt/ros/jazzy/bin/ros2</code> 和同一个内核 <code>7.0.0-31-generic</code>；Python 为 <strong>3.12.3</strong>。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s06-ros2-jazzy-ubuntu24-container.png" alt="Ubuntu 24.04 与 ROS 2 Jazzy Container">
+  <img data-intrinsic width="955" height="240" src="/images/8-docker-ROS/s06-ros2-jazzy-ubuntu24-container.png" alt="Ubuntu 24.04 与 ROS 2 Jazzy Container">
   <figcaption>图 6：Ubuntu 24.04 与 ROS 2 Jazzy Container</figcaption>
 </figure>
 
@@ -1016,7 +1022,7 @@ mjx-container[display="true"] + br {
 
 <p>这里查 ROS 1 的 <code>roscore</code> 路径。本次得到 <strong>Ubuntu 20.04.6 LTS（Focal Fossa）</strong>、<code>ROS_DISTRO=noetic</code>、<code>/opt/ros/noetic/bin/roscore</code>，Python 为 <strong>3.8.10</strong>；内核依然是主机的 <code>7.0.0-31-generic</code>。旧主机可以借容器使用新环境；反过来，新主机也能保留旧项目需要的软件环境。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s07-ros1-noetic-ubuntu20-container.png" alt="Ubuntu 20.04 与 ROS 1 Noetic Container">
+  <img data-intrinsic width="952" height="244" src="/images/8-docker-ROS/s07-ros1-noetic-ubuntu20-container.png" alt="Ubuntu 20.04 与 ROS 1 Noetic Container">
   <figcaption>图 7：Ubuntu 20.04 与 ROS 1 Noetic Container</figcaption>
 </figure>
 
@@ -1064,7 +1070,7 @@ mjx-container[display="true"] + br {
 </tbody></table>
 <p>我的 NUC 仍然是 Ubuntu 24.04。三个容器分别有 26.04、24.04 和 20.04 的用户空间，但 <code>uname -r</code> 都指向同一个 Host Kernel。Docker 给了我多套 ROS 环境，并没有把主机“升级”为 Ubuntu 26.04。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s08-three-ros-environments-comparison.png" alt="三组 Container 用户空间与 Host Kernel 对比">
+  <img data-intrinsic width="1503" height="548" src="/images/8-docker-ROS/s08-three-ros-environments-comparison.png" alt="三组 Container 用户空间与 Host Kernel 对比">
   <figcaption>图 8：三组 Container 用户空间与 Host Kernel 对比</figcaption>
 </figure>
 
@@ -1106,7 +1112,7 @@ mjx-container[display="true"] + br {
 
 <p><code>--mount</code>共享的是同一目录，不是复制文件。我先在 Host 写下 <code>from_host.txt</code>，进容器确认能读；再反过来，在容器写下 <code>from_container.txt</code>，回到 Host 也看到了它。文件确实共享了，但马上又冒出一个 Docker 新手容易忽略的问题：谁创建的文件，回到 Host 后到底属于谁？这次容器默认以 <code>uid=0(root) gid=0(root)</code> 运行，Host 创建的文件是 <code>1000:1000</code>，容器创建的文件则是 <code>0:0</code>。我没有用 <code>chmod</code> 或 <code>chown</code> 把差异盖掉；以后长期开发还得安排合适的容器用户。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s09-bind-mount-host-container.png" alt="Bind Mount 双向文件共享及 UID/GID 差异">
+  <img data-intrinsic width="1167" height="781" src="/images/8-docker-ROS/s09-bind-mount-host-container.png" alt="Bind Mount 双向文件共享及 UID/GID 差异">
   <figcaption>图 9：Bind Mount 双向共享与 UID/GID 差异</figcaption>
 </figure>
 
@@ -1148,7 +1154,7 @@ mjx-container[display="true"] + br {
 
 <p><code>-e</code> 把本次 domain 值传进容器，<code>topic pub</code> 周期性发送 <code>std_msgs/msg/String</code>。Host 的 <code>topic echo</code> 收到了 <code>data: hello from docker bridge</code>；我再反过来让 Host 在 <code>/host_blog_chatter</code> 发布 <code>hello from native jazzy host</code>，容器也收到了。在这台 NUC 上，普通 bridge 就完成了两个方向的消息传递。</p>
 <figure>
-  <a href="/images/8-docker-ROS/s10-jazzy-container-host-dds.png" target="_blank" rel="noopener"><img src="/images/8-docker-ROS/s10-jazzy-container-host-dds.png" alt="Jazzy Container 与 Host 的 DDS 通信"></a>
+  <a href="/images/8-docker-ROS/s10-jazzy-container-host-dds.png" target="_blank" rel="noopener"><img data-intrinsic width="2411" height="1368" src="/images/8-docker-ROS/s10-jazzy-container-host-dds.png" alt="Jazzy Container 与 Host 的 DDS 通信"></a>
   <figcaption>图 10：Container 与 Host 的 DDS 通信</figcaption>
 </figure>
 
@@ -1167,7 +1173,7 @@ mjx-container[display="true"] + br {
 
 <p>Host 当时枚举到 <code>/dev/ttyACM0</code> 和 <code>/dev/ttyACM1</code> 两个串口。结合稳定的 by-id 路径和现有 H30 配置，我这次选 Base H30 对应的 <code>/dev/ttyACM0</code> 做实验；它的 by-id 是 <code>/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B32028000-if00</code>。图 11 拍下了当时的设备节点和 USB 属性。USB 重新插拔后，<code>ttyACM</code> 编号可能改变。</p>
 <figure>
-  <img src="/images/8-docker-ROS/s11-dual-h30-imu-serial-devices.png" alt="Host 枚举到的两路 H30 串口设备">
+  <img data-intrinsic width="1141" height="503" src="/images/8-docker-ROS/s11-dual-h30-imu-serial-devices.png" alt="Host 枚举到的两路 H30 串口设备">
   <figcaption>图 11：Host 枚举到的两路 H30 串口设备</figcaption>
 </figure>
 
@@ -1180,7 +1186,7 @@ mjx-container[display="true"] + br {
 
 <p>驱动日志显示 <code>Opened H30 serial port /dev/ttyACM0</code>，串口配置为 <strong>460800 baud</strong>。容器内运行的节点是 <code>/h30_imu</code>，可见 <code>/imu/data</code>、<code>/imu/euler</code>、<code>/imu/temperature</code> 和 <code>/tf</code>；其中 <code>/imu/data</code> 是 <code>sensor_msgs/msg/Imu</code>，<code>ros2 topic hz /imu/data</code> 测得约 <strong>200 Hz</strong>。图 12 左侧是设备映射与驱动日志，右侧是容器内的 Topic 和频率。</p>
 <figure>
-  <a href="/images/8-docker-ROS/s12-docker-h30-imu.png" target="_blank" rel="noopener"><img src="/images/8-docker-ROS/s12-docker-h30-imu.png" alt="Container 内 H30 Driver 与约 200 Hz IMU Topic"></a>
+  <a href="/images/8-docker-ROS/s12-docker-h30-imu.png" target="_blank" rel="noopener"><img data-intrinsic width="2404" height="839" src="/images/8-docker-ROS/s12-docker-h30-imu.png" alt="Container 内 H30 Driver 与约 200 Hz IMU Topic"></a>
   <figcaption>图 12：Container 内 H30 与约 200 Hz IMU Topic</figcaption>
 </figure>
 
@@ -1189,7 +1195,7 @@ mjx-container[display="true"] + br {
 
 <p>Host 发现了 <code>/imu/data</code>、<code>/imu/euler</code>、<code>/imu/temperature</code>，并以约 <strong>200 Hz</strong> 收到 <code>/imu/data</code>，还实际解析出一帧 <code>sensor_msgs/msg/Imu</code>。这帧包含姿态四元数、三轴角速度和三轴线加速度；静止时记录的 <code>linear_acceleration.z=9.787308 m/s²</code> 与 <strong>1g 的量级一致</strong>。频率统计本身不能逐帧核对数据是否全部送达。</p>
 <figure>
-  <a href="/images/8-docker-ROS/s13-container-imu-host-subscriber.png" target="_blank" rel="noopener"><img src="/images/8-docker-ROS/s13-container-imu-host-subscriber.png" alt="H30 数据从 Container 到达 Host 原生 Jazzy"></a>
+  <a href="/images/8-docker-ROS/s13-container-imu-host-subscriber.png" target="_blank" rel="noopener"><img data-intrinsic width="2408" height="1363" src="/images/8-docker-ROS/s13-container-imu-host-subscriber.png" alt="H30 数据从 Container 到达 Host 原生 Jazzy"></a>
   <figcaption>图 13：H30 数据到达 Host 原生 Jazzy</figcaption>
 </figure>
 
@@ -1217,7 +1223,7 @@ mjx-container[display="true"] + br {
 
 <p>日志中出现 <code>Finished &lt;&lt;&lt; h30_imu</code> 与 <code>Summary: 1 package finished</code>，生成 <code>docker-ros-h30:jazzy</code>。这次 <code>docker images</code> 显示镜像约 <strong>1.31 GB</strong>。</p>
 <figure>
-  <a href="/images/8-docker-ROS/s14-dockerfile-build.png" target="_blank" rel="noopener"><img src="/images/8-docker-ROS/s14-dockerfile-build.png" alt="Dockerfile 构建 h30_imu 自定义镜像"></a>
+  <a href="/images/8-docker-ROS/s14-dockerfile-build.png" target="_blank" rel="noopener"><img data-intrinsic width="2385" height="1975" src="/images/8-docker-ROS/s14-dockerfile-build.png" alt="Dockerfile 构建 h30_imu 自定义镜像"></a>
   <figcaption>图 14：Dockerfile 构建 H30 镜像</figcaption>
 </figure>
 
@@ -1238,7 +1244,7 @@ mjx-container[display="true"] + br {
 
 <p>Compose 会创建自己的项目网络，不等于普通 <code>docker run</code> 的默认 bridge。我原本想，如果默认网络不通，就回到前面用过的 bridge。结果没指定 <code>network_mode</code> 也通了：Compose 创建 <code>docker_default</code> 后，Host 看到了 IMU Topic，还收到了约 <strong>200 Hz</strong> 的 <code>/imu/data</code> 和真实 <code>sensor_msgs/msg/Imu</code> 消息。最终就没额外写网络参数。</p>
 <figure>
-  <a href="/images/8-docker-ROS/s15-docker-compose-validation.png" target="_blank" rel="noopener"><img src="/images/8-docker-ROS/s15-docker-compose-validation.png" alt="Docker Compose 启动 H30 并由 Host 接收 IMU 数据"></a>
+  <a href="/images/8-docker-ROS/s15-docker-compose-validation.png" target="_blank" rel="noopener"><img data-intrinsic width="2407" height="1368" src="/images/8-docker-ROS/s15-docker-compose-validation.png" alt="Docker Compose 启动 H30 并由 Host 接收 IMU 数据"></a>
   <figcaption>图 15：Compose 启动 H30 并向 Host 发布数据</figcaption>
 </figure>
 
@@ -1326,21 +1332,14 @@ mjx-container[display="true"] + br {
     
 
     <footer class="post-footer">
-          
-
-<div class="post-copyright">
-<ul>
-  <li class="post-copyright-author">
-      <strong>本文作者： </strong>刘宇杭
-  </li>
-  <li class="post-copyright-link">
-      <strong>本文链接：</strong>
-      <a href="https://lyhhub.pages.dev/2026/09/19/ros-docker-cross-ubuntu-development/" title="从一个 ROS 环境问题开始：Docker 入门、ROS 实践与真实硬件部署">https://lyhhub.pages.dev/2026/09/19/ros-docker-cross-ubuntu-development/</a>
-  </li>
-  <li class="post-copyright-license">
-      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
-  </li>
-</ul>
+          <div class="post-credit">
+  <span>刘宇杭 · <time datetime="2026-09-19">2026.09.19</time></span>
+  <span class="post-copyright-link"><a href="https://lyhhub.pages.dev/2026/09/19/ros-docker-cross-ubuntu-development/" title="从一个 ROS 环境问题开始：Docker 入门、ROS 实践与真实硬件部署">原文</a></span>
+  <span class="post-license">
+    
+      除另有说明外，本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA</a> 许可协议。转载请注明出处。
+    
+  </span>
 </div>
 
           <div class="post-tags">
@@ -1387,10 +1386,10 @@ mjx-container[display="true"] + br {
       </div>
     
     <form class="discussion-compose" action="/api/comments" method="post">
-      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="关于这篇文章，你有什么想法或问题？" required></textarea>
+      <textarea id="discussion-body" name="body" maxlength="500" rows="3" aria-label="评论内容" placeholder="写下评论或问题…" required></textarea>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <div class="discussion-meta">
-        <span>无需登录，评论将公开显示。<span id="discussion-email-hint">想收到回复提醒，可以留个邮箱（仅我可见）。</span></span>
+        <span>评论公开显示。<span id="discussion-email-hint">邮箱不公开，仅用于回复通知。</span></span>
         <output for="discussion-body">0 / 500</output>
       </div>
       <div class="discussion-fields">
@@ -1410,7 +1409,7 @@ mjx-container[display="true"] + br {
     </form>
     <noscript>请启用 JavaScript 查看和发表评论。</noscript>
     <p class="discussion-feedback" role="status"></p>
-    <div class="discussion-top discussion-heading">
+    <div class="discussion-top discussion-heading" hidden>
       <h2><span>全部评论</span> <small class="discussion-count"></small></h2>
     </div>
     <div class="discussion-list"></div>
@@ -1462,7 +1461,7 @@ mjx-container[display="true"] + br {
     <span>0%</span>
   </div>
   <div class="reading-progress-bar"></div>
-  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
+  <button type="button" class="book-mark-link book-mark-link-fixed" aria-label="站内 AI 助手" aria-haspopup="dialog" aria-expanded="false"><svg class="home-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M20.3 6.7H13C6.3 6.7 2.7 10.9 2.7 17.4c0 4.5 1.8 7.7 5.5 9.6l-.7 5.7 7.1-3.8h7c7 0 11.3-3.8 11.3-11.1v-1.4"/><path stroke-width="3.5" d="M13.2 15.5v4.8m9.1-4.8v4.8"/><path fill="currentColor" stroke="none" d="M28 0c1.2 5.8 2.2 6.8 8 8-5.8 1.2-6.8 2.2-8 8-1.2-5.8-2.2-6.8-8-8 5.8-1.2 6.8-2.2 8-8Z"/></svg></button>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

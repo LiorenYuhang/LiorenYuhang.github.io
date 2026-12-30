@@ -10,8 +10,7 @@
 .main .article-index a { border: 0; color: inherit; text-decoration: none; }
 .articles-heading { display: flex; align-items: baseline; gap: 1em; margin-bottom: .45em; }
 .articles-heading h1 { font-size: var(--section-size); line-height: 1.45; letter-spacing: .04em; }
-.articles-heading :is(small, span) { color: var(--muted); font-size: var(--meta-size); letter-spacing: .025em; }
-.articles-heading span { margin-left: auto; }
+.articles-heading small { color: var(--muted); font-size: var(--meta-size); letter-spacing: .025em; }
 .article-filters {
   display: flex;
   flex-wrap: wrap;
@@ -52,6 +51,16 @@
   overflow-wrap: anywhere;
 }
 .main .article-entry:not([hidden]) ~ .article-entry { border-top: 1px solid var(--line); }
+.article-index:has(.article-filters [aria-current]:not([data-category=""])) .article-category,
+.article-index:has(.article-filters [aria-current]:not([data-category=""])) .article-series span { display: none; }
+@media (min-width: 821px) {
+  .article-index:has(.article-filters [aria-current]:not([data-category=""])) .article-entry {
+    grid-template-columns: 3.25em minmax(0,1fr) 1.12em;
+  }
+}
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .article-entry:not(:hover,:focus-visible) .home-icon { opacity: 0; }
+}
 .article-entry time { color: var(--muted); font: var(--meta-size)/1.55 var(--mono); }
 .article-name { text-wrap: pretty; font-weight: 500; }
 .article-category { font-size: var(--meta-size); color: var(--muted); }
@@ -67,7 +76,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .article-filters a { transition: color .17s; }
-  .article-entry .home-icon { transition: transform .2s, color .2s; }
+  .article-entry .home-icon { transition: transform .2s, color .2s, opacity .18s; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .article-entry:hover .home-icon { transform: translateX(3px); }
@@ -77,7 +86,7 @@
   .main .article-index { padding: 22px var(--pad) 24px; }
   .articles-heading { gap: 10px; }
   .articles-heading h1 { font-size: 24px; }
-  .articles-heading :is(small, span) { font-size: .84em; }
+  .articles-heading small { font-size: .84em; }
   .article-filters { justify-content: space-between; column-gap: .7em; }
   .main .article-filters a { padding: .85em 0; font-size: .92em; }
   .article-filters small { margin-left: .26em; }
