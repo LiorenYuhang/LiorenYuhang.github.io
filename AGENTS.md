@@ -233,7 +233,8 @@ npx hexo clean    # 清理 public/
 
 ### 4.4 页面修改注意事项
 
-- **关于页** (`/about/`、`/about/en/`) — 正式履历、BibTeX、知识库和四份本地简历共用 `profile/public.yml`。网页贡献说明、论文顺序、英文短释和演示链接在 `profile/web.yml` 维护。桌面“关于”旁和手机页眉的 EN 链接直达英文档案。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
+- **关于页** (`/about/`、`/about/en/`) — 正式履历、BibTeX、知识库和四份本地简历共用 `profile/public.yml`。网页贡献说明、论文顺序和英文短释在 `profile/web.yml` 维护。桌面“关于”旁和手机页眉的 EN 链接直达英文档案。操作见 [维护说明](profile/README.md)。私人补充存于仓库外的 `~/.website-profile/private.yml`，不得放入站点或 Git。
+- **论文引用** — 两种语言均默认 IEEE，支持切换 GB/T 7714、APA 和 BibTeX。更新论文时保持 `key` 稳定，核对当前格式的复制内容，以及单篇 `/about/publications/<key>.bib` 与整库 `/about/publications.bib` 的一致性。引用格式与[字段说明](profile/README.md#引用与导出)同步维护。
 - **归档与分类**由 `scripts/articles.js` 和 `layouts/articles.njk` 生成。文章页标题在全角冒号后可分行，排版由 `scripts/site-shell.js` 和 `.title-clause` 处理，文章原始标题保持纯文本。
 - **标签星图与索引**共用 `layouts/tag-atlas.njk` 和 `source/_data/tag-topics.json`。只有公开文章集合完全相同的重复大节点会弱化，标签、索引和原有地址全部保留。调整分组前先读博客写作规范。
 - **首页**的封面与望星人引文在 `source/_data/home.yml`。`layouts/home.njk` 按 `source/_data/topics.yml` 的顺序给专题编号，保留名称、编号、线稿和整卡链接。首页不写具体案例问题或文章数，最新文章按发表时间列出五篇。专题 `id` 对应 `source/images/home/linework.svg` 中的同名图形。调整专题顺序时同步检查 `home.css` 中的配色和深色线稿。

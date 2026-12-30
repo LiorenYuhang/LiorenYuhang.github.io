@@ -56,6 +56,9 @@
   }
   window.addEventListener('pagehide', clearCopy);
   document.addEventListener('profile:language', clearCopy);
+  document.addEventListener('change', event => {
+    if (event.target.matches?.('.pf-formats input')) clearCopy();
+  });
   document.addEventListener('section:activate', clearCopy, true);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') clearCopy();
@@ -69,8 +72,11 @@
     const status = button.nextElementSibling;
     const icon = button.querySelector('svg');
     const code = codeSources.get(button);
-    let source = code ? code.element.querySelector('.code pre, code') :
-      button.matches('.pf-copy') ? button.closest('details').querySelector('code') : attribution;
+    let source = code ? code.element.querySelector('.code pre, code') : attribution;
+    if (button.matches('.pf-copy')) {
+      const selected = button.closest('.pf-reference').querySelector('input:checked');
+      source = document.getElementById(selected.getAttribute('aria-controls'));
+    }
     const text = button.dataset.copyEmail || (code ? code.text || source?.innerText : source?.textContent);
     if (!text) return;
     const en = document.documentElement.lang.startsWith('en');
@@ -206,6 +212,9 @@
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
     if (!target || target.closest('[inert]')) return;
+    if (target.matches('.pf-reference > [data-format]')) {
+      target.parentElement.querySelector('input[value="' + target.dataset.format + '"]').checked = true;
+    }
     let details = target.closest('details') || target.querySelector(':scope.annual-journal > details');
     if (!details) return;
     while (details) {

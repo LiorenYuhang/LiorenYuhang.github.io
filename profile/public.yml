@@ -74,6 +74,7 @@ papers:
     title: 'Short-term effects of intravenous sodium pentobarbital versus topical proparacaine hydrochloride on intraocular pressure in New Zealand rabbits: A pilot study'
     authors: [Yuhang Liu, Yuxin Zhang, Zengkai Chen, Yunhao Su, Kaijun Wang, Ji Fu]
     venue: Open Veterinary Journal
+    ieeeVenue: Open Vet. J.
     year: 2026
     volume: '16'
     issue: '11'
@@ -94,6 +95,7 @@ papers:
     title: A customized electricity pricing approach that considering the gaming ability of users and the new power sales company
     authors: [Yuanqian Ma, Yuhang Liu, Yuchen Yin, Zhenzhi Lin, Yi Lei, Haibo Li]
     venue: Energy Reports
+    ieeeVenue: Energy Rep.
     year: 2023
     volume: '9'
     issue: Supplement 7
@@ -102,8 +104,11 @@ papers:
   - key: Ma2022ACPEE
     type: inproceedings
     title: A Two-Part Custom Power Pricing Method for High-Tech Customers in an Incremental Distribution Park
+    sentenceTitle: A two-part custom power pricing method for high-tech customers in an incremental distribution park
     authors: [Yuanqian Ma, Danni Lu, Yuhang Liu, Yuchen Yin]
     venue: 2022 7th Asia Conference on Power and Electrical Engineering (ACPEE)
+    ieeeVenue: Proc. 7th Asia Conf. Power Electr. Eng. (ACPEE)
+    publisher: IEEE
     year: 2022
     pages: 416–420
     doi: 10.1109/ACPEE53904.2022.9783675

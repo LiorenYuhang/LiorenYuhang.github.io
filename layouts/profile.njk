@@ -42,13 +42,6 @@
         </span>
         <a href="{{ p.github | escape }}">{{ icon('github') }}GitHub {{ icon('go') }}</a>
       </address>
-      {% if not zh %}
-        <nav class="pf-resources" aria-label="6-PUS platform stabilization">
-          <a href="{{ url_for(p.stewart.demo) }}">Hardware demo</a>
-          {% if p.stewart.readme %}<a href="{{ p.stewart.readme | escape }}" aria-label="Code for 6-PUS position control, English README">Code {{ icon('go') }}</a>{% endif %}
-          {% if p.stewart.notes %}<a href="{{ url_for(p.stewart.notes) }}" hreflang="zh-CN">Technical notes (Chinese)</a>{% endif %}
-        </nav>
-      {% endif %}
     </div>
     <div class="pf-instrument">
       <div class="pf-plate">
@@ -88,7 +81,6 @@
           {{ icon(r.icon) }}
           <h3>{{ r.title | escape }}</h3>
           <p>{{ r.text | escape }}</p>
-          {% if r.href %}<a class="pf-focus-link" href="{{ url_for(r.href) }}">{{ r.link | escape }}</a>{% endif %}
         </article>
       {% endfor %}
       </div>
@@ -119,15 +111,36 @@
           <div class="pf-citation">
             {% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }} {{ icon('go') }}</a>{% endif %}
             <details>
-              <summary>BibTeX</summary>
-              <pre id="{{ paper.key }}-bibtex"><code>{{ paper.bib | escape }}</code></pre>
-              <span class="copy-control">
-                <button hidden class="pf-copy" type="button">
-                  <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  {{ '复制引用' if zh else 'Copy citation' }}
-                </button>
-                <span data-copy-status role="status"></span>
-              </span>
+              <summary>{{ '引用' if zh else 'Cite' }}</summary>
+              <div class="pf-reference">
+                <div class="pf-formats" role="radiogroup" aria-label="{{ '引用格式' if zh else 'Citation style' }}">
+                  {% for ref in paper.references %}
+                    <label>
+                      <input type="radio" name="format-{{ paper.key }}" value="{{ ref.id }}" aria-controls="{{ paper.key }}-{{ ref.id }}"{% if ref.id == 'ieee' %} checked{% endif %}>
+                      <span>{{ ref.label }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+                {% for ref in paper.references %}
+                  {% if ref.id == 'bibtex' %}
+                    <pre id="{{ paper.key }}-bibtex" data-format="bibtex"><code>{{ ref.lead | escape }}</code></pre>
+                  {% else %}
+                    <p id="{{ paper.key }}-{{ ref.id }}" data-format="{{ ref.id }}">{{ ref.lead | escape }}{% if ref.emphasis %}<em>{{ ref.emphasis | escape }}</em>{{ ref.tail | escape }}{% endif %}</p>
+                  {% endif %}
+                {% endfor %}
+                <div class="pf-reference-actions">
+                  <a data-format="bibtex" href="{{ url_for('/about/publications/' + paper.key + '.bib') }}" download="{{ paper.key }}.bib">
+                    <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{{ '下载 .bib' if zh else 'Download .bib' }}
+                  </a>
+                  <span class="copy-control">
+                    <button hidden class="pf-copy" type="button">
+                      <svg class="home-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>{{ '复制引用' if zh else 'Copy citation' }}</span>
+                    </button>
+                    <span data-copy-status role="status"></span>
+                  </span>
+                </div>
+              </div>
             </details>
           </div>
         </article>

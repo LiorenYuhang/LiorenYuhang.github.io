@@ -8,8 +8,15 @@
 
 - `paper_order` 按展示顺序填写 `papers` 中的 `key`。未列出的论文按原顺序排在末尾。年份放在出处行，若会议名称以发表年份开头，页面会省去重复的年份。调整展示顺序时保留原文署名顺序。
 - `glosses` 按论文的 `key` 或专利号填写英文短释。英文页保留中文原题，用 “English summary” 标明短释，避免误作正式译名。
-- `research` 按 `public.yml` 中的 `research.icon` 对应研究方向。用 `text` 和 `link` 分别写中英文贡献说明和链接文字。`article` 填已发布文章的源文件名（去掉 `.md`），`section` 填生成页面的章节 ID（不含 `#`）。跳到本页项目时直接用 `href: '#projects'`。
-- 英文页的 `stewart.demo` 填实机演示地址，保留 `?case=attitude#guide-show` 等选项和锚点。`stewart.code` 对应 `public.yml` 中的 `code.repo`，链接指向该仓库 `main` 分支的 `README.md`。`stewart.notes` 按 `article` 的写法指定中文技术文章。
+- `research` 按 `public.yml` 中的 `research.icon` 对应研究方向。用 `text.zh` 和 `text.en` 写中英文贡献说明。两种语言的研究方向均只展示图标、标题和说明。
+
+## 引用与导出
+
+中英文页面都从「引用 / Cite」展开单篇引用，默认使用 IEEE。每篇论文可单独切换 IEEE、GB/T 7714、APA 和 BibTeX，切换页面语言时保留已选格式。「复制引用」复制当前显示的纯文本。浏览器拒绝剪贴板权限时会选中文本，方便手动复制。单条引用不预填编号，便于粘贴到已有的参考文献列表中。
+
+选择 BibTeX 后可下载单篇 `/about/publications/<key>.bib`。论文区顶部的「全部 BibTeX」仍下载整库 `/about/publications.bib`。链接中的论文键后可附加 `-ieee`、`-gb`、`-apa` 或 `-bibtex`，例如 `/about/#Ma2023Electricity-ieee`。
+
+所有格式均从 `public.yml` 的论文记录生成。英文姓名按名在前、姓在后填写，中文姓名和题名保留原文。`ieeeVenue` 可填期刊或会议的标准缩写，`sentenceTitle` 可填按句首大小写排版的英文题名，会议论文可用 `publisher` 补充出版者。这三个字段只用于格式化引用，不覆盖正式题名和刊名。
 
 ## 重新生成
 
@@ -60,8 +67,8 @@ extra:
 - 教育、校邮、研究方向、竞赛和工具沿用原网站[中文关于页的历史版本](https://github.com/LiorenYuhang/LiorenYuhang.github.io/blob/c499d396c1b33f7367636e1958cae0a8c594b153/source/about/index.md)。两项科研项目按本人补充的科研开展情况表更新。项目英文名为说明性翻译。
 - 四篇论文分别可按 [OVJ 期刊页](https://www.openveterinaryjournal.com/?mno=317905)、[《综合智慧能源》当期目录](https://www.hdpower.net/CN/volumn/volumn_1336.shtml)、[Energy Reports 元数据](https://api.crossref.org/works/10.1016/j.egyr.2023.04.171)、[ACPEE 元数据](https://api.crossref.org/works/10.1109/ACPEE53904.2022.9783675) 核对。Energy Reports 增刊标识沿用原关于页。
 - 专利来源在每条记录的 `source`。南非专利按 [2023 年 5 月公报，第 396 页，第 72 栏](https://iponline.cipc.co.za/Publications/PublishedJournals/E_Journal_May%202023%20Part%202.pdf#page=396) 排列发明人，2 月申请记录的次序不同。
-- 本地工程简历使用 `work`、`code`、`skills`。英文页只引用 `stewart.code` 指定的仓库，知识库的关于页条目不收录这三组数据。工程结果可沿 `work.url` 回到对应实验文章。升降试验的数值来自编码器和正运动学重建，保留这个限定条件。
+- 本地工程简历使用 `work`、`code`、`skills`。中英文关于页和知识库的关于页条目均不展示这三组数据。工程结果可沿 `work.url` 回到对应实验文章。升降试验的数值来自编码器和正运动学重建，保留这个限定条件。
 
 ## 文件位置
 
-`tools/profile.js` 负责公开数据和 BibTeX。`scripts/profile.js` 注册 Hexo 模板和引用库路由。页面见 `layouts/profile.njk`、`source/css/profile.css` 和 `source/js/profile.js`。两个入口保留在 `source/about/` 下，站内检索只收一份中文正文。简历版式见 `profile/cv.njk`、`profile/cv.css`，本机导出命令实现在 `tools/profile-pdf.js`。
+`tools/profile.js` 负责公开数据和引用格式。`scripts/profile.js` 注册 Hexo 模板、单篇和整库 BibTeX 路由。页面见 `layouts/profile.njk`、`source/css/profile.css` 和 `source/js/profile.js`。复制和展开交互复用 `source/js/site-shell.js`。两个入口保留在 `source/about/` 下，站内检索只收一份中文正文。简历版式见 `profile/cv.njk`、`profile/cv.css`，本机导出命令实现在 `tools/profile-pdf.js`。

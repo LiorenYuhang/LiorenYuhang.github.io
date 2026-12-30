@@ -22,6 +22,72 @@ function bibliography(paper) {
   return '@' + paper.type + '{' + paper.key + ',\n' + lines.join(',\n') + '\n}';
 }
 
+// Keep personal names in the original script. Latin names in public.yml are
+// given names followed by the family name, with optional hyphenated initials.
+function referenceName(name, style) {
+  const words = name.trim().split(/\s+/);
+  if (words.length === 1 || /\p{Script=Han}/u.test(name)) return name;
+  const surname = words.pop();
+  const initials = words.map(word => word.split('-').map(part =>
+    part[0].toUpperCase() + (style === 'gb' ? '' : '.')).join('-')).join(' ');
+  if (style === 'gb') return surname.toUpperCase() + ' ' + initials;
+  return style === 'apa' ? surname + ', ' + initials : initials + ' ' + surname;
+}
+
+function referenceAuthors(authors, style) {
+  const names = authors.map(name => referenceName(name, style));
+  if (style === 'gb') {
+    const more = /\p{Script=Han}/u.test(authors[0]) ? '等' : 'et al';
+    return names.length > 3 ? names.slice(0, 3).join(', ') + ', ' + more : names.join(', ');
+  }
+  if (style === 'ieee' && names.length > 6) return names[0] + ' et al.';
+  if (style === 'apa' && names.length > 20) return names.slice(0, 19).join(', ') + ', … ' + names.at(-1);
+  if (names.length < 2) return names[0];
+  const conjunction = style === 'apa' ? ', & ' : names.length === 2 ? ' and ' : ', and ';
+  return names.slice(0, -1).join(', ') + conjunction + names.at(-1);
+}
+
+// Keep emphasis separate so the template can escape every field and the
+// clipboard receives just the reference, without markup or a fixed number.
+function references(paper, bib) {
+  const { authors, title, venue, year, volume, issue, publisher, doi } = paper;
+  const conference = paper.type === 'inproceedings';
+  const pages = paper.pages?.replace(/[-—]/g, '–');
+  const sentence = paper.sentenceTitle || title;
+  const ieeeIssue = /^supplement /i.test(issue) ? issue.replace(/^supplement /i, 'suppl. ') : 'no. ' + issue;
+  const ieeeSource = [
+    !conference && volume && 'vol. ' + volume, !conference && issue && ieeeIssue,
+    conference && year, pages && (pages.includes('–') ? 'pp. ' : 'p. ') + pages,
+    !conference && year, doi && 'doi: ' + doi
+  ].filter(Boolean).join(', ');
+  const serial = (volume || '') + (issue ? '(' + issue + ')' : '');
+  const gbSource = conference
+    ? '[C]//' + venue + (publisher ? '. ' + publisher : '') + ', ' + year
+    : '[J]. ' + venue + ', ' + year + (serial ? ', ' + serial : '');
+  const apaSource = conference
+    ? (pages ? ' (pp. ' + pages + ')' : '') + (publisher ? '. ' + publisher : '')
+    : (issue ? '(' + issue + ')' : '') + (pages ? ', ' + pages : '');
+  return [
+    {
+      id: 'ieee', label: 'IEEE',
+      lead: referenceAuthors(authors, 'ieee') + ', “' + sentence + ',” ' + (conference ? 'in ' : ''),
+      emphasis: paper.ieeeVenue || venue, tail: ', ' + ieeeSource + '.'
+    },
+    {
+      id: 'gb', label: 'GB/T 7714',
+      lead: referenceAuthors(authors, 'gb') + '. ' + title + gbSource +
+        (pages ? ': ' + pages.replace(/–/g, '-') : '') + '.' + (doi ? ' DOI: ' + doi + '.' : '')
+    },
+    {
+      id: 'apa', label: 'APA',
+      lead: referenceAuthors(authors, 'apa') + ' (' + year + '). ' + sentence + '. ' + (conference ? 'In ' : ''),
+      emphasis: venue + (!conference && volume ? ', ' + volume : ''),
+      tail: apaSource + '.' + (doi ? ' https://doi.org/' + doi : '')
+    },
+    { id: 'bibtex', label: 'BibTeX', lead: bib }
+  ];
+}
+
 function profile(lang = 'zh') {
   const data = yaml.load(fs.readFileSync(file, 'utf8'));
   const local = v => typeof v === 'object' ? v[lang] : v;
@@ -36,10 +102,11 @@ function profile(lang = 'zh') {
     }
     ids.add(item.key);
     const volume = (item.volume || '') + (item.issue ? '(' + item.issue + ')' : '');
+    const bib = bibliography(item);
     return {
       title: item.title, authors: authors(item), venue: item.venue, year: item.year,
       doi: item.doi, citation: [volume, item.pages].filter(Boolean).join(', '),
-      bib: bibliography(item), key: item.key, type: item.type
+      bib, references: references(item, bib), key: item.key, type: item.type
     };
   });
   return {

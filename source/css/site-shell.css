@@ -480,15 +480,6 @@ html .main .site-overview-wrap .site-description {
   background: var(--highlight-background);
   color: var(--highlight-foreground);
 }
-.main .pf-citation .copy-control { align-items: baseline; gap: 12px; }
-.main .pf-citation [data-copy-status]:not(:empty) {
-  position: static;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  color: var(--accent);
-}
 [data-copy-status] [data-address] { display: block; user-select: all; }
 @media (prefers-reduced-motion: no-preference) {
   [data-copy-status]:not(:empty) { animation: copy-note .16s ease-out; }
