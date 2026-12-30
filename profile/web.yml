@@ -3,16 +3,16 @@
 research:
   mechanism:
     text:
-      zh: 我搭建了 ROS 2 六轴控制系统，接入双 IMU，在样机上逐轴测量了运动范围。
-      en: I built a six-axis ROS 2 control system with two IMUs and measured the prototype’s range of motion one axis at a time.
+      zh: 为减小基座运动引起的姿态偏差，我搭建了基于 ROS 2 和双 IMU 的六轴控制系统，在 6-PUS 样机上比较 PID 与 LADRC 的抗扰效果。
+      en: I study how to maintain platform orientation as the base moves. On a 6-PUS prototype, I built a six-axis ROS 2 control system with two IMUs and compared PID and LADRC.
   ros:
     text:
-      zh: 我用相同的应用和 QoS 设置做了 150 次测试，比较三种 ROS 2 中间件的往返时延。
-      en: I compared round-trip latency across three ROS 2 middleware implementations in 150 runs with the same application and QoS settings.
+      zh: 我关注消息大小和发送节奏对通信时延的影响。通过 150 次测试，我比较了三种 ROS 2 中间件往返时延的中位数和第 99 百分位数。
+      en: I study how message size and timing affect latency. Across 150 tests, I compared median and 99th-percentile round-trip times for three ROS 2 middleware implementations.
   control:
     text:
-      zh: 我参与了眼科超声设备的产品开发与临床实验，也参与了医疗机器人样机的制造与测试。
-      en: I contributed to the development and clinical testing of an ophthalmic ultrasound device. I also help build and test a medical robot prototype.
+      zh: 我参与医疗机器人样机的制造与测试，关注机器人如何辅助青光眼聚焦超声治疗中的定位。此前，我参与了眼科超声设备的开发与临床实验。
+      en: I help build and test a medical robot prototype, with a focus on positioning for glaucoma treatment. I previously helped develop and clinically evaluate an ophthalmic ultrasound device.
 
 # 中英文网页共用的展示顺序。前两项参考 2025 年 JIF，其后为中文期刊和会议论文。
 # 新论文沿用 public.yml 的 key，未列出的条目保留在末尾。

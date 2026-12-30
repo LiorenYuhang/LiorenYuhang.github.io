@@ -11,6 +11,7 @@
 {% block content %}
 {% if page.current == 1 %}
   {% set home = site.data.home %}
+  {% set author = research_profile('zh') %}
   <link rel="stylesheet" href="{{ url_for('/css/home.css') }}">
 
   <header class="home-sky" style="--dawn: url('{{ url_for(home.artwork) }}')">
@@ -41,6 +42,10 @@
   </dialog>
 
   <div class="home-body">
+    <p class="home-affiliation">
+      <strong>{{ author.school | escape }} · {{ author.role | escape }}</strong>
+      <span>{{ home.field | escape }}</span>
+    </p>
     <section id="start-here" aria-labelledby="home-start-title">
       <h2 id="home-start-title">专题 <small>Topics</small></h2>
       <div class="home-chapters">

@@ -31,7 +31,8 @@ Hexo 本地服务只预览站点页面。要调试 `/api/*`，先按 [.dev.vars.
 | 内容 | 源文件 |
 | --- | --- |
 | 文章与配图 | [文章](source/_posts/) · [图片](source/images/) · [写作规范](BLOG_WRITING_GUIDE.md) |
-| 首页与专题 | [首页数据](source/_data/home.yml) · [专题顺序、演示与仓库链接](source/_data/topics.yml) · [专题模板](layouts/topic.njk) |
+| 首页 | [首页模板](layouts/home.njk) · [头图、望星人和窄屏研究方向](source/_data/home.yml) · [首页样式](source/css/home.css) |
+| 专题 | [专题顺序、演示与仓库链接](source/_data/topics.yml) · [专题模板](layouts/topic.njk) |
 | 中英文简介、论文与 BibTeX | [学术档案维护说明](profile/README.md) |
 | 站内检索与问答 | [页面搜索](source/js/site-search.js) · [问答面板](source/js/ai-assistant.js) · [服务端逻辑](functions/lib/) |
 | 留言与评论 | [留言页](layouts/guestbook.njk) · [评论接口](functions/api/comments.js) |

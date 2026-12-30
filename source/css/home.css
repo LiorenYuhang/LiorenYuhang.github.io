@@ -85,6 +85,7 @@
 
 /* Topics and the latest posts. */
 .home-body { padding: 0 var(--pad) 30px; }
+.home-affiliation { display: none; }
 #start-here { margin-top: 28px; scroll-margin-top: 24px; }
 .home-body h2 {
   display: flex;
@@ -207,6 +208,20 @@
   .home-chapters { gap: 11px; }
   .home-chapters .home-chapter { --inset: 14px; }
 }
+/* The desktop sidebar already carries the affiliation. */
+@media (max-width: 991px) {
+  .home-affiliation {
+    display: block;
+    margin: 0;
+    padding-block: 15px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.6;
+  }
+  .home-affiliation strong { font-weight: 600; }
+  .home-affiliation span { margin-left: 1em; color: var(--muted); }
+  #start-here { margin-top: 22px; }
+}
 @media (max-width: 850px) {
   .home-story { padding: 24px; }
   .home-story h2 { font-size: 27px; }
@@ -230,7 +245,8 @@
   .home-chapter strong { max-width: none; font-size: 16px; }
   .home-sketch { width: 62px; margin-top: -31px; right: 42px; }
   .home-chapter .home-icon { position: static; grid-column: 4; width: 17px; }
-  #start-here, .home-heading { margin-top: 24px; }
+  #start-here { margin-top: 16px; }
+  .home-heading { margin-top: 24px; }
   .home-heading { margin-bottom: 2px; }
   .home-body h2 { font-size: 20px; gap: 11px; }
   .home-body h2 small { font-size: 12px; }
@@ -240,7 +256,8 @@
   .home-row .home-icon { grid-row: 2; }
 }
 @media (max-width: 680px) {
-  .home-sky { align-items: start; min-height: 296px; }
+  .home-affiliation span { display: block; margin: 3px 0 0; font-size: clamp(12px, 3.42vw, 14px); }
+  .home-sky { align-items: start; min-height: clamp(224px, 35svh, 296px); }
   .home-question { max-width: 100%; padding: 30px var(--pad) 0; }
   .home-question h2 { font-size: clamp(24px, 6.8vw, 30px); }
   .home-question cite { font-size: 13px; margin-top: 10px; }

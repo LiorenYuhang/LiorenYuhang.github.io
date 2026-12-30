@@ -2,13 +2,15 @@
 
 正式履历、论文和专利资料在 [public.yml](public.yml) 维护。中文页 `/about/`、英文页 `/about/en/`、BibTeX、知识库里的中文关于页和四份简历共用这份资料。
 
+桌面首页的头图下方直接显示专题。屏幕宽度不超过 991 px 时，侧栏收起，首页改在头图下方显示学校、身份和研究方向。学校和身份取自 `public.yml` 的 `school.zh` 和 `role.zh`，研究方向短句取自 [首页配置](../source/_data/home.yml) 的 `field`。中英文档案沿用导航中的「关于」和「EN」入口。
+
 ## 仅调整中英文网页
 
 [web.yml](web.yml) 只影响两个语言版本的网页。修改后运行 `npm run build` 即可，简历、BibTeX 和知识库仍使用原始资料。
 
 - `paper_order` 按展示顺序填写 `papers` 中的 `key`。未列出的论文按原顺序排在末尾。年份放在出处行，若会议名称以发表年份开头，页面会省去重复的年份。调整展示顺序时保留原文署名顺序。
 - `glosses` 按论文的 `key` 或专利号填写英文短释。英文页保留中文原题，用 “English summary” 标明短释，避免误作正式译名。
-- `research` 按 `public.yml` 中的 `research.icon` 对应研究方向。用 `text.zh` 和 `text.en` 写中英文贡献说明。两种语言的研究方向均只展示图标、标题和说明。
+- `research` 按 `public.yml` 中的 `research.icon` 对应研究方向。用 `text.zh` 和 `text.en` 简述研究问题和个人完成的工作。中英文的实验条件、数据和项目分工应一致。两种语言的研究方向均只展示图标、标题和说明。
 
 ## 引用与导出
 

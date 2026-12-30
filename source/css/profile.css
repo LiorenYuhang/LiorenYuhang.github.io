@@ -174,15 +174,17 @@
 .pf-heading small { color: var(--muted); font: 400 1em Georgia, serif; padding-top: .18em; }
 .folio .pf h3 { font-size: 1.08em; font-weight: 600; text-wrap: pretty; }
 .pf-focus { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.pf-focus article { display: flex; flex-direction: column; padding-inline: 2.5cqw; }
+.pf-focus article { display: grid; grid-template-columns: auto 1fr; column-gap: .68em; align-content: start; padding-inline: 2.5cqw; }
 .pf-focus article:first-child { padding-left: 0; }
 .pf-focus article:last-child { padding-right: 0; }
 .pf-focus article + article { border-left: 1px solid var(--line); }
-.pf-focus svg { color: var(--blue); width: 2em; height: 2em; margin-bottom: .86em; stroke-width: 1.45; }
-.pf-focus p { color: var(--soft-ink); font-size: .95em; line-height: 1.83; text-wrap: pretty; margin-block: .58em 0; }
+.pf-focus svg { color: var(--blue); width: 1.54em; height: 1.54em; align-self: center; stroke-width: 1.45; }
+.pf-focus h3 { align-self: center; }
+.pf-focus p { grid-column: 1 / -1; color: var(--soft-ink); font-size: .95em; line-height: 1.83; text-wrap: pretty; margin-block: .85em 0; }
+.pf:lang(en) .pf-focus p { line-height: 1.68; }
 @supports (grid-template-rows: subgrid) {
-  @container (width > 720px) {
-    .pf-focus article { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  @container (width > 820px) {
+    .pf-focus article { grid-template-rows: subgrid; grid-row: span 2; }
   }
 }
 .pf-program { display: grid; grid-template-columns: calc(var(--entry-start) - 3cqw) 1fr; column-gap: 3cqw; align-items: baseline; }
@@ -286,6 +288,12 @@
 .pf-about { padding-block: 2.2em; display: flex; flex-wrap: wrap; align-items: center; gap: .35em 1.1em; color: var(--muted); font-size: .9em; }
 .folio .pf-about a { color: var(--blue); }
 @container (max-width: 820px) {
+  .pf-focus { grid-template-columns: minmax(0,1fr); }
+  .pf-focus article { grid-template-columns: 1.8em 1fr; column-gap: 1em; padding: 0 0 1.3em; }
+  .pf-focus article + article { border-left: 0; padding-top: 1.3em; border-top: 1px solid var(--line); }
+  .pf-focus article:last-child { padding-bottom: 0; }
+  .pf-focus svg { width: 1.8em; height: 1.8em; align-self: start; }
+  .pf-focus p { grid-column: 2; margin-block: .35em 0; }
   .pf-identity { grid-template-columns: 1.55fr 1fr; gap: 1%; }
   .pf-heading small { display: none; }
   .pf-school { flex-wrap: wrap; gap: .12em .7em; }
@@ -304,13 +312,6 @@
   .pf-citation .pf-copy { min-height: 40px; }
   .pf-program { display: block; }
   .pf-program > div { margin-bottom: .45em; gap: .2em; }
-  .pf-focus { grid-template-columns: minmax(0,1fr); }
-  .pf-focus article { padding: 0 0 1.3em 3.1em; position: relative; }
-  .pf-focus article:first-child { padding-left: 3.1em; }
-  .pf-focus article + article { border-left: 0; padding-top: 1.3em; border-top: 1px solid var(--line); }
-  .pf-focus article:last-child { padding-bottom: 0; }
-  .pf-focus svg { position: absolute; left: 0; width: 1.8em; height: 1.8em; }
-  .pf-focus p { margin-block: .35em 0; }
   .pf-award { grid-template-columns: 4em 1fr; }
   .pf-award div { grid-column: 2; }
 }
