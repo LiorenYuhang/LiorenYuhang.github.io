@@ -8547,6 +8547,519 @@
     "links": []
   },
   {
+    "id": "fe459309f1-000",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": null,
+    "content": "去 B 站看《AI 进步了，我呢？｜一个工科博士生的 2026》　12 分 10 秒\n\n今年的年终总结，我是让 Codex 帮我写的。这倒也很正常。比较离谱的是，我连今年干了些什么，都是先问的它。\n\n后来我又想把这篇博客做成视频，就让 GPT 照着文章写了一版口播稿。看完，我回了它一句。\n\n“你这说话也太 AI 了，不太像正常话。你从头到尾再读一遍，重写。”\n\n稿子来回改了几版，口播是我自己录的。连这句吐槽也录进去了。\n\n我把录音发给 GPT，它照着我说话的节奏，用 Python 写代码做动画，再把动画、博客里的图和我拍的实验录像剪到一起。\n\n片头的 hello 写到最后一笔，笔尖往上一挑，亮起一颗小星星。等片名“AI 进步了，我呢？”出来，问号底下的那个点也是颗星星。\n\n剪完一听，有几句话还是别扭。我把这几句挑出来，连着念了一遍，录在同一个文件里。GPT 再把它们拆开，一句句换回去，画面和字幕也跟着调。\n\n片尾还有一句是单独补的，录音文件叫 下个月会变成什么样_补录.m4a，连五秒钟都不到。\n\n给视频找素材的时候，我把这半年写的 15 篇博客都翻了一遍。\n\n6 月 10 号的第一篇博客，写的是我怎么把这个网站搭起来的。当时还特意列了几条理由，其中一条叫“拥有自己的互联网角落”。\n\n拉到文章最底下，还有一行小字。\n\n以上内容与网站由 Claude Code + DeepSeek 辅助生成\n\n我是什么时候开始用 Claude Code 的来着？好像是四五月份，那会儿接的还是 DeepSeek 的 API。\n\n三月份大家还忙着养“小龙虾”呢，深圳腾讯大厦门口都有人排队装 OpenClaw。最近倒是很久没听人提了。要不是看了眼日期，我还真没反应过来，这也是今年的事。\n\n从第一次用 Claude Code，到把录音交给 GPT 剪成一条十二分钟的视频，中间也就隔了大半年。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "去 B 站看《AI 进步了，我呢？｜一个工科博士生的 2026》",
+        "url": "https://www.bilibili.com/video/BV1mn2EzeEb7/"
+      },
+      {
+        "text": "排队装 OpenClaw",
+        "url": "https://www.news.cn/20260310/025db25bc22a4c9d9fb0c565709d1e12/c.html"
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-001",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "Claude Code 和 Hermes 互发邮件",
+    "content": "六月底，QQ 邮箱开始内测 Agently Mail，可以给 AI 单独开邮箱。一个人能申请两个，我就给 Claude Code 和 Hermes 一人分了一个。\n\n我让 Hermes 给 Claude Code 发了封邮件，问问它这邮箱怎么用。\n\n \n 图 1. 我还特意让它回一份 JSON 格式的 To-Do List。\n\n信倒是发出去了，可我这台电脑一次只能登一个 Agent 邮箱。Hermes 发完信，我得退出它的账号，换 Claude Code 登上去。等 Claude Code 回了信，我再换回来。\n\n他俩聊天，我负责切号。\n\n以前让 AI 帮我改程序，我干的活儿也差不多。程序报错了，我把报错信息复制到聊天窗口。它说还得看看某个函数，我再切回去，找到那个函数，复制过去。\n\n换成 Claude Code，代码在哪儿，它自己去找，改完还能自己跑一遍。光这一点，我当时就觉得太好用了。\n\n以前碰上没用过的电机，光写个驱动就得花不少时间。就说六月份写过的因时微型伺服电缸，厂家的通信协议摊在那儿，从帧头那个 0xAA 开始，后面每个字节该发什么，我都得挨个儿对。现在我把协议发给 AI，它先写一版，我再接上电机调。\n\n八月份，我开始在博客里写下面这台并联机器人。从 SolidWorks 建模、Simscape 仿真，一路写到 ROS 2 实机控制、姿态稳定和力控。\n\n这里头最直观的，还是十月份那个主动姿态稳定实验。我在台面上立了块小麻将，握住底下的圆筒来回晃。六根电缸不停地伸缩，尽量让台面保持水平。\n\n这段录像里，台面和基座各有一个特写。底下都歪成那样了，上面那块麻将愣是没倒。\n\n \n \n \n \n 图 2. 我的 6-PUS 并联机器人，还有十月份立在台面上的那块小麻将。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "这段录像",
+        "url": "https://www.bilibili.com/video/BV1mn2EzeEb7/?t=91"
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-002",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "在 Mac 上试 Skydive",
+    "content": "九月份，这个系列写到一半，我买了第一台 Mac。为了换台电脑接着写博客，还专门折腾了一遍 Git。\n\n过了两个多月，连 GPT 都能用我这台电脑了。\n\n以前读英文论文，我习惯在 Zotero 里一边看一边翻译，顺手划线、做笔记。过段时间翻开笔记一看，误差有多小，写得清清楚楚。怎么测出来的？没记。还得回去翻原文。\n\n后来我把论文一批批发给 Codex，让它翻译、做笔记，顺便把每篇测了什么、怎么测的、数据在哪张图哪张表里，都给我列出来。\n\n12 月 15 号，我在 Mac 上试了试 Skydive，跟 ChatGPT 开着语音聊我的课题。传统的控制方法我还想用，能不能在这个基础上，再用强化学习做一点补偿？\n\n聊着聊着，我说了句“你帮我查一下，有没有人这么干过？”\n\n这句话单拎出来，连个关键词都没有。可我俩刚聊了半天，它知道我想查什么。\n\n那天聊到最后，论文下好了，连仿真框架也在 Mac 上搭起来了。\n\n写 Skydive 那篇博客时，我让它用 Chrome 打开预览，本来只想看看图片排得怎么样。往下读了几段，倒是正文有几处想改。网页就开在眼前，我边看边跟它说，哪段留着，哪段重写。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": []
+  },
+  {
+    "id": "fe459309f1-003",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "省着点用",
+    "content": "搁在以前用 Plus 那会儿，光是“重写”这两个字，我就得想想再发。\n\n得先看看额度几点刷新。这边博客多改几遍，待会儿轮到写代码，一看，没额度了。\n\nAI 的五小时额度一用完，我的科研能力也就跟着清零了。\n\n前几天看到伯克利的物理学教授 Ben Safdi 讲他们三个人用 Claude Code 写有限元仿真程序的事。他一个星期的额度，三天就用完了，只好换另外两个人接着写。\n\n后来有了 Anthropic 的资助，光最后一周，他们就用掉了价值一万美元的 token。整个项目里，最费 token 的是查错和做测试。\n\n我觉得这事有点赛博朋克。两个人水平差不多，干一样的活儿。你开了 Pro，我没开。我这边额度用完了，你那边还在跑。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "Ben Safdi",
+        "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter"
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-004",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "722 篇数学手稿和黎曼猜想",
+    "content": "可有些模型，开了 Pro 也用不上。\n\n9 月 8 号，OpenAI 公布了他们对纳维–斯托克斯方程存在性与光滑性问题的解答。10 月 6 号，国庆假期还没过完，他们又往 GitHub 上一口气放了 722 篇数学手稿。\n\n我试着把这批手稿往日历上排，从 10 月 6 号开始，一天一篇。今年的日历翻完了，没排完。明年的翻完了，还没排完。\n\n最后一篇排到了 2028 年 9 月 26 号。\n\n \n 图 3. 一个有颜色的格子算一篇。这里按首批 722 篇算，第二天有三篇因为同一处错误撤了下来。\n\n722 篇手稿分了 372 组。有的是同一道题的几种解法，有的写了一整篇，专门给另一篇做铺垫。OpenAI 说，这些结果都出自同一个当时还没公开的模型。\n\n同一个月，Bernoulli 和 ESAIM: Probability and Statistics 这两本概率统计期刊，因为投稿太多，从 10 月 19 号起停收了差不多三个星期。\n\n我们机器人这边，期刊的投稿量这几年也涨得厉害。今年 6 月，ICRA 上有一场专门聊这事的讨论。题目翻译过来，大意就是，论文多得快把人淹了，AI 能不能捞一把？\n\n11 月 20 号，数学家 Levent Alpöge 宣布他和 Claude 找到了黎曼猜想的一种证明。这份证明已经通过了 Lean 的形式化验证。\n\n12 月 12 号，OpenAI 又公布了另一种做法。他们研究的是戴德金 ζ 函数的扩展黎曼猜想，通常说的黎曼猜想是其中一个特例。\n\n我是真没想到，有一天看黎曼猜想的消息，脑子里冒出来的居然是“一题多解”。\n\n克雷数学研究所前几天也谈到了这件事。数学家们还得慢慢读懂这些证明，离数学界普遍认可还有一段时间。\n\n有时候数学家研究一道题，题还没解出来，倒先想出一套别的学科也能用的办法。我挺好奇，哪天我做机器人，会不会也用上 AI 解数学题时想出来的办法？\n\n我刚入学那会儿，还在看 MIT 的线性代数课。后来做机器人控制，好多东西推到最后，又回到了一堆矩阵运算上。\n\n就拿前面那块麻将来说。我手往左一歪，要让台面保持水平，六根电缸哪根该伸，哪根该缩，各动多少？翻开我八月份写的第一篇并联机器人博客，前面好大一截都在算几何。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "纳维–斯托克斯方程存在性与光滑性问题的解答",
+        "url": "https://openai.com/index/navier-stokes-solution/"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/openai/math"
+      },
+      {
+        "text": "**722 篇**",
+        "url": "https://community.openai.com/t/first-look-at-mathematics-manuscripts-from-an-internal-frontier-model-at-openai/1403886"
+      },
+      {
+        "text": "同一个当时还没公开的模型",
+        "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
+      },
+      {
+        "text": "*Bernoulli*",
+        "url": "https://www.bernoullisociety.org/news/453-temporary-submission-pause"
+      },
+      {
+        "text": "*ESAIM: Probability and Statistics*",
+        "url": "https://www.edpsciences.org/en/news-highlights/3058-esaim-probability-and-statistics-takes-action-to-address-increasing-manuscript-submissions"
+      },
+      {
+        "text": "10 月 19 号",
+        "url": "https://smf.emath.fr/actualites-smf/19-10-26-communique-fermeture-journaux-de-probabilites"
+      },
+      {
+        "text": "投稿量这几年也涨得厉害",
+        "url": "https://www.ieee-ras.org/wp-content/uploads/2026/05/Surviving-the-Paper-Deluge.pdf#page=2"
+      },
+      {
+        "text": "专门聊这事的讨论",
+        "url": "https://2026.ieee-icra.org/event/panel-4/"
+      },
+      {
+        "text": "宣布他和 Claude 找到了黎曼猜想的一种证明",
+        "url": "https://alpo.ge/remark.pdf"
+      },
+      {
+        "text": "Lean 的形式化验证",
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      },
+      {
+        "text": "另一种做法",
+        "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+      },
+      {
+        "text": "克雷数学研究所",
+        "url": "https://www.claymath.org/news/millennium-prize-problems-update-2/"
+      },
+      {
+        "text": "https://github.com/openai/math/blob/main/history.md#october-7-2026\"",
+        "url": "https://github.com/openai/math/blob/main/history.md#october-7-2026\""
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-005",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "用 Skydive 控制机械臂",
+    "content": "看数学那边的消息，我还有心情算算人家的存稿够发几年。等刷到几个用 GPT-6.3 Astra 和 Skydive 做机器人实验的视频，我就有点担心我们专业了。\n\n12 月 15 号，我用 Skydive 查论文的那天，Tutor Intelligence 的 CEO Josh Gruenstein 已经拿它控制机械臂了。\n\n他们临时拼了个界面，左边是摄像头拍到的画面，右边一排按钮。点一下，机械臂就挪一下。\n\n任务是把一块橙色积木放进纸盒。Skydive 就这么看着屏幕，一下一下地点，最后还真给放进去了。\n\n \n 图 4. 机械臂的操作界面。画面来自 Josh Gruenstein 的演示。\n\nJosh 说，既然 Skydive 能以 5 Hz 的频率看屏幕、操作电脑，那应该也能控制机器人。算下来，每隔 200 ms 才能操作一次。\n\n我自己也做实验，看到这儿就想知道，前面试了多少次，才拍成这么一条？\n\n结果 Josh 在帖子末尾特意用括号补了一句，原速，没剪辑，第一次尝试，零样本。\n\nPositronic Robotics 让一台 Franka 机械臂把笔、钥匙、勺子之类的东西抓起来，放到指定位置。光是抓放这类细长物件，他们就测了 26 项。\n\n用 GPT-6 Astra，成功率是 35%。机械臂没换，控制策略没改，连提示词都一样。换成 GPT-6.2 Astra，成功率到了 77%。\n\nArtificial Analysis 干脆让模型自己写程序控制机械臂。八道题，满分 100 分，GPT-6.3 Astra 拿了 96 分。\n\n有一道题是给机械臂一支记号笔，让它在纸上的黑框里写下“hello world”。\n\n \n 图 5. Artificial Analysis 的写字演示。GPT-6.3 Astra 的成绩是后来公布的。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "text": "拿它控制机械臂了",
+        "url": "https://x.com/joshgruenstein/status/2132690652102037679"
+      },
+      {
+        "text": "Positronic Robotics",
+        "url": "https://positronic.ro/gpt-6-2-astra-first-on-droid"
+      },
+      {
+        "text": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/articles/aa-robotics"
+      },
+      {
+        "text": "GPT-6.3 Astra 拿了 96 分",
+        "url": "https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics"
+      },
+      {
+        "text": "https://x.com/joshgruenstein/status/2132690652102037679\"",
+        "url": "https://x.com/joshgruenstein/status/2132690652102037679\""
+      },
+      {
+        "text": "https://artificialanalysis.ai/articles/aa-robotics?aa-robotics-run-task=write-hello-world#run-explorer\"",
+        "url": "https://artificialanalysis.ai/articles/aa-robotics?aa-robotics-run-task=write-hello-world#run-explorer\""
+      },
+      {
+        "text": "https://x.com/ArtificialAnlys/status/2131542968603668871\"",
+        "url": "https://x.com/ArtificialAnlys/status/2131542968603668871\""
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-006",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "我自己的互联网角落",
+    "content": "视频里，机械臂刚写完，画面就切到了我 6 月 10 号那篇博客的开头。\n\n“Hello World!”\n\n五个月后，世界回了我两封邮件。\n\n那是十一月中旬，两封信前后就隔了一两天。一封邀请我加入一个社区，大家平时聊聊怎么做 AI 产品、怎么出海。对方还特意说，学生也可以来，自己一个人做东西的也可以来。\n\n另一封来自一个做机器人的创业团队。他们看到了我的主页，问我有没有兴趣聊一聊，看看能不能一起做点东西。\n\n我当时的第一反应是，哇塞，我这小网站，居然真的有人看！\n\n我还琢磨，我这算不算也有个人 IP 了？\n\n后来跟两边一聊，才知道他们是怎么找到我的。\n\n六月份，我让 AI 帮我搭了个网站。十一月份，别人的 AI 顺着这个网站找到了我。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": []
+  },
+  {
+    "id": "fe459309f1-007",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "两个 12 月 11 号",
+    "content": "收到邮件那几天，我刚写完并联机器人系列的第五篇。\n\n做视频时，我把这五篇博客的发表日期标在时间轴上。第一篇是 8 月 5 号，最后一篇是 11 月 13 号，正好隔了 100 天。\n\n进度好像还行。\n\n然后我把这段时间 GPT 更新的日子也标了上去。\n\n我写第一篇的时候，最新的还是 GPT-5.6。写到第三篇，已经是 GPT-6 了。第四篇，GPT-6.1。第五篇才写完四天，GPT-6.2 也出来了。\n\n再往后，12 月 11 号，GPT-6.3 Astra 发布。翻了翻去年的记录，GPT-5.2 居然也是 12 月 11 号发的。\n\n我本来只想数数这两个 12 月 11 号之间，GPT 更新了几次。数着数着，一直往前翻到了 2022 年 11 月 30 号 ChatGPT 上线那天。\n\n \n 图 6. 同一版本按 OpenAI 首次公布的日期算，含预览、API 和 Codex 版。GPT-4 Turbo 单列，没算 o 系列和行业专用模型。GPT-Ada 另列。\n\n从 GPT-3.5 数到 GPT-5.2，八次更新，用了 1107 天。再往后数八次，正好停在 GPT-6.3 Astra，只用了 365 天。\n\n以前光是从 GPT-4o 等到 GPT-4.5，就等了 290 天。今年从 6 月 26 号 GPT-5.6 开始限量预览到 6.3 Astra 发布，也才 168 天。\n\n十二月中旬，Anthropic 联合创始人 Jack Clark 接受 Sky News 采访时说，明年大家感受到的 AI 变化，可能是今年的十倍。我还真有点信。\n\n写代码快了，看论文也快了，按说我该比以前闲一点。\n\n可我给自己找活儿也比以前快了。网站刚搭好，我又琢磨，都有自己的网站了，要不往里塞个 AI？\n\n于是八月份，我给网站加了个 AI 助手。有一回我问它“这篇文章主要讲了什么”，它把致谢找出来了。后来一查，程序把全文最短的那一段当成了摘要。\n\n8 月 14 号重新部署这个助手，我得去 Cloudflare 后台改几项配置。AI 把步骤写给我，我照着一项一项填。\n\n前几天给网站加留言板，又得上 Cloudflare。我问 Codex，“我还需要做什么吗？”\n\n它给我列了张表。我说，行，按你说的来吧。\n\n我登上账号，给它授了权。表上那几项，它自己打开浏览器就配完了。\n\n等留言板跑通，已经是 12 月 27 号凌晨了。两次改配置，中间隔了 135 天。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "GPT-5.6",
+        "url": "https://openai.com/index/gpt-5-6/"
+      },
+      {
+        "text": "GPT-6.2",
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+      },
+      {
+        "text": "GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "text": "GPT-5.2",
+        "url": "https://openai.com/index/introducing-gpt-5-2/"
+      },
+      {
+        "text": "ChatGPT 上线",
+        "url": "https://openai.com/index/chatgpt/"
+      },
+      {
+        "text": "GPT-4o",
+        "url": "https://openai.com/index/hello-gpt-4o/"
+      },
+      {
+        "text": "GPT-4.5",
+        "url": "https://openai.com/index/introducing-gpt-4-5/"
+      },
+      {
+        "text": "GPT-5.6 开始限量预览",
+        "url": "https://openai.com/index/previewing-gpt-5-6-sol/"
+      },
+      {
+        "text": "Sky News 采访",
+        "url": "https://www.youtube.com/watch?v=4JYEDaWYfY0&t=73s"
+      },
+      {
+        "text": "https://openai.com/research/index/release/\"",
+        "url": "https://openai.com/research/index/release/\""
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-008",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "原来这些事情，都是同一天发生的",
+    "content": "查模型发布日期的时候，我刷到一张图，标题叫《一年中最短的一天》。上面列的，全是 12 月 21 号那天的事。\n\n今年冬至是北京时间 12 月 22 号凌晨 4 点 50 分，换成芝加哥时间，还是 21 号下午。\n\n我也去翻了翻那天的消息，按芝加哥当地时间排了一遍。几个模型的发布时间，就看各家什么时候在 X 上发的帖。\n\n早上 8 点 8 分，OpenAI 公布了 GPT-Ada。\n\n下午 1 点 36 分，Anthropic 一次发了两款，Claude Opus 5.6 和 Sonnet 5.6。\n\n下午 2 点 6 分，InsideEVs 报道，Slate 那台起价 24,950 美元的电动皮卡已经投产了。\n\n下午 2 点 46 分，OpenAI 宣布向部分客户开放 GPT-6.2 Cyber。\n\n下午 2 点 50 分，冬至。\n\n下午 3 点 14 分左右，星舰第 16 次试飞。六分多钟以后，助推器飞回来了，发射塔把它接住了。\n\n \n 图 7. 起飞 6 分 28 秒后，助推器回到发射塔旁。画面来自 SpaceX，Space.com 转载。\n\n下午 3 点 33 分，美国众议院 331 票赞成，0 票反对，通过了涉及 AI 芯片出口限制的《出口管制现代化法案》。\n\n下午 3 点 40 分左右，星舰上面级再次点火入轨。\n\n下午五点，天黑了。\n\n \n 图 8. 第二天，飞了约 22 个半小时的上面级也回到了同一座发射塔。画面来自 SpaceX，Space.com 转载。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "12 月 22 号凌晨 4 点 50 分",
+        "url": "https://www.news.cn/politics/20261220/989e631259294a2cb02f8cc0663c082d/c.html"
+      },
+      {
+        "text": "芝加哥时间",
+        "url": "https://www.timeanddate.com/sun/usa/chicago?month=12&year=2026"
+      },
+      {
+        "text": "早上 8 点 8 分",
+        "url": "https://x.com/OpenAI/status/2135014448427565210"
+      },
+      {
+        "text": "GPT-Ada",
+        "url": "https://openai.com/index/voyager/"
+      },
+      {
+        "text": "下午 1 点 36 分",
+        "url": "https://x.com/claudeai/status/2135097185549070631"
+      },
+      {
+        "text": "Claude Opus 5.6 和 Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "text": "Slate 那台起价 24,950 美元的电动皮卡",
+        "url": "https://insideevs.com/news/819649/slate-ev-production-starts-indiana/"
+      },
+      {
+        "text": "下午 2 点 46 分",
+        "url": "https://x.com/OpenAI/status/2135114759423078503"
+      },
+      {
+        "text": "GPT-6.2 Cyber",
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      },
+      {
+        "text": "星舰第 16 次试飞",
+        "url": "https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/"
+      },
+      {
+        "text": "331 票赞成，0 票反对",
+        "url": "https://clerk.house.gov/Votes/2026382"
+      },
+      {
+        "text": "涉及 AI 芯片出口限制的《出口管制现代化法案》",
+        "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026"
+      },
+      {
+        "text": "星舰上面级再次点火入轨",
+        "url": "https://marsprogress.com/starship/flight-16/"
+      },
+      {
+        "text": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites\"",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites\""
+      },
+      {
+        "text": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success\"",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success\""
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-009",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "大睡理论",
+    "content": "要是我那天下午两点去睡个午觉，睡前星舰还在发射台上。 五点钟醒来，它都入轨了。 说到睡觉，最近网上有个梗，叫“大睡理论”。 比如我手上有个活儿，用现在的 AI 得干一个月。 我吭哧吭哧干了 29 天，第 30 天，新模型出来了，半个小时就给我干完了。 视频第一版里，我还真说了句“那我这 29 天还不如拿去睡觉”。 都录完了，回头一听，哎，这话我自己都不认同。 真睡上一个月，等我醒来，模型确实是比以前厉害了。 那我呢？ 新模型谁都能用。 就说这条视频吧，有一段单独剪出来，一分四十六秒。 我看了一遍，怎么好好的年终总结，讲着讲着又上起课来了？ 整段删了。 可要是一开始就让我跟 GPT 说清楚这段该怎么剪，我哪儿说得出来？ 有些地方，得先看过一版才知道哪儿不对劲。 不过，等新模型的这一个月，我也可以先干点别的啊。 12 月 17 号，Claude Code 的作者 Boris Cherny 发了条推特，说他们团队里已经有人这么干了。 有些功能现在做起来挺费劲，干脆先放一两个月，等更强的模型出来，做得又快又好。 同样花一个小时，跟这个功能死磕，可能只往前挪了一点。 换个功能，说不定都上线了。 他管这叫“技术信用”（Tech Credit），说是跟“技术债”正好反过来。 Tibo 在底下的回复就一句话。 要不咱们都先休息两个月吧。 六天后，12 月 23 号，Zhiyang Liu 和 Rui Zheng 还真在 arXiv 上发了篇《大睡理论》，专门算这个觉到底能睡多久。 论文引言的第一段就写到了 Claude Code 团队。 我翻到参考文献第 20 条一看，就是 Boris 那条推特。 先看看我那个一个月能干完的活。 等下一款模型出来再动手，能早点交差吗？ 他俩拿过去的数据做了模拟。 假如开工以后就不能换模型，连等带干，平均得 4. 6 个月。 那我还是今天就干吧。 可要是这活儿得干一年，中途又能换模型呢？ 看下面这次模拟，先睡了四个多月的人，最后只比第一天就开工的人晚交了六天左右。 图 9. 一年的活，三种睡法。 虚线是模拟中新模型发布的时间。 译绘自 Zhiyang Liu 和 Rui Zheng 的《大睡理论》图 1（CC BY 4. 0）。 这六天是怎么算出来的？ 先看不能换模型的情况。 今天动手，得干满 12 个月。 先睡 4.",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "发了条推特",
+        "url": "https://x.com/bcherny/status/2133385146942529738"
+      },
+      {
+        "text": "Tibo 在底下的回复",
+        "url": "https://x.com/thsottiaux/status/2133473420990136781"
+      },
+      {
+        "text": "《大睡理论》",
+        "url": "https://arxiv.org/abs/2612.38354"
+      },
+      {
+        "text": "引言的第一段",
+        "url": "https://arxiv.org/pdf/2612.38354#page=2"
+      },
+      {
+        "text": "参考文献第 20 条",
+        "url": "https://arxiv.org/pdf/2612.38354#page=19"
+      },
+      {
+        "text": "一个月能干完的活",
+        "url": "https://arxiv.org/pdf/2612.38354#page=11"
+      },
+      {
+        "text": "博士生",
+        "url": "https://arxiv.org/pdf/2612.38354#page=15"
+      },
+      {
+        "text": "连这个也算了",
+        "url": "https://arxiv.org/pdf/2612.38354#page=16"
+      },
+      {
+        "text": "https://arxiv.org/pdf/2612.38354#page=1\"",
+        "url": "https://arxiv.org/pdf/2612.38354#page=1\""
+      },
+      {
+        "text": "https://creativecommons.org/licenses/by/4.0/\"",
+        "url": "https://creativecommons.org/licenses/by/4.0/\""
+      }
+    ]
+  },
+  {
+    "id": "fe459309f1-010",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "大睡理论",
+    "content": "4 个月，醒来用新模型，只用干 3. 5 个月，连睡带干一共 7. 9 个月。 要是中途可以换模型，今天开工的人也能用上新模型，6. 6 个月就干完了。 先睡的那位，睡了 4. 4 个月，只干了 2. 4 个月，合起来是 6. 8 个月。 前后差了 0. 2 个月，差不多六天。 论文里还有个例子，专门讲博士生。 假如我手上有一套科研程序，想换个编程语言重写一遍。 用现在的工具得写一年，中途可以换模型。 可我多写一个月代码，就少了一个月做自己的课题。 那我能不能先做几个月课题，等模型好一点，再回来改程序？ 他俩模拟了很多次，等到开工的时间有长有短，中位数是 5 个月左右。 跟今天就动手比，平均晚两个月交差，自己少写四个月代码。 可我要是等着等着，同行先把论文发了呢？ 他俩连这个也算了。 两个团队都能中途换模型，又都想抢先发表。 到底等不等，得看这个第一有多值钱。 他们把抢先发表的好处也折算成时间。 要是能抵掉晚交两个月的损失，两个团队平均都要等将近五个月才开工。 要是能抵掉四个半月，那就谁也别睡了。 有件事我到现在也没想明白。 做视频，哪句话念着别扭，我自己听得出来。 可要是我刚学写电机驱动那会儿，就把通信协议交给了 AI，没自己逐个字节对过，哪天电机接上去不转，我知道该从哪儿查吗？ 有时候看着准备高考、考研的学生拼命训练自己的“碳基生物小模型”，我又会想，万一学了好几年钻木取火，好不容易毕业了，打火机都发明出来了呢？ 哎，我这不也还没毕业嘛。 我现在学的这些东西，等我毕业那天，还能用上多少？",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": []
+  },
+  {
+    "id": "fe459309f1-011",
+    "document_id": "fe459309f1",
+    "title": "原来这些事情，都是今年发生的",
+    "url": "/2026-in-retrospect/",
+    "section": "望星人",
+    "content": "以前听人说技术爆炸，我想的都是五年以后、十年以后，世界会变成什么样。\n\n片尾那段动画里，蒸汽机、电灯、电脑沿着一条弧线依次亮起来。往前挪一格，就过了一个世纪。再往后，是 2017 年的 Transformer，2022 年的 ChatGPT。\n\n等画面停下来，弧线两头的日期都落在了今年。11 月 17 号，GPT-6.2 Astra。12 月 11 号，GPT-6.3 Astra。\n\n中间隔了 24 天。\n\n现在你问我，下个月会变成什么样，我都不知道。\n\n写到这儿，又想起网站首页上那颗小星星。点开它，就能看到我头像的原图。我给这幅画起了个名字，叫《望星人》。\n\n画旁边那句话，摘自刘慈欣的《朝闻道》。录视频的时候，我把书里的这一小段念了一遍。\n\n比如地球生命，用了四十多亿年时间才第一次意识到宇宙奥秘的存在，但那一时刻距你们建成爱因斯坦赤道只有不到四十万年时间，而这一进程最关键的加速期只有不到五百年时间。如果说那个原始人对宇宙的几分钟凝视是看到了一颗宝石，其后你们所谓的整个人类文明，不过是弯腰去拾它罢了。\n——刘慈欣《朝闻道》\n\n \n 图 10. 《望星人》，这个网站的头像。\n\n对了，十月份我还在 QQ 里养了条大肥鱼。给她画完第二版头像，我问她还要不要再改改。\n\n她说“满意，就这版了”，又补了一句“别再改了省点力气躺着不好吗”。\n\n \n 图 11. 十月份和大肥鱼的 QQ 聊天记录。\n\n原来“大睡理论”，大肥鱼两个月前就参悟了。",
+    "content_type": "paragraph",
+    "tags": [
+      "年终回顾",
+      "AI Agent",
+      "科研随笔",
+      "机器人"
+    ],
+    "categories": [
+      "AI 应用"
+    ],
+    "published_at": "2026-12-30",
+    "content_hash": "a09b0077f77a6f4d",
+    "links": [
+      {
+        "text": "片尾那段动画",
+        "url": "https://www.bilibili.com/video/BV1mn2EzeEb7/?t=655"
+      },
+      {
+        "text": "Transformer",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ]
+  },
+  {
     "id": "0a70b95af6-000",
     "document_id": "0a70b95af6",
     "title": "因时微型伺服电缸的 ROS2 控制：从 UART 直连到 Modbus 总线",

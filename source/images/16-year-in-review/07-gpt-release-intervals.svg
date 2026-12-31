@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="748" height="1038" viewBox="0 0 748 1038" role="img" aria-labelledby="figtitle figdesc">
+<title id="figtitle">同样更新八次，GPT 花了多久？</title>
+<desc id="figdesc">从 ChatGPT 上线至 GPT-5.2 共 1107 天，从 GPT-5.2 至 GPT-6.3 Astra 共 365 天，各含八段间隔。GPT-Ada 只标作后续公布的合作模型。每行按公告日期排列。</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}.title{font-size:34px;font-weight:700}.head{font-size:26px;font-weight:650}.body{font-size:22px;font-weight:600}.date{font-size:21px}.label{font-size:20px;font-weight:500}.value{font-size:23px;font-weight:650}a:hover text{text-decoration:underline}</style>
+<rect x="0" y="0" width="748" height="1038" fill="#f3f5f1" rx="12"/>
+<text x="28" y="55" class="title" text-anchor="start" fill="#162f38">同样更新八次，GPT 花了多久？</text>
+<text x="28" y="107" class="head" text-anchor="start" fill="#216776">ChatGPT 上线（GPT-3.5）→ GPT-5.2</text>
+<text x="720" y="107" class="head" text-anchor="end" fill="#216776">1,107 天</text>
+<rect x="28" y="120" width="692" height="21" fill="#e1e6e3" rx="2"/>
+<rect x="28.00" y="120" width="63.31" height="21" fill="#216776" rx="1.2"/>
+<rect x="93.01" y="120" width="146.45" height="21" fill="#216776" rx="1.2"/>
+<rect x="241.16" y="120" width="116.45" height="21" fill="#216776" rx="1.2"/>
+<rect x="359.31" y="120" width="179.58" height="21" fill="#216776" rx="1.2"/>
+<rect x="540.59" y="120" width="27.06" height="21" fill="#216776" rx="1.2"/>
+<rect x="569.35" y="120" width="70.19" height="21" fill="#216776" rx="1.2"/>
+<rect x="641.24" y="120" width="58.94" height="21" fill="#216776" rx="1.2"/>
+<rect x="701.87" y="120" width="16.43" height="21" fill="#216776" rx="1.2"/>
+<text x="28" y="186" class="head" text-anchor="start" fill="#bf542d">GPT-5.2 → GPT-6.3 Astra</text>
+<text x="720" y="186" class="head" text-anchor="end" fill="#bf542d">365 天</text>
+<rect x="28" y="199" width="692" height="21" fill="#e1e6e3" rx="2"/>
+<rect x="28.00" y="199" width="33.31" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="63.01" y="199" width="15.80" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="80.51" y="199" width="28.93" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="111.14" y="199" width="38.31" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="151.15" y="199" width="41.43" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="194.28" y="199" width="14.55" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="210.53" y="199" width="28.93" height="21" fill="#bf542d" rx="1.2"/>
+<rect x="241.16" y="199" width="13.30" height="21" fill="#bf542d" rx="1.2"/>
+<path d="M28 246L720 246" fill="none" stroke="#c5d0cd" stroke-width="1.4"/>
+<text x="28" y="279" class="label" text-anchor="start" fill="#49616a">版本</text>
+<text x="210" y="279" class="label" text-anchor="start" fill="#49616a">公告日期</text>
+<text x="372" y="279" class="label" text-anchor="start" fill="#49616a">距下一次公告（天）</text>
+<path d="M372 301L372 979" fill="none" stroke="#cfdbd8" stroke-width="1.2"/>
+<path d="M467 301L467 979" fill="none" stroke="#cfdbd8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M562 301L562 979" fill="none" stroke="#cfdbd8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M657 301L657 979" fill="none" stroke="#cfdbd8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<a href="https://openai.com/index/chatgpt/" xlink:href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer"><title>2022-11-30 · ChatGPT 上线（GPT-3.5）  →  GPT-4，相隔 104 天</title>
+<text x="28" y="329" class="body" text-anchor="start" fill="#162f38">GPT-3.5</text>
+<text x="210" y="328" class="date" text-anchor="start" fill="#49616a">2022.11.30</text>
+<rect x="372" y="314" width="98.80" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="329" class="value" text-anchor="end" fill="#216776">104</text>
+</a>
+<a href="https://openai.com/index/gpt-4-research/" xlink:href="https://openai.com/index/gpt-4-research/" target="_blank" rel="noopener noreferrer"><title>2023-03-14 · GPT-4  →  GPT-4 Turbo，相隔 237 天</title>
+<text x="28" y="369" class="body" text-anchor="start" fill="#162f38">GPT-4</text>
+<text x="210" y="368" class="date" text-anchor="start" fill="#49616a">2023.03.14</text>
+<rect x="372" y="354" width="225.15" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="369" class="value" text-anchor="end" fill="#216776">237</text>
+</a>
+<a href="https://openai.com/index/new-models-and-developer-products-announced-at-devday/" xlink:href="https://openai.com/index/new-models-and-developer-products-announced-at-devday/" target="_blank" rel="noopener noreferrer"><title>2023-11-06 · GPT-4 Turbo  →  GPT-4o，相隔 189 天</title>
+<text x="28" y="409" class="body" text-anchor="start" fill="#162f38">GPT-4 Turbo</text>
+<text x="210" y="408" class="date" text-anchor="start" fill="#49616a">2023.11.06</text>
+<rect x="372" y="394" width="179.55" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="409" class="value" text-anchor="end" fill="#216776">189</text>
+</a>
+<a href="https://openai.com/index/hello-gpt-4o/" xlink:href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener noreferrer"><title>2024-05-13 · GPT-4o  →  GPT-4.5，相隔 290 天</title>
+<text x="28" y="449" class="body" text-anchor="start" fill="#162f38">GPT-4o</text>
+<text x="210" y="448" class="date" text-anchor="start" fill="#49616a">2024.05.13</text>
+<rect x="372" y="434" width="275.50" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="449" class="value" text-anchor="end" fill="#216776">290</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-4-5/" xlink:href="https://openai.com/index/introducing-gpt-4-5/" target="_blank" rel="noopener noreferrer"><title>2025-02-27 · GPT-4.5  →  GPT-4.1，相隔 46 天</title>
+<text x="28" y="489" class="body" text-anchor="start" fill="#162f38">GPT-4.5</text>
+<text x="210" y="488" class="date" text-anchor="start" fill="#49616a">2025.02.27</text>
+<rect x="372" y="474" width="43.70" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="489" class="value" text-anchor="end" fill="#216776">46</text>
+</a>
+<a href="https://openai.com/index/gpt-4-1/" xlink:href="https://openai.com/index/gpt-4-1/" target="_blank" rel="noopener noreferrer"><title>2025-04-14 · GPT-4.1  →  GPT-5，相隔 115 天</title>
+<text x="28" y="529" class="body" text-anchor="start" fill="#162f38">GPT-4.1</text>
+<text x="210" y="528" class="date" text-anchor="start" fill="#49616a">2025.04.14</text>
+<rect x="372" y="514" width="109.25" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="529" class="value" text-anchor="end" fill="#216776">115</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-5/" xlink:href="https://openai.com/index/introducing-gpt-5/" target="_blank" rel="noopener noreferrer"><title>2025-08-07 · GPT-5  →  GPT-5.1，相隔 97 天</title>
+<text x="28" y="569" class="body" text-anchor="start" fill="#162f38">GPT-5</text>
+<text x="210" y="568" class="date" text-anchor="start" fill="#49616a">2025.08.07</text>
+<rect x="372" y="554" width="92.15" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="569" class="value" text-anchor="end" fill="#216776">97</text>
+</a>
+<a href="https://openai.com/index/gpt-5-1/" xlink:href="https://openai.com/index/gpt-5-1/" target="_blank" rel="noopener noreferrer"><title>2025-11-12 · GPT-5.1  →  GPT-5.2，相隔 29 天</title>
+<text x="28" y="609" class="body" text-anchor="start" fill="#162f38">GPT-5.1</text>
+<text x="210" y="608" class="date" text-anchor="start" fill="#49616a">2025.11.12</text>
+<rect x="372" y="594" width="27.55" height="15" fill="#216776" rx="1.5"/>
+<text x="720" y="609" class="value" text-anchor="end" fill="#216776">29</text>
+</a>
+<path d="M28 621L720 621" fill="none" stroke="#bac9c6" stroke-width="1.4"/>
+<a href="https://openai.com/index/introducing-gpt-5-2/" xlink:href="https://openai.com/index/introducing-gpt-5-2/" target="_blank" rel="noopener noreferrer"><title>2025-12-11 · GPT-5.2  →  GPT-5.3-Codex，相隔 56 天</title>
+<text x="28" y="649" class="body" text-anchor="start" fill="#162f38">GPT-5.2</text>
+<text x="210" y="648" class="date" text-anchor="start" fill="#49616a">2025.12.11</text>
+<rect x="372" y="634" width="53.20" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="649" class="value" text-anchor="end" fill="#bf542d">56</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-5-3-codex/" xlink:href="https://openai.com/index/introducing-gpt-5-3-codex/" target="_blank" rel="noopener noreferrer"><title>2026-02-05 · GPT-5.3-Codex  →  GPT-5.4，相隔 28 天</title>
+<text x="28" y="689" class="body" text-anchor="start" fill="#162f38">GPT-5.3-Codex</text>
+<text x="210" y="688" class="date" text-anchor="start" fill="#49616a">2026.02.05</text>
+<rect x="372" y="674" width="26.60" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="689" class="value" text-anchor="end" fill="#bf542d">28</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-5-4/" xlink:href="https://openai.com/index/introducing-gpt-5-4/" target="_blank" rel="noopener noreferrer"><title>2026-03-05 · GPT-5.4  →  GPT-5.5，相隔 49 天</title>
+<text x="28" y="729" class="body" text-anchor="start" fill="#162f38">GPT-5.4</text>
+<text x="210" y="728" class="date" text-anchor="start" fill="#49616a">2026.03.05</text>
+<rect x="372" y="714" width="46.55" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="729" class="value" text-anchor="end" fill="#bf542d">49</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-5-5/" xlink:href="https://openai.com/index/introducing-gpt-5-5/" target="_blank" rel="noopener noreferrer"><title>2026-04-23 · GPT-5.5  →  GPT-5.6 限量预览，相隔 64 天</title>
+<text x="28" y="769" class="body" text-anchor="start" fill="#162f38">GPT-5.5</text>
+<text x="210" y="768" class="date" text-anchor="start" fill="#49616a">2026.04.23</text>
+<rect x="372" y="754" width="60.80" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="769" class="value" text-anchor="end" fill="#bf542d">64</text>
+</a>
+<a href="https://openai.com/index/previewing-gpt-5-6-sol/" xlink:href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank" rel="noopener noreferrer"><title>2026-06-26 · GPT-5.6 限量预览  →  GPT-6 Astra，相隔 69 天</title>
+<text x="28" y="809" class="body" text-anchor="start" fill="#162f38">GPT-5.6 预览</text>
+<text x="210" y="808" class="date" text-anchor="start" fill="#49616a">2026.06.26</text>
+<rect x="372" y="794" width="65.55" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="809" class="value" text-anchor="end" fill="#bf542d">69</text>
+</a>
+<a href="https://openai.com/index/gpt-6-astra/" xlink:href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener noreferrer"><title>2026-09-03 · GPT-6 Astra  →  GPT-6.1 Sol，相隔 26 天</title>
+<text x="28" y="849" class="body" text-anchor="start" fill="#162f38">GPT-6 Astra</text>
+<text x="210" y="848" class="date" text-anchor="start" fill="#49616a">2026.09.03</text>
+<rect x="372" y="834" width="24.70" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="849" class="value" text-anchor="end" fill="#bf542d">26</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-6-1-sol/" xlink:href="https://openai.com/index/introducing-gpt-6-1-sol/" target="_blank" rel="noopener noreferrer"><title>2026-09-29 · GPT-6.1 Sol  →  GPT-6.2，相隔 49 天</title>
+<text x="28" y="889" class="body" text-anchor="start" fill="#162f38">GPT-6.1 Sol</text>
+<text x="210" y="888" class="date" text-anchor="start" fill="#49616a">2026.09.29</text>
+<rect x="372" y="874" width="46.55" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="889" class="value" text-anchor="end" fill="#bf542d">49</text>
+</a>
+<a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" xlink:href="https://openai.com/index/introducing-gpt-6-2-astra-sol/" target="_blank" rel="noopener noreferrer"><title>2026-11-17 · GPT-6.2  →  GPT-6.3 Astra，相隔 24 天</title>
+<text x="28" y="929" class="body" text-anchor="start" fill="#162f38">GPT-6.2</text>
+<text x="210" y="928" class="date" text-anchor="start" fill="#49616a">2026.11.17</text>
+<rect x="372" y="914" width="22.80" height="15" fill="#bf542d" rx="1.5"/>
+<text x="720" y="929" class="value" text-anchor="end" fill="#bf542d">24</text>
+</a>
+<path d="M28 941L720 941" fill="none" stroke="#bac9c6" stroke-width="1.4"/>
+<a href="https://openai.com/index/introducing-gpt-6-3-astra/" xlink:href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer"><title>2026-12-11 · GPT-6.3 Astra  →  GPT-Ada，相隔 10 天</title>
+<text x="28" y="969" class="body" text-anchor="start" fill="#162f38">GPT-6.3 Astra</text>
+<text x="210" y="968" class="date" text-anchor="start" fill="#49616a">2026.12.11</text>
+<rect x="372" y="954" width="9.50" height="15" fill="#748187" rx="1.5"/>
+<text x="720" y="969" class="value" text-anchor="end" fill="#49616a">10</text>
+</a>
+<a href="https://openai.com/index/voyager/" xlink:href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer"><title>2026-12-21 · GPT-Ada，Voyager 合作计划</title>
+<text x="28" y="1009" class="body" text-anchor="start" fill="#49616a">GPT-Ada</text>
+<text x="210" y="1008" class="date" text-anchor="start" fill="#49616a">2026.12.21</text>
+<text x="372" y="1008" class="label" text-anchor="start" fill="#49616a">Voyager 合作计划</text>
+</a>
+</svg>

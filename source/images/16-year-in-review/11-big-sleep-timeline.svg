@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="778" viewBox="0 0 720 778" role="img" aria-labelledby="t d">
+<title id="t">一年的活，什么时候能干完？</title>
+<desc id="d">从今天算起，单位为月。每组依次列出等待、实际工作和完工时间。开工后不能换模型，三组分别为 0、12、12；4.4、3.5、7.9；12、0.6、12.6。中途可以换模型，三组分别为 0、6.6、6.6；4.4、2.4、6.8；12、0.6、12.6。数据取自同一次模拟。</desc>
+<metadata>Adapted in Chinese from Figure 1 in The Big Sleep Theory: When to Sleep in the Era of AI? by Zhiyang Liu and Rui Zheng, https://arxiv.org/abs/2612.38354v1 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Replotted with work and elapsed times instead of costs.</metadata>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="720" height="778" rx="12" fill="#f5f6f2"/>
+<text x="24" y="49" font-size="34" font-weight="700" fill="#16323a" text-anchor="start">一年的活，什么时候能干完？</text>
+<rect x="25" y="77" width="35" height="20" rx="2" fill="#cfe3e3" stroke="#88adad"/>
+<text x="70" y="96" font-size="23" font-weight="500" fill="#455d62" text-anchor="start">睡觉</text>
+<rect x="145" y="77" width="35" height="20" rx="2" fill="#116a71"/>
+<text x="190" y="96" font-size="23" font-weight="500" fill="#455d62" text-anchor="start">干活</text>
+<path d="M278 76L278 100" stroke="#a65223" stroke-width="2.5" stroke-dasharray="4 3"/>
+<circle cx="278" cy="76" r="3.8" fill="#a65223"/>
+<text x="294" y="96" font-size="23" font-weight="500" fill="#455d62" text-anchor="start">新模型发布</text>
+<text x="695" y="96" font-size="22" font-weight="500" fill="#455d62" text-anchor="end">从今天算起，单位为月</text>
+<g id="tied">
+<path d="M24 124L696 124" stroke="#c9d6d3" stroke-width="1.5"/>
+<text x="24" y="168" font-size="28" font-weight="700" fill="#116a71" text-anchor="start">A</text>
+<text x="60" y="168" font-size="28" font-weight="700" fill="#16323a" text-anchor="start">开工后不能换模型</text>
+<text x="24" y="213" font-size="22" font-weight="550" fill="#455d62" text-anchor="start">何时开工</text>
+<text x="540" y="213" font-size="22" font-weight="550" fill="#455d62" text-anchor="middle">干了多久</text>
+<text x="650" y="213" font-size="22" font-weight="600" fill="#16323a" text-anchor="middle">何时完工</text>
+<path d="M157 229L465.7 229" stroke="#bacdc9" stroke-width="1.6"/>
+<text x="157" y="213" font-size="23" font-weight="600" fill="#455d62" text-anchor="middle">0</text>
+<path d="M157 229L157 416" stroke="#c2cecb" stroke-width="1.35"/>
+<text x="264.8" y="213" font-size="23" font-weight="600" fill="#a65223" text-anchor="middle">4.4</text>
+<path d="M264.8 230L264.8 417" stroke="#a65223" stroke-width="1.7" stroke-dasharray="4 5"/>
+<circle cx="264.8" cy="229" r="4.2" fill="#a65223"/>
+<text x="318.7" y="213" font-size="23" font-weight="600" fill="#a65223" text-anchor="middle">6.6</text>
+<path d="M318.7 230L318.7 417" stroke="#a65223" stroke-width="1.7" stroke-dasharray="4 5"/>
+<circle cx="318.7" cy="229" r="4.2" fill="#a65223"/>
+<text x="451" y="213" font-size="23" font-weight="600" fill="#455d62" text-anchor="middle">12</text>
+<path d="M451 229L451 416" stroke="#c2cecb" stroke-width="1.35"/>
+<text x="24" y="275" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">今天就干</text>
+<rect x="157" y="250" width="294" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="276" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">12</text>
+<text x="650" y="276" font-size="30" font-weight="600" fill="#16323a" text-anchor="middle">12</text>
+<text x="24" y="337" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">睡 4.4 个月</text>
+<rect x="157" y="312" width="107.8" height="34" rx="0" fill="#cfe3e3" stroke="#91b3b1" stroke-width="1"/>
+<rect x="264.8" y="312" width="85.75" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="338" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">3.5</text>
+<rect x="604" y="306" width="92" height="46" rx="7" fill="#d5eadd"/>
+<text x="650" y="338" font-size="30" font-weight="750" fill="#065e54" text-anchor="middle">7.9</text>
+<text x="24" y="399" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">睡 12 个月</text>
+<rect x="157" y="374" width="294" height="34" rx="0" fill="#cfe3e3" stroke="#91b3b1" stroke-width="1"/>
+<rect x="451" y="374" width="14.7" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="400" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">0.6</text>
+<text x="650" y="400" font-size="30" font-weight="600" fill="#16323a" text-anchor="middle">12.6</text>
+</g>
+<g id="portable">
+<path d="M24 445L696 445" stroke="#c9d6d3" stroke-width="1.5"/>
+<text x="24" y="489" font-size="28" font-weight="700" fill="#116a71" text-anchor="start">B</text>
+<text x="60" y="489" font-size="28" font-weight="700" fill="#16323a" text-anchor="start">中途可以换模型</text>
+<text x="24" y="534" font-size="22" font-weight="550" fill="#455d62" text-anchor="start">何时开工</text>
+<text x="540" y="534" font-size="22" font-weight="550" fill="#455d62" text-anchor="middle">干了多久</text>
+<text x="650" y="534" font-size="22" font-weight="600" fill="#16323a" text-anchor="middle">何时完工</text>
+<path d="M157 550L465.7 550" stroke="#bacdc9" stroke-width="1.6"/>
+<text x="157" y="534" font-size="23" font-weight="600" fill="#455d62" text-anchor="middle">0</text>
+<path d="M157 550L157 737" stroke="#c2cecb" stroke-width="1.35"/>
+<text x="264.8" y="534" font-size="23" font-weight="600" fill="#a65223" text-anchor="middle">4.4</text>
+<path d="M264.8 551L264.8 738" stroke="#a65223" stroke-width="1.7" stroke-dasharray="4 5"/>
+<circle cx="264.8" cy="550" r="4.2" fill="#a65223"/>
+<text x="318.7" y="534" font-size="23" font-weight="600" fill="#a65223" text-anchor="middle">6.6</text>
+<path d="M318.7 551L318.7 738" stroke="#a65223" stroke-width="1.7" stroke-dasharray="4 5"/>
+<circle cx="318.7" cy="550" r="4.2" fill="#a65223"/>
+<text x="451" y="534" font-size="23" font-weight="600" fill="#455d62" text-anchor="middle">12</text>
+<path d="M451 550L451 737" stroke="#c2cecb" stroke-width="1.35"/>
+<text x="24" y="596" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">今天就干</text>
+<rect x="157" y="571" width="161.7" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="597" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">6.6</text>
+<rect x="604" y="565" width="92" height="46" rx="7" fill="#d5eadd"/>
+<text x="650" y="597" font-size="30" font-weight="750" fill="#065e54" text-anchor="middle">6.6</text>
+<text x="24" y="658" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">睡 4.4 个月</text>
+<rect x="157" y="633" width="107.8" height="34" rx="0" fill="#cfe3e3" stroke="#91b3b1" stroke-width="1"/>
+<rect x="264.8" y="633" width="58.8" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="659" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">2.4</text>
+<text x="650" y="659" font-size="30" font-weight="600" fill="#16323a" text-anchor="middle">6.8</text>
+<text x="24" y="720" font-size="23.5" font-weight="500" fill="#16323a" text-anchor="start">睡 12 个月</text>
+<rect x="157" y="695" width="294" height="34" rx="0" fill="#cfe3e3" stroke="#91b3b1" stroke-width="1"/>
+<rect x="451" y="695" width="14.7" height="34" rx="0" fill="#116a71"/>
+<text x="540" y="721" font-size="28" font-weight="600" fill="#16323a" text-anchor="middle">0.6</text>
+<text x="650" y="721" font-size="30" font-weight="600" fill="#16323a" text-anchor="middle">12.6</text>
+</g>
+</svg>
