@@ -332,6 +332,8 @@ categories: [分类]
 ### 6.3 Cloudflare Pages 配置
 
 - **项目名**：`lyhhub`
+- 在 Cloudflare Pages 的[分支构建设置](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)中，保持生产分支 `main` 自动部署。预览分支选 `Custom branches`，包含 `*`，仅排除 `gh-pages`，保留其他开发分支的预览。
+- `gh-pages` 只存放 GitHub Actions 发布的 `public/` 静态文件，供 GitHub Pages 镜像使用。该分支没有 `package.json`，Cloudflare 在此执行 `npm run build` 会报 `ENOENT`。
 - **构建输出目录**：`public`
 - **构建命令**：`npm run build`
 - **Functions 目录**：`functions/`
@@ -345,6 +347,7 @@ categories: [分类]
 - Preview 环境验证通过后再合并到 main
 - 不要混淆 Preview URL 和 Production URL
 - 推送前必须：`git status` → `git diff` → `git diff --cached --check`
+- 推送后，按 `main` 的提交核对 Cloudflare 生产部署和 `Deploy Hexo to GitHub Pages` 工作流。若 `gh-pages` 产生新提交，再用该提交核对 `pages build and deployment` 是否成功，确认 Cloudflare 没有为它启动预览构建。标记为跳过属于正常结果。
 
 ### 6.5 环境变量
 
