@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/LYH.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
 
-<link rel="stylesheet" href="/css/main.css?v=14">
+<link rel="stylesheet" href="/css/main.css?v=15">
 
 
 
@@ -71,10 +71,10 @@
       ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   })();
 </script>
-<link rel="stylesheet" href="/css/site-shell.css?v=14">
-<link rel="stylesheet" href="/css/navigation.css?v=14">
+<link rel="stylesheet" href="/css/site-shell.css?v=15">
+<link rel="stylesheet" href="/css/navigation.css?v=15">
 
-<link rel="preload" href="/js/site-shell.js?v=14" as="script">
+<link rel="preload" href="/js/site-shell.js?v=15" as="script">
 
 
 <script type="speculationrules">
@@ -84,7 +84,7 @@
 
 
   <noscript>
-    <link rel="stylesheet" href="/css/noscript.css?v=14">
+    <link rel="stylesheet" href="/css/noscript.css?v=15">
   </noscript>
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
@@ -198,7 +198,7 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style><link rel="stylesheet" href="/css/year.css?v=14"></head>
+</style><link rel="stylesheet" href="/css/year.css?v=15"></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
@@ -614,7 +614,7 @@ mjx-container[display="true"] + br {
   // Only top-level sections share a live sidebar. Keep ordinary links as the
   // fallback while the enhancement loads and on articles or topic pages.
   if (path === links[current]?.pathname || path === '/about/en/') {
-    const module = import('/js/sections.js?v=14').catch(() => null);
+    const module = import('/js/sections.js?v=15').catch(() => null);
     document.addEventListener('DOMContentLoaded', async () => {
       const api = await module;
       if (!api) return;
@@ -775,9 +775,9 @@ mjx-container[display="true"] + br {
           <div>
             <span class="annual-number">2026</span>
             <h2>从一篇博客开始</h2>
-            <p>六月，我搭起了这个网站。
-实验台上的故障、QQ 里的一条鱼，
-还有读博的第一年，都记在了这里。</p>
+            <p>六月，我对着空荡荡的网站说了声
+“Hello World!”
+五个月后，世界回了我两封邮件。</p>
             <span class="annual-open">翻开这一年 
   <svg class="home-icon" aria-hidden="true"><use href="/images/home/linework.svg#i-next"/></svg>
 </span>
@@ -854,9 +854,9 @@ mjx-container[display="true"] + br {
   </dialog>
   
   
-<script src="/js/site-shell.js?v=14"></script>
+<script src="/js/site-shell.js?v=15"></script>
 <script src="/js/ai-markdown.js"></script>
-<script src="/js/ai-assistant.js?v=14"></script>
+<script src="/js/ai-assistant.js?v=15"></script>
 <script>
 if (location.pathname.startsWith('/archives/')) {
   const header = document.querySelector('.collection-header');

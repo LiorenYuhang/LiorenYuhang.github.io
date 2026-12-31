@@ -768,7 +768,7 @@ html:has(.main dialog:modal) { overflow: hidden; }
 #reader-outline .active > a:has(+ .nav-child)::after { transform: rotate(135deg); }
 @media (prefers-reduced-motion: no-preference) {
   :is(.post-body,.pf-citation) details > summary::before, #reader-outline a:has(+ .nav-child)::after,
-  .annual-journal summary svg, .tl-pins summary svg:last-child { transition: transform 220ms ease; }
+  .tl-pins summary svg:last-child { transition: transform 220ms ease; }
   @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
     .tl-pins::details-content { transition: content-visibility .22s allow-discrete; }
     .tl-pins nav { transition: translate .22s ease, opacity .18s; }
