@@ -275,7 +275,9 @@ button.book-mark-link:focus-visible { outline: 2px solid var(--blue); outline-of
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .main > :is(.column, .bottom-menu) { view-transition-name: reader-nav; }
-  ::view-transition { background: var(--canvas); }
+  /* Only the outgoing page is a snapshot. Keep incoming links and navigation live. */
+  :root.reader-entering, .reader-entering .main > :is(.column, .bottom-menu) { view-transition-name: none; }
+  ::view-transition { pointer-events: none; }
   ::view-transition-group(reader-nav),
   ::view-transition-new(reader-nav) { animation: none; mix-blend-mode: normal; }
   ::view-transition-old(reader-nav) { display: none; }
@@ -298,8 +300,7 @@ button.book-mark-link:focus-visible { outline: 2px solid var(--blue); outline-of
     mix-blend-mode: normal;
     animation: reader-out 145ms cubic-bezier(.32,0,.24,1) both;
   }
-  ::view-transition-new(root) {
-    mix-blend-mode: normal;
+  .reader-entering .main > .main-inner {
     animation: reader-in 215ms cubic-bezier(.2,.76,.23,1) both;
   }
   @keyframes reader-out {
