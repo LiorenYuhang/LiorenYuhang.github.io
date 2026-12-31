@@ -6,7 +6,7 @@ const path = require('path');
 const sharp = require('sharp');
 
 const mainSite = 'https://lyhhub.pages.dev';
-const assetVersion = '?v=15';
+const assetVersion = '?v=16';
 
 hexo.extend.filter.register('before_generate', () => {
   hexo.theme.setView('_partials/post/post-copyright.njk',
