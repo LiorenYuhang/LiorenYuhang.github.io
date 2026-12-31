@@ -48,6 +48,10 @@ function publicPosts(locals, timezone = 'Asia/Shanghai', now = Date.now()) {
       if (!entry) continue;
       article.topics.push(topic.id || key);
       article.feature ??= entry.feature || null;
+      if (entry.code) article.repository ??= topic.repositories?.find(repo => repo.id === entry.code)?.url;
+      if (entry.feature?.key && topic.showcase?.layout === 'demos') {
+        article.demo ??= '/start-here/' + (topic.id || key) + '/?case=' + encodeURIComponent(entry.feature.key) + '#guide-show';
+      }
     }
     posts.push(article);
   }

@@ -6,7 +6,7 @@ const path = require('path');
 const sharp = require('sharp');
 
 const mainSite = 'https://lyhhub.pages.dev';
-const assetVersion = '?v=14';
+const assetVersion = '?v=15';
 
 hexo.extend.filter.register('before_generate', () => {
   hexo.theme.setView('_partials/post/post-copyright.njk',
@@ -138,7 +138,7 @@ hexo.extend.filter.register('after_render:html', html => {
   // Keep a new layout from using cached CSS or controls from the previous release.
   html = html
     .replace(/<link rel="stylesheet" href="\/css\/[\w-]+\.css(?=")/g, link => link + assetVersion)
-    .replace(/(?:<link rel="preload" href="|<script src=")\/js\/(?:site-shell|ai-assistant)\.js(?=")/g,
+    .replace(/(?:<link rel="preload" href="|<script (?:defer )?src=")\/js\/(?:site-shell|ai-assistant|timeline|year)\.js(?=")/g,
       link => link + assetVersion)
     .replace(/(?:import init from |import\()['"]\/js\/[\w-]+\.js(?=['"])/g, link => link + assetVersion);
   if (!/<div class="main-inner post[ "]/.test(html)) return html;

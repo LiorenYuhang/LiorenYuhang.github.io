@@ -25,8 +25,8 @@ chapters:
     poster: ./attitude.jpg
 ```
 
-- `posts` 写当年公开文章在 `source/_posts/` 下的文件名，省略 `.md`。链接按 Hexo 实际地址生成，日期取第一篇的发表日。`links` 是对应的短链接文字，省略则用原题。`label` 用两三个字方便手机跳转。
-- 默认取 `source/_data/topics.yml` 的专题主图或演示。可用 `image` 或 `video` 指定替换素材，并提供 `alt`、原始 `width` 和 `height`。视频需配静态 `poster`，点击才加载。图片出处用 `credit`，短引文用 `quote`。
+- `posts` 写当年公开文章在 `source/_posts/` 下的文件名，省略 `.md`。链接按 Hexo 实际地址生成，日期默认取第一篇的发表日，时间段用 `period`，原文小节用 `fragment`。`links` 是对应的短链接文字，省略则用原题。`label` 用两三个字方便手机跳转。
+- 默认取 `source/_data/topics.yml` 的专题主图或演示。可用 `image` 或 `video` 指定替换素材，并提供 `alt`、原始 `width` 和 `height`。视频需配静态 `poster`，点击才加载。图片出处用 `credit`，短引文用 `quote`。来信插图用 `letters: true`，多篇文章配图用与 `posts` 一一对应的 `frames`。
 - `/images/…` 只引用站内已有公开素材。年度专用素材放在 `years/年份/`，以 `./文件名` 引用。只有当该年生成时才会输出引用的文件。未公开的年终文章和视频请留在仓库外。
 - 年终文章公开后，`essay` 填文章文件名（省略 `.md`），可跨年。年度视频公开后，`film` 填 HTTPS 观看链接。各项为 `null` 时隐藏，两项均空则不留空位。
 
@@ -34,13 +34,13 @@ chapters:
 
 默认 `status: draft`。确认内容可公开后改为 `status: published`，运行 `npm run build` 生成本地静态文件。没有公开年份时不生成 `/year/` 和页脚入口。按年份倒序生成索引。构建命令本身不发布网站。
 
-时间线由 `tools/public-posts.js` 按站点时区筛选公开文章并按路径去重。新增文章到达发表时间后，下次构建自动计入。回顾末尾的“查看全年 N 篇文章”默认折叠，数字取自当年公开文章列表。进入技术年轮无需先展开列表。
+`tools/public-posts.js` 按站点时区筛选公开文章并按路径去重。回顾末尾按可用情况显示年度视频、年终总结和当年技术年轮。全年文章仍在文章归档中。
 
 ## 技术年轮
 
 `/timeline/` 与年度回顾共用公开文章索引，按发表时间从早到晚排列。只有一个可见年份时，页面隐藏年份选择框，方向和阅读路径仍可筛选。第二个年份有可见节点后，选择框自动恢复。旧链接如 `/timeline/?year=2026#y2026` 仍可使用。年度回顾发布后，两页自动互相链接。
 
-要编辑某个节点，在 [timeline.yml](../source/_data/timeline.yml) 的 `posts` 下按文章源文件名（省略 `.md`）配置。`label` 写一个具体动作或问题，`direction` 可指定 `research`（机器人研究）、`engineering`（机器人工程）、`dev`（开发实践）或 `ai`（AI 应用）。省略时优先匹配文章分类，无法匹配时归入开发实践。
+年轮只收录手动选定的节点。新增或编辑时，在 [timeline.yml](../source/_data/timeline.yml) 的 `posts` 下按文章源文件名（省略 `.md`）配置。`label` 写标题，`note` 写一句说明，`action` 写原文入口文字。`related` 可按 `id` 关联同一节点的较早文章。`links` 可补充入口。实机演示和代码仓库从专题配置读取。`direction` 可指定 `research`（机器人研究）、`engineering`（机器人工程）、`dev`（开发实践）或 `ai`（AI 应用）。省略时优先匹配文章分类，无法匹配时归入开发实践。
 
 `route` 填 `robot` 或 `web`，将文章编入并联机器人或网站演进路径。`pin` 填短标题，置顶在“精选”菜单中，原节点仍按时间排列。`hidden: true` 只从年轮隐藏该节点。没有原文的节点须经作者选定，按 `milestones` 现有格式填写本站公开仓库的完整提交编号和实际提交日 `event_date`（北京时间，带引号）。不会从文章发表日推断实验时间。
 
@@ -57,12 +57,12 @@ posts:
 
 ### 本地预览与发布
 
-V13 起，年轮在筛选条件改变时写入浏览器历史。可依次选择方向和阅读路径，再用后退、前进检查地址栏、选中背景与文章数量是否一致。`?direction=research` 选择机器人研究，`?route=robot` 选择并联机器人阅读路径，路径优先于方向。
+年轮在筛选条件改变时写入浏览器历史。可依次选择方向和阅读路径，再用后退、前进检查地址栏、选中背景与节点数量是否一致。`?direction=research` 选择机器人研究，`?route=robot` 选择并联机器人阅读路径，路径优先于方向。
 
-年度回顾末尾的文章列表支持 `/year/2026/#journal` 和 `/year/2026/#journal-list` 直达，换年时替换年份即可。保留这两个锚点和原生 `details` 结构。展开动画按内容高度计算，系统开启减少动态效果时直接切换。
+年度回顾末尾保留 `/year/2026/#journal` 和 `/year/2026/#journal-list` 两个旧锚点，均可直达结尾的链接。
 
 Windows 和 macOS 都可以在网站根目录运行 `npm run year:preview -- 2026`，然后打开 [技术年轮](http://127.0.0.1:4116/timeline/)、[并联机器人](http://127.0.0.1:4116/timeline/?route=robot) 或 [网站演进](http://127.0.0.1:4116/timeline/?route=web)。修改配置后重新启动预览。用 `node --test tests/timeline.test.js` 检查跨年归档、去重和可见性。
 
 发布前运行 `npm run build`。年轮和年度回顾分别生成，年轮不要求先配置年度回顾。页脚只在有可见节点时显示年轮入口。两个域名共用统计标识 `$timeline`，自建统计不记录年份、方向或阅读路径参数。
 
-经授权推送 `main` 后，Cloudflare Pages 和 GitHub Actions 分别构建。检查 [主站年轮](https://lyhhub.pages.dev/timeline/) 与 [镜像年轮](https://liorenyuhang.github.io/timeline/)，从本年度的文章列表进入年轮，再返回同一域名的年度回顾。
+经授权推送 `main` 后，Cloudflare Pages 和 GitHub Actions 分别构建。检查 [主站年轮](https://lyhhub.pages.dev/timeline/) 与 [镜像年轮](https://liorenyuhang.github.io/timeline/)，从年度回顾结尾进入年轮，再返回同一域名的年度回顾。

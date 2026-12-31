@@ -2,49 +2,35 @@ year: 2026
 status: published
 title: 从一篇博客开始
 lead: |-
-  六月，我搭起了这个网站。
-  实验台上的故障、QQ 里的一条鱼，
-  还有读博的第一年，都记在了这里。
+  六月，我对着空荡荡的网站说了声
+  “Hello World!”
+  五个月后，世界回了我两封邮件。
 cover: /images/avatar.png
 cover_alt: 《望星人》，一个人坐在篝火旁，看流星划过夜空
-essay: null
-film: null
+essay: 原来这些事情，都是今年发生的
+film: https://www.bilibili.com/video/BV1mn2EzeEb7/
+film_title: AI 进步了，我呢？
 
 chapters:
   - label: 建站
-    heading: 六月，网站上线了
-    text: 第一篇博客写的是怎么搭起这个网站。六天后，我又写了一篇，讲怎么让一根电缸动起来。
+    heading: 从一句 Hello World 开始
+    text: 6 月 10 日，我写下了这个网站的第一篇博客。当时就想找个地方，把自己折腾过的东西记下来。
     quote: Hello World!
     posts:
       - 从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程
-      - 因时微型伺服电缸-ROS2控制-从UART到Modbus总线
-    links: [第一篇博客, 电缸控制]
-
-  - label: 助手
-    heading: 给网站装了个 AI 助手
-    text: “这篇文章讲了什么？”助手得先知道你在看哪一篇。好不容易找对了文章，有一回，它又把致谢当成了摘要。
-    posts:
-      - 从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘
-    links: [读开发复盘]
-
-  - label: 停机
-    heading: 串口还在收发，机器人怎么停了？
-    text: 把三个进程的日志排在同一条时间轴上，我才看清停机前发生了什么。串口还在忙，主进程的发送记录里却空了一秒多。
-    posts:
-      - ros2-runtime-reliability-diagnostics
-    links: [追查那一秒]
+    links: [翻开第一篇博客]
 
   - label: 麻将
     heading: 实验台上，立着一块麻将
-    text: 我把麻将立在动平台上，用手慢慢倾斜底座。麻将没倒。至于上盘的姿态到底偏了多少，还得回去看传感器的记录。
+    text: 我在台面上立了块小麻将，握着底下的圆筒来回晃。底下都歪成那样了，上面那块麻将愣是没倒。
     posts:
       - 6-pus-stewart-4-attitude-stabilization
     poster: ./attitude.jpg
-    links: [读姿态稳定实验]
+    links: [看看麻将为什么没倒]
 
   - label: 鱼生
     heading: 给一条鱼安了家
-    text: 出差回来，我在 QQ 里养了条鱼。不用换水，倒是得给她挑声音、搬记忆，再腾出一台电脑。至于头像，大肥鱼自己提了要求，瘫在沙发上，越懒越好。
+    text: 出差回来，我在 QQ 里养了条鱼。不用换水，倒是得给她挑声音、搬记忆，再腾出一台电脑。头像改到第二版，她说“别再改了省点力气躺着不好吗”。
     posts:
       - 我想给她完整的鱼生
     image: /images/yusheng/04-yusheng-avatar-final.webp
@@ -53,9 +39,39 @@ chapters:
     alt: 大肥鱼最后选定的头像，戴着耳机，穿着蓝鲸睡衣，躺在一堆零食和靠垫中间
     links: [去读她的“鱼生”]
 
-  - label: 论文
-    heading: 和 AI 看着同一块屏幕查论文
-    text: 以前跟 AI 说“你看这里”，我还得截张图。十二月，在 Mac 上试了试 Skydive，我一边看检索结果，一边就能开口改筛选条件。
+  - label: 来信
+    heading: 世界回了我两封邮件
+    period: 十一月中旬
+    text: 一封邀请我加入一个聊 AI 产品的社区，另一封来自一个做机器人的创业团队，问我有没有兴趣一起做点东西。我当时的第一反应是，哇塞，我这小网站，居然真的有人看！
+    letters: true
+    posts: [原来这些事情，都是今年发生的]
+    fragment: 我自己的互联网角落
+    links: [他们是怎么找到我的？]
+
+  - label: 百日
+    heading: 写完五篇博客，用了 100 天
+    period: 8 月 5 日至 11 月 13 日
+    text: 做年终视频时，我把这五篇并联机器人博客的发表日期排在一起，才发现头尾刚好隔了 100 天。那块麻将，出现在第四篇。
     posts:
-      - skydive-mac-research-workflow
-    links: [读 Skydive 初体验]
+      - 6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析
+      - 6-pus-stewart-2-simscape-pid-adrc
+      - 6-pus-stewart-3-ros2-real-hardware
+      - 6-pus-stewart-4-attitude-stabilization
+      - 6-pus-stewart-5-position-to-native-force-control
+    links: [模型, 仿真, 样机, 麻将, 力控]
+    frames:
+      - /images/4-stewart-1/1机构图/1机构整体（漏电机）.png
+      - /images/6-stewart-2/02-parametric-6pus-model.png
+      - /images/7-stewart-3/1.png
+      - ./attitude.jpg
+      - /images/14-stewart-5/native-force-control-six-dof-trajectory.png
+
+  - label: 年末
+    heading: AI 进步了，我呢？
+    period: 12 月 31 日
+    text: 今年的年终总结，我让 Codex 帮我写了。比较离谱的是，我连今年干了些什么，都是先问的它。
+    image: /images/avatar.png
+    alt: 《望星人》，一个人坐在篝火旁仰望星空
+    width: 1080
+    height: 1478
+    credit: 《望星人》

@@ -178,7 +178,7 @@
   reduceMotion.addEventListener('change', finishFolds);
   main.addEventListener('click', event => {
     if (event.defaultPrevented || reduceMotion.matches || event.target.closest('a,button')) return;
-    const summary = event.target.closest(':is(.annual-journal, .post-body, .pf-citation) details > summary');
+    const summary = event.target.closest(':is(.post-body, .pf-citation) details > summary');
     if (!summary?.animate) return;
     event.preventDefault();
     const details = summary.parentElement;
@@ -217,7 +217,7 @@
     if (target.matches('.pf-reference > [data-format]')) {
       target.parentElement.querySelector('input[value="' + target.dataset.format + '"]').checked = true;
     }
-    let details = target.closest('details') || target.querySelector(':scope.annual-journal > details');
+    let details = target.closest('details');
     if (!details) return;
     while (details) {
       settle(details, true);

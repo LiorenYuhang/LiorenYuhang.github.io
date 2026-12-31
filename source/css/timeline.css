@@ -6,7 +6,7 @@
   --copper: #b3672f;
   --month: clamp(75px, 9cqw, 116px);
   --step: clamp(10px, 1.1cqw, 15px);
-  --row: clamp(96px, 9.9cqw, 132px);
+  --row: clamp(158px, 16cqw, 220px);
   overflow: clip;
 }
 [data-theme="dark"] .main > .timebook {
@@ -22,7 +22,7 @@
 .timebook :is(h1, h2, h3, p, ol, li) { margin: 0; padding: 0; list-style: none; color: inherit; }
 .timebook :where(.tl-back,.tl-routes,.tl-routes button,.tl-strip,.tl-filters,.tl-select,.tl-tabs,
   .tl-tabs button,.tl-pins summary,.tl-pins a,.tl-context,.tl-context button,.tl-heading,
-  .tl-heading a,.tl-meta,.tl-source,.tl-end,.tl-end a) { display: flex; align-items: center; gap: .55em; }
+  .tl-heading a,.tl-meta,.tl-actions,.tl-actions a,.tl-end,.tl-end a) { display: flex; align-items: center; gap: .55em; }
 .timebook :is(a, button, summary, select) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .timebook :is(li, .tl-year) { scroll-margin-top: 88px; }
 .timebook .tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -187,16 +187,17 @@
   mask-image: linear-gradient(transparent, #000 38px, #000 calc(100% - 38px), transparent);
   pointer-events: none;
 }
+.tl-flow:where(:not(:has([data-dir="ai"])))::before { width: calc(var(--step) * 2 + 1px); }
 .tl-month { display: grid; grid-template-columns: var(--month) minmax(0,1fr); }
 .timebook .tl-month h3 { font: 500 clamp(24px, 2.4cqw, 34px)/var(--row) Georgia, serif; color: var(--etch); }
 .tl-month h3 small { margin-left: .3em; font: 14px Arial, sans-serif; }
 .timebook .tl-node {
   display: grid;
-  grid-template-columns: calc(6.6 * var(--step)) 1fr auto;
+  grid-template-columns: calc(6.6 * var(--step)) minmax(0, 1fr);
   align-items: center;
   position: relative;
   min-height: var(--row);
-  padding-block: 1.3em;
+  padding-block: 1.3em .75em;
 }
 .tl-node::before {
   content: "";
@@ -210,6 +211,7 @@
   position: absolute;
   inset: auto 0 0 calc(6.6 * var(--step));
   border-bottom: 1px solid var(--line);
+  pointer-events: none;
 }
 .tl-wire {
   position: relative;
@@ -228,15 +230,24 @@
   background: currentColor;
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px currentColor;
 }
-.tl-body { display: block; position: relative; min-width: 0; }
+.timebook .tl-dates { color: var(--muted); font-size: clamp(12px, 1.2cqw, 16px); margin: -.7em 0 .8em; }
+.tl-body { min-width: 0; }
+.timebook .tl-body p { margin-top: .4em; font-size: clamp(15px, 1.5cqw, 21px); line-height: 1.8; color: var(--muted); text-align: left; text-wrap: pretty; }
 .timebook .tl-meta { color: var(--muted); font-size: clamp(13px, 1.3cqw, 18px); gap: .38em; }
 .tl-meta span { color: var(--tone); min-width: 5em; }
 .tl-meta time { font: 1.04em/1.45 var(--mono); }
-.tl-meta time::before { content: "·"; margin: 0 .7em 0 .3em; }
+.tl-meta time:first-of-type::before { content: "·"; margin: 0 .7em 0 .3em; }
 .tl-body strong { display: block; font-size: clamp(17px, 1.86cqw, 27px); line-height: 1.52; margin-top: .32em; overflow-wrap: anywhere; }
-.timebook .tl-source { font-size: clamp(13px, 1.32cqw, 19px); margin-left: 1.5em; color: var(--muted); }
-.timebook .tl-node:is(:hover,:focus-visible), .timebook .tl-node:hover .tl-source { color: var(--tone); }
-.timebook :target > .tl-node::before, .tl-node:is(:hover,:focus-visible)::before { background: color-mix(in srgb, var(--tone) 6%, transparent); }
+.timebook .tl-actions { gap: 0 clamp(16px, 2cqw, 30px); margin-top: .32em; flex-wrap: wrap; }
+.timebook .tl-actions a { color: var(--tone); gap: .32em; font-size: clamp(14px, 1.32cqw, 18px); min-height: 40px; }
+.tl-actions .home-icon { width: .92em; height: .92em; }
+.timebook .tl-actions a:hover { text-decoration: underline; text-underline-offset: .28em; }
+/* Stretch the first link over the row. Keep the other links independently clickable. */
+.timebook .tl-actions .tl-primary { position: static; }
+.tl-primary::after { content: ""; position: absolute; inset: 0; }
+.tl-actions a + a { position: relative; }
+.timebook .tl-node:is(:hover,:focus-within) strong { color: var(--tone); }
+.timebook :target > .tl-node::before, .tl-node:is(:hover,:focus-within)::before { background: color-mix(in srgb, var(--tone) 6%, transparent); }
 .timebook .tl-end { padding-block: clamp(30px, 4cqw, 60px); }
 .tl-end a { min-height: 42px; }
 .tl-end a:last-child .home-icon { transform: rotate(-90deg); }
@@ -246,8 +257,7 @@
 @media (scripting: none) {
   body:has(.timebook) { margin-top: 0; }
   body:has(.timebook) .noscript-warning { display: none; }
-  .tl-strip { position: relative; }
-  .tl-strip::before { content: "按发表日和代码提交日排列"; color: var(--muted); font-size: 13px; }
+  .tl-strip { position: relative; justify-content: flex-end; }
 }
 
 @container (max-width: 800px) {
@@ -279,14 +289,16 @@
   .tl-month h3 small { font-size: 13px; }
   .tl-meta span { min-width: auto; }
   .tl-month + .tl-month { margin-top: 18px; }
-  .timebook .tl-node { grid-template-columns: 26px 1fr auto; padding-block: 16px; min-height: 92px; }
+  .timebook .tl-node { grid-template-columns: 26px minmax(0, 1fr); padding-block: 16px 7px; min-height: 92px; }
   .tl-wire { margin-left: 6px; margin-right: 9px; border: 0; }
   .tl-wire i { width: 7px; height: 7px; left: -3px; top: -4px; }
   .tl-node::before { left: 17px; }
   .tl-node::after { left: 26px; }
   .tl-body strong { font-size: 16px; text-wrap: balance; }
-  .timebook .tl-source { margin-left: 12px; font-size: 16px; }
-  .tl-source span { display: none; }
+  .timebook .tl-actions { column-gap: 15px; }
+  .timebook .tl-actions a { font-size: 13px; min-height: 44px; }
+  .timebook .tl-body p { font-size: 14px; }
+  .timebook .tl-dates { margin-block: -6px 16px; }
   .timebook .tl-meta { font-size: 13px; }
 }
 @container (max-width: 370px) {

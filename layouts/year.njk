@@ -12,6 +12,35 @@
   <svg class="annual-star" aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C17.8 13.5 18.6 14 30 16C18.6 18 17.8 18.5 16 32C14.2 18.5 13.4 18 2 16C13.4 14 14.2 13.5 16 0Z"/></svg>
 {% endmacro %}
 
+{% macro letters() %}
+  <figure class="annual-letters" aria-hidden="true">
+    <svg viewBox="0 0 440 288" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        <g id="annual-letter">
+          <rect width="178" height="110" rx="5" fill="var(--paper)"/>
+          <path d="M2 108 69 55M176 108 109 55M2 2 82 64Q89 69 96 64L176 2"/>
+          <path d="M9 7 82 62Q89 67 96 62L169 7" opacity=".35" stroke-dasharray="2 5"/>
+          <circle cx="89" cy="62" r="12" fill="var(--accent)" stroke="var(--paper)"/>
+          <path d="M89 54Q90 61 96 62Q90 63 89 70Q88 63 82 62Q88 61 89 54" stroke="none" fill="var(--paper)"/>
+        </g>
+      </defs>
+      <path d="M22 212C70 280 156 273 189 202S135 90 137 157S321 173 380 53" stroke-dasharray="3 6" opacity=".6"/>
+      <g transform="translate(44 84) rotate(-14)">
+        <use href="#annual-letter"/>
+      </g>
+      <g transform="translate(202 110) rotate(9)">
+        <use href="#annual-letter" class="annual-reply"/>
+      </g>
+      <g stroke="var(--accent)">
+        <path d="M278 74c31 4 24 -14 57 -8m-54 17c31 4 24 -14 57 -8m-54 17c31 4 24 -14 57 -8" opacity=".65"/>
+        <circle cx="355" cy="58" r="28"/><circle cx="355" cy="58" r="23" stroke-dasharray="1 4"/>
+        <path d="M355 42Q356 57 369 58Q356 59 355 74Q354 59 341 58Q354 57 355 42" fill="var(--accent)"/>
+        <path d="M19 111h12m-6 -6v12M101 213h16m-8 -8v16M403 186h12m-6 -6v12"/>
+      </g>
+    </svg>
+  </figure>
+{% endmacro %}
+
 {% block content %}
   {% set review = page.review %}
   <link rel="stylesheet" href="{{ url_for('/css/year.css') }}">
@@ -25,7 +54,7 @@
       <div class="annual-eyebrow">{{ star() }} Year in Review</div>
       <h1><span class="annual-number">{{ review.year }}</span>{{ review.title | escape }}</h1>
       {% if review.lead %}<p>{{ review.lead | escape }}</p>{% endif %}
-      {% if review.chapters.length or review.articles.length %}
+      {% if review.chapters.length or review.essay or review.film or timeline_available(review.year) %}
         <a class="annual-start" href="{{ '#scene-1' if review.chapters.length else '#journal' }}">{{ icon('next') }}往下读</a>
       {% endif %}
     </div>
@@ -42,20 +71,44 @@
       <div class="annual-copy">
         <div class="annual-dateline">
           <span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-          <time datetime="{{ chapter.date }}">{{ chapter.date.slice(5, 7) }} 月 {{ chapter.date.slice(8) }} 日</time>
+          {% if chapter.period %}
+            <small>{{ chapter.period | escape }}</small>
+          {% else %}
+            <time datetime="{{ chapter.date }}">{{ chapter.date.slice(5, 7) }} 月 {{ chapter.date.slice(8) }} 日</time>
+          {% endif %}
         </div>
-        <h2 id="scene-title-{{ loop.index }}">{{ chapter.heading | escape }}</h2>
+        <h2 id="scene-title-{{ loop.index }}">
+          {%- for phrase in chapter.heading.split('，') -%}
+            <span>{{ phrase | escape }}{% if not loop.last %}，{% endif %}</span>
+          {%- endfor -%}
+        </h2>
         <p>{{ chapter.text | escape }}</p>
-        <div class="annual-links">
-          {% for post in chapter.sources %}
-            <a href="{{ url_for(post.path) }}" title="{{ post.title | escape }}">{{ post.label | escape }}{{ icon('next') }}</a>
-          {% endfor %}
-        </div>
+        {% if chapter.sources.length and not chapter.frames %}
+          <div class="annual-links">
+            {% for post in chapter.sources %}
+              <a href="{{ url_for(post.path) }}{% if chapter.fragment %}#{{ chapter.fragment | escape }}{% endif %}" title="{{ post.title | escape }}">{{ post.label | escape }}{{ icon('next') }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
       {% if chapter.quote %}
         <div class="annual-quote">
           <span>{{ chapter.quote | escape }}</span>{{ star() }}
         </div>
+      {% elif chapter.letters %}
+        {{ letters() }}
+      {% elif chapter.frames %}
+        <ol class="annual-series" aria-label="{{ chapter.heading | escape }}">
+          {% for post in chapter.sources %}
+            <li style="--step: {{ loop.index0 }}">
+              <a href="{{ url_for(post.path) }}" title="{{ post.title | escape }}">
+                {% if post.frame %}<img src="{{ url_for(post.frame) }}" alt="" loading="lazy" decoding="async">{% endif %}
+                <time datetime="{{ post.date }}">{{ post.date.slice(5, 7) }}.{{ post.date.slice(8) }}</time>
+                <span>{{ post.label | escape }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ol>
       {% elif chapter.video or chapter.image %}
         <figure>
           {% if chapter.video %}
@@ -74,29 +127,22 @@
       {% endif %}
     </section>
   {% endfor %}
-  {% if review.articles.length %}
-    <section id="journal" class="annual-journal" aria-label="全年文章">
-      <details>
-      <summary id="journal-heading">查看全年 {{ review.articles.length }} 篇文章 {{ icon('next') }}</summary>
-      <ol id="journal-list">
-        {% for post in review.articles %}
-          <li><a href="{{ url_for(post.path) }}">
-            <time datetime="{{ post.date }}">{{ post.date.slice(5, 7) }}.{{ post.date.slice(8) }}</time>
-            <span>{{ post.title | escape }}</span>{{ icon('go') }}
-          </a></li>
-        {% endfor %}
-      </ol>
-      </details>
-      {% if timeline_available(review.year) %}
-        <a class="annual-timeline" href="{{ url_for('/timeline/') }}?year={{ review.year }}#y{{ review.year }}">技术年轮 {{ icon('next') }}</a>
-      {% endif %}
-    </section>
-  {% endif %}
-  {% if review.essay or review.film %}
-    <div class="annual-finale annual-links">
-      {% if review.essay %}<a href="{{ url_for(review.essay) }}">读年终总结{{ icon('next') }}</a>{% endif %}
-      {% if review.film %}<a href="{{ review.film | escape }}" target="_blank" rel="noopener">看年度视频{{ icon('go') }}</a>{% endif %}
-    </div>
+  {% if review.essay or review.film or timeline_available(review.year) %}
+    <nav id="journal" class="annual-finale" aria-label="再看这一年">
+      <div id="journal-list" class="annual-links">
+        {% if review.film %}
+          <a href="{{ review.film | escape }}" target="_blank" rel="noopener">
+            <span>看年度视频{% if review.filmTitle %}<span>《{{ review.filmTitle | escape }}》</span>{% endif %}</span>{{ icon('go') }}
+          </a>
+        {% endif %}
+        {% if review.essay %}
+          <a href="{{ url_for(review.essay.path) }}"><span>读年终总结<span>《{{ review.essay.title | escape }}》</span></span>{{ icon('next') }}</a>
+        {% endif %}
+        {% if timeline_available(review.year) %}
+          <a href="{{ url_for('/timeline/') }}?year={{ review.year }}#y{{ review.year }}">查看这一年的技术年轮{{ icon('next') }}</a>
+        {% endif %}
+      </div>
+    </nav>
   {% endif %}
   <nav class="annual-end" aria-label="回顾导航">
     <a class="annual-back" href="{{ url_for('/year/') }}">{{ icon('next') }}历年回顾</a>

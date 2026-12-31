@@ -21,6 +21,6 @@ hexo.extend.generator.register('technology_timeline', function(locals) {
   if (!years.size) return [];
   return [{
     path:'timeline/index.html', layout:'timeline',
-    data:{ title:'技术年轮', description:'按发表时间，沿着并联机器人和个人网站两条线回看做过的事。', timeline }
+    data:{ title:'技术年轮', description:'从一根电缸到六轴平台，从第一篇博客到这个网站。', timeline }
   }];
 });

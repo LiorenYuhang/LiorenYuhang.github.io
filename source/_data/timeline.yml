@@ -1,59 +1,70 @@
-# 键为公开文章的源文件名（省略 .md）。未配置的文章自动采用原题和原分类。
-# route 只编排两条精选阅读路径。pin 是置顶快捷入口文字，hidden: true 隐藏节点。
+# 只收录这里选定的公开文章。键为源文件名（省略 .md），日期取自原文。
+# route 编排阅读路径，pin 添加精选入口，related 合并同一节点的另一篇文章。
 posts:
   从零搭建个人网站-Hexo-NexT-GitHub-Pages-完整教程:
-    label: 用 Hexo 在 GitHub Pages 上搭起博客
+    label: 个人技术网站上线
+    note: 用 Hexo 和 NexT 搭起博客，第一篇就写了这个网站是怎么搭的。
     route: web
+    action: 读建站教程
   因时微型伺服电缸-ROS2控制-从UART到Modbus总线:
-    label: 先让一根电缸动起来，再用 Modbus 控制多轴
+    label: 从单轴电缸控制到多轴 Modbus 通信
+    note: 先用 UART 直连一根电缸，再把多根电缸接到同一条总线上，由 ROS 2 收发指令。
     route: robot
-  QQ邮箱Agently-Mail-AI-Agent数字身份证:
-    label: 让两个 AI 助手用 QQ 邮箱互发邮件
   6-PUS Stewart并联机构研究（一）：从SolidWorks三维模型到运动学建模与工作空间分析:
-    label: 六根滑杆的行程，怎样限制平台的工作空间？
+    label: 6-PUS 运动学建模与工作空间分析
+    note: 从 SolidWorks 模型提取几何参数，分析电缸行程和关节摆角怎样限制平台的运动范围。
     route: robot
+    action: 看建模过程
   从一个想法到可用系统：Hexo 个人网站站内 AI 助手开发复盘:
-    label: 让站内 AI 助手知道我正在读哪篇文章
+    label: 网站接入基于文章内容的 AI 问答
+    note: 读者问“这篇文章讲了什么”时，助手会先找到当前页面对应的原文。
     route: web
     pin: 站内问答
+    action: 读开发复盘
   6-pus-stewart-2-simscape-pid-adrc:
-    label: 在 Simscape 里比较 PID 和 MIMO-LADRC 的控制表现
+    label: 在 Simscape 中比较 PID 与 MIMO-LADRC
+    note: 用推力驱动六条仿真支链，比较各轴独立控制和六轴集中控制的跟踪误差。
     route: robot
+    action: 看仿真对比
   6-pus-stewart-3-ros2-real-hardware:
-    label: 从仿真走到实机，用 ROS 2 驱动六轴平台
+    label: 从仿真走向实机，用 ROS 2 驱动六轴平台
+    note: 把目标位姿换算成六根电缸的位移，在样机上逐个测量六个自由度的运动范围。
     route: robot
-  ros-docker-cross-ubuntu-development:
-    label: 用 Docker 在一台电脑上跑三套 ROS 环境
-  新-Mac-到手之后-我重新整理了一遍自己的-Git-工作流:
-    label: 用 Git 在 Windows 和 Mac 之间接着写博客
-    route: web
-  ros2-rmw-zenoh-0-13-0-benchmark:
-    label: 换一种通信中间件，ROS 2 的延迟会变多少？
   ros2-runtime-reliability-diagnostics:
-    label: 串口还在收发，机器人为什么停了？
+    label: ROS 2 通信性能测试与实机停机排查
+    note: 测了三种中间件的往返延迟。排查停机时，串口还在收发，主进程却有一秒多没发指令。
+    route: robot
     pin: 实机停机排查
+    action: 停机排查
+    related:
+      id: ros2-rmw-zenoh-0-13-0-benchmark
+      label: 通信测试
   6-pus-stewart-4-attitude-stabilization:
-    label: 基座在晃，怎样让动平台保持原来的姿态？
+    label: 双 IMU 主动姿态稳定实验
+    note: 用基座姿态做前馈，比较不同扰动下 PID 和 LADRC 控制的上盘姿态误差。
     route: robot
     pin: 姿态稳定
-  我想给她完整的鱼生:
-    label: 让 QQ 里的大肥鱼有自己的声音，也有记忆
   6-pus-stewart-5-position-to-native-force-control:
-    label: 从位置伺服到力控，给六根电缸下发力指令
+    label: 从位置伺服到原生轴向力控
+    note: 六根电缸切到力控模式，完成 10 mm 升降往返和六自由度组合运动，再用编码器反馈重建轨迹。
     route: robot
-  skydive-mac-research-workflow:
-    label: 边看检索结果，边和 ChatGPT 一起筛论文
+    pin: 原生力控
 
-# 作者选定的公开代码提交，event_date 为北京时间提交日。同日按提交先后列出。
+# 仅使用已公开的代码提交，event_date 为北京时间提交日。
 milestones:
-  - label: 给网站加上留言板，开放文章评论
+  - label: 开放留言板与文章评论
+    note: 读者可以在文章下提问，也可以去留言板聊聊。我在邮箱里就能回复。
     event_date: '2026-12-27'
     commit: 79cd386f90743b8f69ab532508e1182fbf1a9a2c
     direction: dev
     route: web
-  - label: 把博客标签画成一张可以探索的星图
-    event_date: '2026-12-27'
-    commit: 875dae3e2d1ec3f43f64c7f041640db83566a639
+    links:
+      - { label: 去留言板, path: /guestbook/ }
+  - label: 首页和文章列表重新排版
+    note: 精简了首页的栏目标题，调整了长标题在手机上的换行，也修好了几处看得见却点不到的链接。
+    event_date: '2026-12-30'
+    commit: 8adda1576b2b804ea6e9c7703b0ead0b4d72c3aa
     direction: dev
     route: web
-    pin: 标签星图
+    links:
+      - { label: 看标签星图, path: /tags/ }

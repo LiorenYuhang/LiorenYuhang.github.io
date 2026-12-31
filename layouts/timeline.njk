@@ -127,11 +127,12 @@
       <section class="tl-year" id="y{{ group.year }}" data-year="{{ group.year }}">
         <header class="tl-heading">
           <h2>{{ group.year }}</h2>
-          <span>{% if group.posts %}{{ group.posts }} 篇文章{% endif %}{% if group.posts and group.commits %} · {% endif %}{% if group.commits %}{{ group.commits }} 个里程碑{% endif %}</span>
+          <span>{{ group.count }} 个技术节点</span>
           {% if year_available(group.year) %}
             <a href="{{ url_for('/year/' + group.year + '/') }}">年度回顾 {{ icon('next') }}</a>
           {% endif %}
         </header>
+        <p class="tl-dates">日期按文章发表日或代码提交日标注。</p>
         <div class="tl-flow">
           {% for month in group.months %}
             <section class="tl-month">
@@ -139,18 +140,31 @@
               <ol>
                 {% for e in month.entries %}
                   <li id="{{ e.anchor | escape }}" data-dir="{{ e.direction }}" data-route="{{ e.route }}" data-kind="{{ e.kind }}">
-                    <a class="tl-node" href="{{ url_for(e.path) if e.kind == 'post' else e.path }}" title="{{ e.title | escape }}"{% if e.kind == 'commit' %} target="_blank" rel="noopener"{% endif %}>
+                    <div class="tl-node">
                       <span class="tl-wire" aria-hidden="true"><i></i></span>
-                      <span class="tl-body">
-                        <span class="tl-meta">
+                      <div class="tl-body">
+                        <div class="tl-meta">
                           <span>{{ e.category }}</span>
+                          {% if e.related and e.related.date < e.date %}
+                            <time datetime="{{ e.related.date }}">{{ e.related.date.slice(5, 7) }}.{{ e.related.date.slice(8) }}</time>–
+                          {% endif %}
                           <time datetime="{{ e.date }}">{{ e.date.slice(5, 7) }}.{{ e.date.slice(8) }}</time>
-                          {% if e.kind == 'commit' %}代码提交{% endif %}
-                        </span>
-                        <strong>{{ e.label | escape }}</strong>
-                      </span>
-                      <span class="tl-source">{% if e.kind == 'commit' %}<span>看提交</span>{{ icon('go') }}{% else %}{{ icon('next') }}{% endif %}</span>
-                    </a>
+                        </div>
+                        <strong id="{{ e.anchor | escape }}-label">{{ e.label | escape }}</strong>
+                        {% if e.note %}<p>{{ e.note | escape }}</p>{% endif %}
+                        <div class="tl-actions">
+                          <a class="tl-primary" href="{{ url_for(e.path) if e.kind == 'post' else e.path }}" title="{{ e.title | escape }}"
+                             aria-labelledby="{{ e.anchor | escape }}-label {{ e.anchor | escape }}-action"
+                             {% if e.kind == 'commit' %}target="_blank" rel="noopener"{% endif %}>
+                            <span id="{{ e.anchor | escape }}-action">{{ e.action | escape }}</span>{{ icon('go' if e.kind == 'commit' else 'next') }}
+                          </a>
+                          {% for link in e.links %}
+                            {% set external = link.path.startsWith('https://') %}
+                            <a href="{{ link.path | escape if external else url_for(link.path) }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ link.label | escape }}{{ icon('go' if external else 'next') }}</a>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
                   </li>
                 {% endfor %}
               </ol>

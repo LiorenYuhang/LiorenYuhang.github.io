@@ -18,15 +18,17 @@ function entries(timeline) {
   return timeline.years.flatMap(y => y.months.flatMap(m => m.entries));
 }
 
-test('按上海时间跨年归月，新文章自动出现，草稿和当天尚未发布的文章不出现', () => {
+test('按上海时间跨年归月，仅展示选定文章，草稿和当天尚未发布的文章不出现', () => {
   const locals = { posts: { toArray: () => [
     post('next', '2026-12-31T16:00:00Z', { path: '2026/12/31/next/' }),
+    post('unselected', '2026-11-01T12:00:00Z'),
     post('prev', '2026-12-31T15:59:59Z'),
     post('draft', '2026-12-31T10:00:00Z', { draft: true }),
     post('local', '2026-12-31T11:00:00Z', { source: '_drafts/local.md' }),
     post('later', '2027-01-01T02:00:01Z')
   ] } };
-  const result = buildTimeline(publicPosts(locals, 'Asia/Shanghai', now), {}, today);
+  const posts = { prev:{}, next:{}, draft:{}, local:{}, later:{} };
+  const result = buildTimeline(publicPosts(locals, 'Asia/Shanghai', now), { posts }, today);
   const days = result.years.flatMap(y => y.months.flatMap(m =>
     m.entries.map(e => [y.year, m.month, e.date, e.path, e.kind])));
   assert.deepEqual(days.sort(), [
@@ -71,4 +73,19 @@ test('独立里程碑使用事件日，同一提交去重，排除未来事件',
   assert.equal(list[0].kind, 'commit');
   assert.equal(list[0].date, milestone.event_date);
   assert.ok(list[0].path.includes(milestone.commit));
+});
+
+test('两篇文章合为一个节点，按主文归月，仅链接已发表的关联文章', () => {
+  const config = { posts: { main: { related: { id:'first', label:'通信测试' } } } };
+  const posts = publicPosts({ posts: { toArray: () => [
+    post('first', '2026-10-07'), post('main', '2026-10-10')
+  ] } }, 'Asia/Shanghai', now);
+  const result = buildTimeline(posts, config, today);
+  assert.equal(result.years[0].count, 1);
+  assert.deepEqual(Object.keys(result.directions), ['research']);
+  const [node] = entries(result);
+  assert.equal(node.related.date, '2026-10-07');
+  assert.equal(node.date, '2026-10-10');
+  assert.deepEqual(node.links, [{ path:'/first/', label:'通信测试' }]);
+  assert.deepEqual(entries(buildTimeline(posts.slice(1), config, today))[0].links, []);
 });

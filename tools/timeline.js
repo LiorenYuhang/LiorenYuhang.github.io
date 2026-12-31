@@ -13,15 +13,25 @@ function buildTimeline(posts, config = {}, today) {
     if (!Object.hasOwn(directions, entry.direction)) throw new Error('技术年轮方向无效 ' + entry.direction);
     if (item.route && !Object.hasOwn(paths, item.route)) throw new Error('技术年轮路径无效 ' + item.route);
     seen.add(entry.path);
-    entries.push({ ...entry, route:item.route || '', pin:item.pin || '', category:directions[entry.direction] });
+    const links = [...(item.links || [])];
+    if (entry.related) links.push({ path: entry.related.path, label: item.related.label || entry.related.title });
+    if (entry.demo) links.push({ path: entry.demo, label: '实机演示' });
+    if (entry.repository) links.push({ path: entry.repository, label: 'GitHub' });
+    entries.push({
+      ...entry, route:item.route || '', pin:item.pin || '', category:directions[entry.direction],
+      note:item.note, action:item.action || (entry.kind === 'commit' ? '看代码改动' : '读原文'), links
+    });
   }
-  for (const post of posts) {
-    const item = config.posts?.[post.id] || {};
-    if (post.date > today) continue;
+  const published = new Map(posts.filter(post => post.date <= today).map(post => [post.id, post]));
+  for (const post of published.values()) {
+    const item = config.posts?.[post.id];
+    if (!item || item.hidden) continue;
+    const related = published.get(item.related?.id);
     const direction = item.direction || Object.keys(directions).find(key =>
       post.categories.includes(directions[key])) || 'dev';
     add(item, {
       kind:'post', label:item.label || post.title, title:post.title, date:post.date, path:post.path,
+      related, demo:post.demo, repository:post.repository,
       direction, anchor:'post-' + encodeURIComponent(post.id).replaceAll('%','_')
     });
   }
@@ -36,7 +46,7 @@ function buildTimeline(posts, config = {}, today) {
     if (date>today) continue;
     add(item, {
       kind:'commit', label:item.label, date, direction:item.direction,
-      title:'查看代码提交 ' + item.commit.slice(0,7),
+      title:'在 GitHub 上查看代码改动',
       anchor:'commit-' + item.commit.slice(0,12),
       path:'https://github.com/LiorenYuhang/LiorenYuhang.github.io/commit/' + item.commit
     });
@@ -46,14 +56,15 @@ function buildTimeline(posts, config = {}, today) {
   for (const entry of entries) {
     const year = Number(entry.date.slice(0,4));
     const month = entry.date.slice(5,7);
-    if (years.at(-1)?.year !== year) years.push({year,months:[],posts:0,commits:0});
+    if (years.at(-1)?.year !== year) years.push({year,months:[],count:0});
     const group = years.at(-1);
     if (group.months.at(-1)?.month !== month) group.months.push({month,entries:[]});
     group.months.at(-1).entries.push(entry);
-    group[entry.kind==='post' ? 'posts' : 'commits']++;
+    group.count++;
   }
   return {
-    years, directions, pins:entries.filter(e=>e.pin),
+    years, directions:Object.fromEntries(Object.entries(directions).filter(([key])=>entries.some(e=>e.direction===key))),
+    pins:entries.filter(e=>e.pin),
     paths:Object.entries(paths).filter(([key])=>entries.some(e=>e.route===key))
       .map(([key,label])=>({key,label}))
   };

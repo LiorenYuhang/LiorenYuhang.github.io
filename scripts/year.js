@@ -47,19 +47,22 @@ function edition(data, catalog, files) {
   for (const chapter of data.chapters || []) {
     const sources = (chapter.posts || []).map((id, i) => {
       const post = resolve(id);
-      return post && { ...post, label: chapter.links?.[i] || post.title };
+      return post && {
+        ...post, label: chapter.links?.[i] || post.title,
+        frame: media(chapter.frames?.[i])
+      };
     }).filter(Boolean);
-    if (!sources.length) continue;
+    if (!sources.length && (chapter.posts?.length || !chapter.period)) continue;
 
     const feature = sources.find(p => p.feature)?.feature || {};
-    const asset = chapter.image || chapter.video ? chapter : feature;
+    const asset = chapter.image || chapter.video || chapter.frames ? chapter : feature;
     const clip = !chapter.quote && (asset.video || asset.preview);
     const poster = clip && media(chapter.poster || asset.poster);
     if (clip && !poster) hexo.log.warn('[year] %s 视频缺少静态封面，保留原文链接。', chapter.heading);
     const video = poster && media(clip);
     const image = !clip && !chapter.quote && media(asset.image);
     chapters.push({
-      ...chapter, sources, date: sources[0].date, video, poster, image,
+      ...chapter, sources, date: sources[0]?.date, video, poster, image,
       width: asset.width, height: asset.height, alt: chapter.alt || asset.alt || chapter.heading,
       credit: chapter.credit || asset.credit
     });
@@ -69,8 +72,8 @@ function edition(data, catalog, files) {
   const film = data.film && /^https:\/\/[^\s]+$/i.test(data.film) ? data.film : null;
   if (data.film && !film) hexo.log.warn('[year] %s 年度视频需填写公开的 HTTPS 链接。', year);
   return {
-    year, title, lead, cover_alt, cover: media(data.cover), chapters, articles,
-    essay: essay?.path, film, url: '/year/' + year + '/'
+    year, title, lead, cover_alt, cover: media(data.cover), chapters,
+    essay, film, filmTitle: data.film_title, url: '/year/' + year + '/'
   };
 }
 

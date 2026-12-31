@@ -11,10 +11,6 @@
   const cover = book.querySelector('.tl-cover');
   let path = '';
 
-  function counts(posts, commits) {
-    return [posts && posts + ' 篇文章', commits && commits + ' 个里程碑'].filter(Boolean).join(' · ');
-  }
-
   function render() {
     let total = 0;
     const selected = routes.find(button => button.dataset.path === path);
@@ -22,7 +18,7 @@
     routes.forEach(button => button.setAttribute('aria-pressed', button === selected));
     tabs.forEach(button => button.setAttribute('aria-pressed', !path && button.dataset.dir === direction.value));
     for (const group of years) {
-      let posts = 0, commits = 0;
+      let count = 0;
       const inYear = !year.value || group.dataset.year === year.value;
       for (const month of group.querySelectorAll('.tl-month')) {
         let visible = false;
@@ -33,14 +29,13 @@
           item.hidden = hidden;
           if (item.hidden) continue;
           visible = true;
-          if (item.dataset.kind === 'post') posts++;
-          else commits++;
+          count++;
         }
         month.hidden = !visible;
       }
-      group.hidden = !(posts || commits);
-      group.querySelector('.tl-heading span').textContent = counts(posts, commits);
-      total += posts + commits;
+      group.hidden = !count;
+      group.querySelector('.tl-heading span').textContent = count + ' 个技术节点';
+      total += count;
     }
     const label = [years.length > 1 && year.value && year.value + ' 年', selected?.textContent.trim() ||
       (direction.value && direction.selectedOptions[0].textContent)].filter(Boolean).join(' · ');
