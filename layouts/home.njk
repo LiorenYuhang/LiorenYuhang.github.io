@@ -51,8 +51,11 @@
       <div class="home-chapters">
         {% for key, topic in site.data.topics %}
           <a class="home-chapter" data-topic="{{ topic.id | escape }}" href="{{ url_for('/start-here/' ~ topic.id ~ '/') }}">
-            <span class="home-number" aria-hidden="true">{{ '0' if loop.index < 10 else '' }}{{ loop.index }}</span>
-            <strong>{{ topic.title | escape }}</strong>
+            <span class="home-number">
+              <span aria-hidden="true">{{ '0' if loop.index < 10 else '' }}{{ loop.index }}</span>
+              {% if topic.showcase.layout == 'demos' %}<span class="home-demo">{{ topic.showcase.title | escape }}</span>{% endif %}
+            </span>
+            <strong>{{ topic.title | escape | replace('与', '<wbr>与') | safe }}</strong>
             {{ icon('next') }}
             <span class="home-sketch" aria-hidden="true">
               <svg class="home-drafting" viewBox="0 0 130 130" stroke="currentColor" fill="none" stroke-width=".75">

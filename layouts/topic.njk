@@ -57,7 +57,7 @@
               {% if not demos %}<h2>{{ media.title | escape }}</h2>{% endif %}
               <p>{{ media.caption | escape }}</p>
               <div class="guide-links">
-                <a href="{{ url_for(item.post.path) }}{{ item.fragment }}">{{ media.link | escape }}{{ icon('next') }}</a>
+                <a href="{{ url_for(item.post.path) }}{{ item.featureFragment }}">{{ media.link | escape }}{{ icon('next') }}</a>
                 {% if demos %}
                   <a data-original href="{{ url_for(media.video or media.image) }}" target="_blank" rel="noopener">{{ '原速视频' if media.video else '原始 GIF' }}{{ icon('go') }}</a>
                 {% endif %}

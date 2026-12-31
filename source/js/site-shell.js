@@ -153,7 +153,10 @@
   window.addEventListener('pagereveal', ({ viewTransition }) => {
     if (!viewTransition) return;
     const from = window.navigation?.activation?.from?.url;
-    if (!readerPair(from) && !shareDrawing(viewTransition, from)) viewTransition.skipTransition();
+    if (!readerPair(from) && !shareDrawing(viewTransition, from)) return viewTransition.skipTransition();
+    const root = document.documentElement;
+    root.classList.add('reader-entering');
+    viewTransition.finished.then(() => root.classList.remove('reader-entering'));
   });
 
   // Keep <details> native when scripting or animation is unavailable. Measure

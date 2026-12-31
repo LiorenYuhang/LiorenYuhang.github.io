@@ -8,7 +8,7 @@
 {% endmacro %}
 
 {# A cut through the wood, with the three pairs of joints of a parallel platform. #}
-{% macro engraving() %}
+{% macro engraving(years) %}
   <svg class="tl-plate" viewBox="-300 -180 540 360" aria-hidden="true" fill="none">
     <defs>
       <path id="tl-grain" d="M-164 -15 C-162 -36 -152 -41 -146 -65S-100 -120 -78 -128S-55 -144 -34 -147S-14 -142 9 -144S52 -154 78 -139S93 -123 112 -115S159 -83 163 -62S174 -33 173 -6S166 19 164 40S145 76 133 87S126 103 108 116S69 131 52 140S24 147 3 150S-21 139 -42 138S-88 121 -99 108S-129 90 -140 67S-139 49 -151 32S-168 5 -164 -15Z"/>
@@ -22,7 +22,7 @@
         <use href="#tl-cut" transform="scale(1.16 1.15)" opacity=".45"/>
       </g>
       <g id="tl-ticks" stroke="currentColor">
-        <path d="M0 -89V-99M0 -183v-8"/>
+        <path d="M0 -89V-99"/>
         <path d="M0 -90v-4" transform="rotate(3)"/>
         <path d="M0 -90v-4" transform="rotate(6)"/>
         <path d="M0 -90v-4" transform="rotate(9)"/>
@@ -35,15 +35,9 @@
       </g>
     </defs>
     <g class="tl-wood">
+      <circle r="184" stroke="currentColor" stroke-dasharray="1 4"/>
       {% for scale in [0.61,0.723,0.857,1.015,1.203,1.425,1.689,2.001] %}
         <use href="#tl-layers" transform="rotate({{ loop.index0 * 3 - 16 }}) scale({{ scale }})"/>
-      {% endfor %}
-    </g>
-    <g class="tl-gauge">
-      <circle r="89" stroke="currentColor" stroke-width=".65"/>
-      <circle r="184" stroke="currentColor" opacity=".42" stroke-dasharray="1 4"/>
-      {% for i in range(0,24) %}
-        <use href="#tl-ticks" transform="rotate({{ i*15 }})"/>
       {% endfor %}
     </g>
     <g stroke="currentColor" opacity=".44" stroke-width=".8">
@@ -52,15 +46,38 @@
       <path d="M-108 0H108M0 -109V109" opacity=".6"/>
     </g>
     <g class="tl-brass" stroke="currentColor" stroke-linecap="round">
-      <path d="M-245 72H-183L-123 12H-108 M101 -19H125L161 -55H208"/>
-      <path d="M-176 -67L-147 -67L-118 -96M77 123L130 70H217"/>
-      <g fill="currentColor">
-        <circle cx="-183" cy="72" r="3.5"/><circle cx="-108" cy="12" r="2"/>
-        <circle cx="161" cy="-55" r="3.5"/><circle cx="101" cy="-19" r="2"/>
-        <circle cx="-118" cy="-96" r="3.5"/><circle cx="77" cy="123" r="3.5"/>
+      <path d="M-245 72H-183L-134 23H-129 M129 -23H139L171 -55H208"/>
+      <path d="M-201 -67H-147L-118 -96M77 123L130 70H217"/>
+      <path d="M-188 72h10m-5 -5v10M166 -55h10m-5 -5v10M-121 -99l6 6M74 120l6 6"/>
+    </g>
+    {# Only the graduated dial moves. Each publication keeps its place on the wood. #}
+    <g class="tl-orbits">
+      {% for group in years %}
+        {% set radius = 116 + 24 * loop.index0 / (years.length - 1) if years.length > 1 else 128 %}
+        <circle r="{{ radius }}" stroke="currentColor" stroke-width=".8" opacity=".52"/>
+        {% for index in range(0,group.count) %}
+          <g class="tl-mark" transform="rotate({{ index * 360 / group.count }}) translate(0 -{{ radius }})"
+             style="--delay: {{ (index * 320 / group.count) | round }}ms">
+            <circle r="7.25" fill="var(--sheet)" stroke="currentColor" stroke-width=".7" stroke-opacity=".48"/>
+            <circle class="tl-light" r="4.2" stroke-width="1.4"/>
+          </g>
+        {% endfor %}
+      {% endfor %}
+    </g>
+    <g class="tl-bezel">
+      <g class="tl-gauge" stroke="currentColor">
+        <circle r="89" stroke-width=".8"/>
+        <circle r="105" stroke-width=".8" opacity=".58"/>
+        {% for i in range(0,24) %}
+          <use href="#tl-ticks" transform="rotate({{ i*15 }})"/>
+        {% endfor %}
+        <g stroke="var(--copper)" stroke-linecap="round">
+          <path d="M-96 -33A101.5 101.5 0 0 1 0 -101.5" stroke-width="4.7"/>
+          <path d="M34 95.6A101.5 101.5 0 0 0 91 45" stroke-width="3"/>
+          <path d="M0 -94V-105" stroke-width="1.8"/>
+          <path d="M-5 -105H5L0 -98Z" fill="var(--copper)"/>
+        </g>
       </g>
-      <circle cx="161" cy="-55" r="6.5"/><circle cx="-183" cy="72" r="6.5"/>
-      <path d="M-89 -29A94 94 0 0 1 -46 -82M84 42A94 94 0 0 1 52 78" stroke-width="2.8"/>
     </g>
     <circle r="81" fill="var(--sheet)" stroke="currentColor" stroke-opacity=".32"/>
     <path d="M-40 -66H40L77 0L40 66H-40L-77 0Z" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/>
@@ -76,38 +93,27 @@
   {% set book = page.timeline %}
   <link rel="stylesheet" href="{{ url_for('/css/timeline.css') }}">
   <header id="start" class="tl-cover">
-    {{ engraving() }}
-    <a href="{{ url_for('/') }}" class="tl-back">{{ icon('next') }}返回首页</a>
-    <h1>技术年轮</h1>
-    <p>从一根电缸到六轴平台，<br>从第一篇博客到这个网站。</p>
-    <div class="tl-routes" role="group" aria-label="选择阅读路径" hidden>
-      {% for path in book.paths %}
-        <button type="button" data-path="{{ path.key }}" aria-pressed="false">
-          {{ icon('mechanism' if path.key == 'robot' else 'tools') }}{{ path.label }}
-        </button>
-      {% endfor %}
-    </div>
-  </header>
-  <div class="tl-strip">
-    <div class="tl-filters" hidden>
-      <label class="tl-select"{% if book.years.length < 2 %} hidden{% endif %}>
+    {{ engraving(book.years) }}
+    <div class="tl-top">
+      <a href="{{ url_for('/') }}" class="tl-back">{{ icon('next') }}返回首页</a>
+      <label class="tl-select" hidden>
         <select id="tl-year" aria-label="选择年份">
           <option value="">全部年份</option>
           {% for group in book.years %}<option value="{{ group.year }}">{{ group.year }} 年</option>{% endfor %}
         </select>{{ icon('next') }}
       </label>
-      <div class="tl-tabs" role="group" aria-label="选择方向">
-        <button type="button" data-dir="" aria-pressed="true">全部</button>
-        {% for key, name in book.directions %}
-          <button type="button" data-dir="{{ key }}" aria-pressed="false"><i></i>{{ name }}</button>
-        {% endfor %}
-      </div>
-      <label class="tl-select tl-small">
-        <select id="tl-direction" aria-label="选择方向">
-          <option value="">全部方向</option>
-          {% for key, name in book.directions %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
-        </select>{{ icon('next') }}
-      </label>
+    </div>
+    <h1>技术年轮</h1>
+    <p>从一根电缸到六轴平台，<br>从第一篇博客到这个网站。</p>
+  </header>
+  <div class="tl-strip">
+    <div class="tl-routes" role="group" aria-label="筛选技术年轮" hidden>
+      <button type="button" data-path="" aria-pressed="true">全部</button>
+      {% for path in book.paths %}
+        <button type="button" data-path="{{ path.key }}" aria-pressed="false">
+          {{ icon('mechanism' if path.key == 'robot' else 'tools') }}{{ path.label }}
+        </button>
+      {% endfor %}
     </div>
     {% if book.pins.length %}
       <details class="tl-pins">
@@ -119,6 +125,15 @@
         </nav>
       </details>
     {% endif %}
+    <span class="tl-progress" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="16" stroke="currentColor" opacity=".55" stroke-dasharray="1 3.19"/>
+        <circle cx="20" cy="20" r="12.5" stroke="currentColor" opacity=".35" stroke-width=".75"/>
+        <path d="M20 4A16 16 0 0 0 6.14 12" stroke="var(--copper)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="20" cy="4" r="2.5" fill="var(--copper)"/>
+      </svg>
+      <span></span>
+    </span>
   </div>
   <div class="tl-list">
     <div class="tl-context" hidden><span></span><button type="button">清除筛选 {{ icon('close') }}</button></div>

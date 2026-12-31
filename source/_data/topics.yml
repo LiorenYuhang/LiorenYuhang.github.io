@@ -1,11 +1,11 @@
 # 首页按这里的顺序编号，展示专题名和线稿。id 同时用于专题路径和 images/home/linework.svg 中的图形。
 # 调整顺序时检查 source/css/home.css 的专题配色及两种主题下的线稿。
 # 首页动效按 id 在 source/js/home-drawings.js 中配对，专题页保留静态图。改名时同步检查两处。
-# posts 按阅读顺序排列。可选 anchor 填生成的章节 id，不含 #，仅对本专题有效。
+# posts 按阅读顺序排列。anchor 填生成的章节 id，不含 #。feature.anchor 只改变演示下方的链接。
 # 首个 feature 是专题默认展示的案例。key 用于 ?case= 分享链接，调换顺序时保持不变。
 active-stabilization:
   id: active-stabilization
-  title: 主动稳定与扰动抑制
+  title: 主动稳定与运动控制
   description: 围绕运动平台在外部扰动和基座运动条件下的主动稳定控制问题，记录从机构建模、动力学仿真、状态感知到主动补偿与控制算法的研究过程。
   intro: 手持基座倾斜时，怎样让上盘保持原来的朝向？
   showcase:
@@ -39,7 +39,8 @@ active-stabilization:
         tab: 姿态稳定
         title: 主动姿态稳定
         caption: 手动倾斜基座，上盘反向补偿，麻将仍保持直立。
-        link: 阅读第四篇
+        link: 查看姿态误差对比
+        anchor: 2-3-PID-与-LADRC：两种反馈方案的实机比较
     - id: 6-pus-stewart-5-position-to-native-force-control
       code: force
       heading: 从位置伺服到原生力控
@@ -54,7 +55,8 @@ active-stabilization:
         tab: 原生力控
         title: 原生轴向力控
         caption: 上位机按位置误差下发轴向力目标，六根电缸驱动上盘跟踪轨迹。
-        link: 阅读第五篇
+        link: 看编码器重建轨迹
+        anchor: 六个自由度一起走
   code_note: 当前实现 · Ubuntu 与 ROS 2 Jazzy。实机演示需 6-PUS 样机、六根电缸、双 IMU 和串口总线。未锁定实验时的代码版本。
   repositories:
     - id: position
@@ -72,7 +74,7 @@ active-stabilization:
 
 robotics-systems:
   id: robotics-systems
-  title: 机器人软件与系统工程
+  title: 机器人软件与系统集成
   description: 记录机器人软件从开发环境、通信链路、执行器与传感器接入，到 ROS 系统集成和真实硬件部署的工程实践。
   intro: 从驱动一根电缸到让整机可靠运行，怎样找出控制链路里的故障？
   showcase:
@@ -133,7 +135,7 @@ robotics-systems:
 
 web-ai:
   id: web-ai
-  title: 网站与 AI 工程实践
+  title: 个人网站与 AI 实践
   description: 记录个人数字系统、智能工具与科研工作流的设计、搭建、使用和持续迭代。
   intro: 我用博客搭建站内知识库，也用 AI 查论文、写代码、整理科研任务。
   showcase:

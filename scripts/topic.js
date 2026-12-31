@@ -80,16 +80,16 @@ hexo.extend.generator.register('curated_topics', function(locals) {
       }
 
       // Hexo has already rendered the headings. Never guess the slug from the title.
-      let fragment = '';
-      if (item.anchor) {
+      function sectionLink(anchor) {
+        if (!anchor) return '';
         const headings = post.content.matchAll(/<h[1-6]\b[^>]*?\sid=["']([^"']+)["']/gi);
-        if (Array.from(headings).some(match => match[1] === item.anchor)) {
-          fragment = '#' + encodeURIComponent(item.anchor);
-        } else {
-          hexo.log.warn('[topic] %s 在 %s 中找不到章节 %s，已改为篇首。', topicId, post.path, item.anchor);
-        }
+        if (Array.from(headings).some(match => match[1] === anchor)) return '#' + encodeURIComponent(anchor);
+        hexo.log.warn('[topic] %s 在 %s 中找不到章节 %s，已改为篇首。', topicId, post.path, anchor);
+        return '';
       }
-      curatedPosts.push({ ...item, post, fragment });
+      const fragment = sectionLink(item.anchor);
+      const featureFragment = item.feature?.anchor ? sectionLink(item.feature.anchor) : fragment;
+      curatedPosts.push({ ...item, post, fragment, featureFragment });
     }
 
     if (missingPosts.length > 0) {
