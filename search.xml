@@ -4,6 +4,41 @@
   
     
     <entry>
+      <title>我的网站可以留言了</title>
+      <link href="//hexo-cloudflare-guestbook/"/>
+      <url>//hexo-cloudflare-guestbook/</url>
+      
+        <content type="html"><![CDATA[<p>新年快乐！</p><p>你要是也想回我一句“新年快乐”，现在拉到这篇文章最底下就行。</p><p>如果为了回这四个字，还要先注册个账号，换成我也懒得回。</p><p>十二月底，我问 Codex，给这个网站加个<a href="/guestbook/">留言板</a>，不用登录就能留言的那种，麻不麻烦？</p><span id="more"></span><h2 id="留言板和评论区"><a href="#留言板和评论区" class="headerlink" title="留言板和评论区"></a>留言板和评论区</h2><figure style="margin: 1.6em auto;">  <img src="/images/17-guestbook/01-guestbook.png" alt="网站留言板，正文下方的昵称和邮箱都标着选填，右侧是发布留言按钮" width="1636" height="720" loading="lazy" style="display: block; width: 100%; max-width: 740px; height: auto; margin: 0 auto;">  <figcaption style="position: static; margin: 0.7em auto 0; text-align: center; font-size: 0.85em; line-height: 1.6;">图 1. 昵称和邮箱都可以不填，发出来就叫“访客”。</figcaption></figure><p>每篇博客底下也加了个评论区。</p><p>去年十月份写<a href="/yusheng-qq-digital-companion/">大肥鱼那篇博客</a>的时候，我还说她没学会唱歌。你要是今天翻到那儿，正好可以问我一句。</p><blockquote><p>这都两个多月了，大肥鱼学会唱歌了吗？</p></blockquote><p>前几天写年终总结，我倒是刚翻过这篇。下回再点开，还不知道是什么时候。</p><p>我就问 Codex，有人在以前的博客底下留了言，我怎么知道？</p><p>后来网站后台就多了个收件箱。我怕忙起来不能及时回复大家，又让 Codex 加了个邮件提醒。</p><p>现在我打开 QQ 邮箱，就能看到你在哪篇博客底下留了什么话。点一下信里的链接，就到了那篇博客的评论区。</p><p>Codex 先在我电脑上试了试，发了条留言，又发了条评论。两封邮件我都收到了。</p><h2 id="Cloudflare-后台的下拉框"><a href="#Cloudflare-后台的下拉框" class="headerlink" title="Cloudflare 后台的下拉框"></a>Cloudflare 后台的下拉框</h2><p>去年六月，我把<a href="/2026/06/10/%E4%BB%8E%E9%9B%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99-Hexo-NexT-GitHub-Pages-%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B/">用 GitHub Pages 搭的网站</a>迁到了 Cloudflare Pages。这回的留言和评论，就存在八月份给<a href="/2026/08/14/%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E7%94%A8%E7%B3%BB%E7%BB%9F%EF%BC%9AHexo%20%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%AB%99%E5%86%85%20AI%20%E5%8A%A9%E6%89%8B%E5%BC%80%E5%8F%91%E5%A4%8D%E7%9B%98/">站内小助手</a>建的 D1 数据库里。</p><p>不过，在我电脑上能收到邮件，放到网上可不一定。上回小助手在预览站上用得好好的，到了正式站却没调到 DeepSeek。</p><p>所以这回准备上线，我还特意问了问 Codex。</p><blockquote><p>那现在如果要推送到线上，Cloudflare 那边还需要配置什么嘛？管理员账号和 QQ 邮箱还需要重新设置嘛？</p></blockquote><p>Codex 给我列了张表。我说，那就按你说的来吧。站长账号和 QQ 邮箱帮我迁过去，测试留言就别迁了。</p><p>我登好账号，授了权，剩下的就全交给它了。</p><p>为了防止有人来刷广告，留言板用上了 Cloudflare 的人机验证服务 Turnstile。Codex 自己打开浏览器，进后台建好验证组件，找到我放博客的那个 Pages 项目，把两项配置填进了正式环境。</p><p>临到保存的时候，它发现其中一项还是普通文本，又点开下拉框，重新选了一遍 <code>Secret</code>。</p><p>昨天那篇<a href="/2026-in-retrospect/">年终总结</a>里，我还画了张图，算这几年 GPT 更新得有多快。说实话，看它又点了这么一下，比看那张图还有感觉。</p><p>搁在八月份，AI 跟我说完“点开下拉框，选 Secret”，就该我自己动鼠标了。</p><h2 id="第一条留言"><a href="#第一条留言" class="headerlink" title="第一条留言"></a>第一条留言</h2><p>网站更新完，Codex 上去给我留言。过了一会儿，它来问我，网页上有个框，它能不能勾。</p><blockquote><p>请验证您是真人</p></blockquote><p>我说可以。勾是打上了，留言没发出去。</p><blockquote><p>人机验证服务暂时不可用，请稍后重试。</p></blockquote><p>在我电脑上试的时候没开人机验证。到了正式站，浏览器这关过了，网站还得<a href="https://developers.cloudflare.com/turnstile/get-started/server-side-validation/">找 Cloudflare 核实一遍</a>。问题就出在这一步。</p><p>Codex 在本地复现了这个问题，最后就改了 <code>fetch</code> 里这一行。</p><figure class="highlight diff"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="deletion">- redirect: &quot;error&quot;</span></span><br><span class="line"><span class="addition">+ redirect: &quot;manual&quot;</span></span><br></pre></td></tr></table></figure><p>本来想让它碰到重定向就报错。结果我这个项目里的 <code>fetch</code> <a href="https://developers.cloudflare.com/workers/runtime-apis/request/#redirect-handling">不认 <code>&quot;error&quot;</code> 这个选项</a>，请求还没发出去就报错了。换成 <code>&quot;manual&quot;</code> 也不会自动跳转。</p><p>重新部署完，Codex 在留言板上留了句话，又去<a href="/2026/10/12/6-pus-stewart-4-attitude-stabilization/">主动姿态稳定</a>那篇博客底下发了条评论。我的 QQ 邮箱里接连来了两封信。</p><h2 id="也给你发封邮件"><a href="#也给你发封邮件" class="headerlink" title="也给你发封邮件"></a>也给你发封邮件</h2><p>你问大肥鱼学没学会唱歌，我有邮件提醒。那我回了，你怎么知道？</p><p>我就问 Codex，回复的时候能不能也给留言的人发封邮件。</p><p>问完又有点犹豫。留言框底下那句“仅我可见”，说的是你的邮箱。可我这封信一发出去，我自己的邮箱不就给你看见了吗？</p><p>再一想，你都特意留了邮箱等我回了，还是发吧。</p><p>现在你要是留了邮箱，我第一次回复时，默认会给你发封邮件。信里有你的原话，也有我的回复。</p><p>最后我让 Codex 照刚才那样再发两条，邮箱都填我的。发完登进站长后台，自己给自己回一下。</p><p>它去我 QQ 邮箱里一查，这回有四封信。</p><p>两封告诉我，有人给我留言了。另外两封告诉我，站长回复我了。</p><hr><p>昨天在年终总结里写到，十一月份给我发邮件的那两位，都是用自己搭的 AI 找到我的。</p><p>我也挺好奇，你是怎么找到这儿的？</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 开发实践 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI Agent </tag>
+            
+            <tag> Hexo </tag>
+            
+            <tag> Cloudflare Pages </tag>
+            
+            <tag> D1 </tag>
+            
+            <tag> Turnstile </tag>
+            
+            <tag> Codex </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>原来这些事情，都是今年发生的</title>
       <link href="//2026-in-retrospect/"/>
       <url>//2026-in-retrospect/</url>
@@ -160,13 +195,13 @@
             
             <tag> 6-PUS </tag>
             
-            <tag> PID控制 </tag>
-            
             <tag> ROS 2 </tag>
             
             <tag> 实机控制 </tag>
             
             <tag> 双IMU </tag>
+            
+            <tag> PID控制 </tag>
             
             <tag> LADRC </tag>
             
@@ -561,9 +596,9 @@
       
         <tags>
             
-            <tag> Hexo </tag>
-            
             <tag> 教程 </tag>
+            
+            <tag> Hexo </tag>
             
             <tag> GitHub Pages </tag>
             
