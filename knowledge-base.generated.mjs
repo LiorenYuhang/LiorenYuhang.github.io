@@ -9989,6 +9989,177 @@ export default [
     "links": []
   },
   {
+    "id": "b28312ef30-000",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": null,
+    "content": "新年快乐！\n\n你要是也想回我一句“新年快乐”，现在拉到这篇文章最底下就行。\n\n如果为了回这四个字，还要先注册个账号，换成我也懒得回。\n\n十二月底，我问 Codex，给这个网站加个留言板，不用登录就能留言的那种，麻不麻烦？",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": []
+  },
+  {
+    "id": "b28312ef30-001",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "留言板和评论区",
+    "content": "图 1. 昵称和邮箱都可以不填，发出来就叫“访客”。\n\n每篇博客底下也加了个评论区。\n\n去年十月份写大肥鱼那篇博客的时候，我还说她没学会唱歌。你要是今天翻到那儿，正好可以问我一句。\n\n这都两个多月了，大肥鱼学会唱歌了吗？\n\n前几天写年终总结，我倒是刚翻过这篇。下回再点开，还不知道是什么时候。\n\n我就问 Codex，有人在以前的博客底下留了言，我怎么知道？\n\n后来网站后台就多了个收件箱。我怕忙起来不能及时回复大家，又让 Codex 加了个邮件提醒。\n\n现在我打开 QQ 邮箱，就能看到你在哪篇博客底下留了什么话。点一下信里的链接，就到了那篇博客的评论区。\n\nCodex 先在我电脑上试了试，发了条留言，又发了条评论。两封邮件我都收到了。",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": []
+  },
+  {
+    "id": "b28312ef30-002",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "Cloudflare 后台的下拉框",
+    "content": "去年六月，我把用 GitHub Pages 搭的网站迁到了 Cloudflare Pages。这回的留言和评论，就存在八月份给站内小助手建的 D1 数据库里。\n\n不过，在我电脑上能收到邮件，放到网上可不一定。上回小助手在预览站上用得好好的，到了正式站却没调到 DeepSeek。\n\n所以这回准备上线，我还特意问了问 Codex。\n\n那现在如果要推送到线上，Cloudflare 那边还需要配置什么嘛？管理员账号和 QQ 邮箱还需要重新设置嘛？\n\nCodex 给我列了张表。我说，那就按你说的来吧。站长账号和 QQ 邮箱帮我迁过去，测试留言就别迁了。\n\n我登好账号，授了权，剩下的就全交给它了。\n\n为了防止有人来刷广告，留言板用上了 Cloudflare 的人机验证服务 Turnstile。Codex 自己打开浏览器，进后台建好验证组件，找到我放博客的那个 Pages 项目，把两项配置填进了正式环境。\n\n临到保存的时候，它发现其中一项还是普通文本，又点开下拉框，重新选了一遍 Secret。\n\n昨天那篇年终总结里，我还画了张图，算这几年 GPT 更新得有多快。说实话，看它又点了这么一下，比看那张图还有感觉。\n\n搁在八月份，AI 跟我说完“点开下拉框，选 Secret”，就该我自己动鼠标了。",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": []
+  },
+  {
+    "id": "b28312ef30-003",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "第一条留言",
+    "content": "网站更新完，Codex 上去给我留言。过了一会儿，它来问我，网页上有个框，它能不能勾。\n\n请验证您是真人\n\n我说可以。勾是打上了，留言没发出去。\n\n人机验证服务暂时不可用，请稍后重试。\n\n在我电脑上试的时候没开人机验证。到了正式站，浏览器这关过了，网站还得找 Cloudflare 核实一遍。问题就出在这一步。\n\nCodex 在本地复现了这个问题，最后就改了 fetch 里这一行。",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": [
+      {
+        "text": "找 Cloudflare 核实一遍",
+        "url": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/"
+      }
+    ]
+  },
+  {
+    "id": "b28312ef30-004",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "第一条留言",
+    "content": "- redirect: \"error\"\n+ redirect: \"manual\"",
+    "content_type": "code",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": []
+  },
+  {
+    "id": "b28312ef30-005",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "第一条留言",
+    "content": "本来想让它碰到重定向就报错。结果我这个项目里的 fetch 不认 \"error\" 这个选项，请求还没发出去就报错了。换成 \"manual\" 也不会自动跳转。\n\n重新部署完，Codex 在留言板上留了句话，又去主动姿态稳定那篇博客底下发了条评论。我的 QQ 邮箱里接连来了两封信。",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": [
+      {
+        "text": "不认 `\"error\"` 这个选项",
+        "url": "https://developers.cloudflare.com/workers/runtime-apis/request/#redirect-handling"
+      }
+    ]
+  },
+  {
+    "id": "b28312ef30-006",
+    "document_id": "b28312ef30",
+    "title": "我的网站可以留言了",
+    "url": "/hexo-cloudflare-guestbook/",
+    "section": "也给你发封邮件",
+    "content": "你问大肥鱼学没学会唱歌，我有邮件提醒。那我回了，你怎么知道？\n\n我就问 Codex，回复的时候能不能也给留言的人发封邮件。\n\n问完又有点犹豫。留言框底下那句“仅我可见”，说的是你的邮箱。可我这封信一发出去，我自己的邮箱不就给你看见了吗？\n\n再一想，你都特意留了邮箱等我回了，还是发吧。\n\n现在你要是留了邮箱，我第一次回复时，默认会给你发封邮件。信里有你的原话，也有我的回复。\n\n最后我让 Codex 照刚才那样再发两条，邮箱都填我的。发完登进站长后台，自己给自己回一下。\n\n它去我 QQ 邮箱里一查，这回有四封信。\n\n两封告诉我，有人给我留言了。另外两封告诉我，站长回复我了。\n\n昨天在年终总结里写到，十一月份给我发邮件的那两位，都是用自己搭的 AI 找到我的。\n\n我也挺好奇，你是怎么找到这儿的？",
+    "content_type": "paragraph",
+    "tags": [
+      "Hexo",
+      "Cloudflare Pages",
+      "D1",
+      "Turnstile",
+      "Codex",
+      "AI Agent"
+    ],
+    "categories": [
+      "开发实践"
+    ],
+    "published_at": "2026-12-31",
+    "content_hash": "d8680b1f45a23b91",
+    "links": []
+  },
+  {
     "id": "1b47fed52e-000",
     "document_id": "1b47fed52e",
     "title": "新 Mac 到手之后，我重新整理了一遍自己的 Git 工作流",
